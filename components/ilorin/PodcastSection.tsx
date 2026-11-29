@@ -52,6 +52,12 @@ export function PodcastSection() {
             style={{ border: 0, borderRadius: 16, display: "block", background: c.paper }}
           />
         </Reveal>
+        {/* Some networks and ad-blockers block Spotify's player; this link always works. */}
+        <Reveal style={{ marginTop: 10 }}>
+          <a href={SHOW_URL} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 7, minHeight: 48, fontSize: 14, fontWeight: 700, color: c.green, textDecoration: "none" }}>
+            Player not loading? Listen on Spotify <ArrowUpRight size={15} strokeWidth={2.4} aria-hidden />
+          </a>
+        </Reveal>
 
         <Reveal style={{ margin: "48px 0 20px" }}>
           <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 24, letterSpacing: "-.5px", color: c.ink, margin: 0 }}>Start here</h3>

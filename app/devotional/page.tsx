@@ -225,6 +225,12 @@ export default function DevotionalPage() {
               title="Hope for Today podcast on Spotify"
             />
           </Reveal>
+          {/* Some networks and ad-blockers block Spotify's player; this link always works. */}
+          <Reveal style={{ textAlign: "center", marginTop: 14 }}>
+            <a href="https://open.spotify.com/show/0wFUgSZq4CuVuM0M9gRFUw" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: 48, fontSize: 14, fontWeight: 700, color: "var(--gold)", textDecoration: "none" }}>
+              Player not loading? Listen on Spotify ↗
+            </a>
+          </Reveal>
         </div>
       </section>
 
