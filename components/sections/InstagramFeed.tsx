@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { InstagramIcon } from "@/components/ui/SocialIcons";
+import styles from "./HomeSections.module.css";
 
 const IG_URL = "https://www.instagram.com/salvationcenterbaltimore/";
 const HANDLE = "@salvationcenterbaltimore";
@@ -56,14 +57,14 @@ export function InstagramFeed() {
         </div>
 
         {/* Grid */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%,180px), 1fr))", gap: 10 }}>
+        <div className={styles.igGrid}>
           {posts.slice(0, 6).map((p) => (
             <a key={p.id} href={p.permalink} target="_blank" rel="noopener noreferrer"
               className="press gallery-tile" aria-label={p.caption || "View on Instagram"}
               style={{ position: "relative", display: "block", borderRadius: 14, overflow: "hidden", aspectRatio: "1 / 1", background: "var(--cream-2)" }}>
               <Image
                 src={p.image} alt={p.caption || "Instagram post"}
-                fill sizes="(max-width:640px) 45vw, 20vw" unoptimized
+                fill sizes="(max-width:900px) 33vw, 20vw" unoptimized
                 className="gallery-img" style={{ objectFit: "cover" }}
               />
               <span className="gallery-scrim"

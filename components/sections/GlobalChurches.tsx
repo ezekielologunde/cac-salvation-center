@@ -1,8 +1,8 @@
 "use client";
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
-import type { CSSProperties } from 'react';
 import { Reveal } from '@/components/ui/Reveal';
+import styles from './HomeSections.module.css';
 
 const pinSvg = (color: string) => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill={color}>
@@ -114,26 +114,23 @@ function WorldMap() {
   return <div ref={ref} aria-label="Church locations" style={{ width: '100%', height: '100%', zIndex: 0 }} />;
 }
 
-function ChurchCard({ c, accent }: { c: Church; accent: string }) {
-  const style: CSSProperties = {
-    display: 'flex', flexDirection: 'column', height: '100%',
-    background: 'var(--paper)', borderRadius: 18, padding: '20px 20px 18px',
-    boxShadow: '0 8px 22px rgba(27,19,14,.05)', border: '1px solid var(--line)',
-    textDecoration: 'none', color: 'inherit',
-  };
+// One compact, fully tappable row per church. The map above already carries the
+// same details in its popups, so this is the no-map / quick-scan fallback.
+function ChurchRow({ c, accent }: { c: Church; accent: string }) {
   const inner = (
     <>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: accent, fontSize: 12, fontWeight: 800, marginBottom: 9 }}>
-        {pinSvg(accent)} {c.city}
-      </div>
-      <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 17, letterSpacing: '-.3px', lineHeight: 1.15, marginBottom: 6 }}>{c.name}</div>
-      <div style={{ fontSize: 13, color: 'var(--ink-soft)', lineHeight: 1.5, marginBottom: 14, flex: 1 }}>{c.address}</div>
-      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 700, color: accent }}>{c.cta} <span aria-hidden style={{ fontSize: 15 }}>→</span></div>
+      <span style={{ minWidth: 0 }}>
+        <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 16, letterSpacing: '-.2px', lineHeight: 1.2 }}>{c.name}</span>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: 'var(--ink-soft)', marginTop: 3 }}>
+          {pinSvg(accent)} {c.city}
+        </span>
+      </span>
+      <span className={styles.churchGo} style={{ fontSize: 12.5, fontWeight: 700, color: accent, whiteSpace: 'nowrap' }}>{c.cta} <span aria-hidden>→</span></span>
     </>
   );
   return c.external
-    ? <a href={c.href} target="_blank" rel="noopener noreferrer" className="card-lift" style={style}>{inner}</a>
-    : <Link href={c.href} className="card-lift" style={style}>{inner}</Link>;
+    ? <a href={c.href} target="_blank" rel="noopener noreferrer" className={styles.churchRow}>{inner}</a>
+    : <Link href={c.href} className={styles.churchRow}>{inner}</Link>;
 }
 
 export function GlobalChurches() {
@@ -151,7 +148,7 @@ export function GlobalChurches() {
         </Reveal>
 
         {/* Single interactive world map */}
-        <Reveal style={{ marginBottom: 44 }}>
+        <Reveal style={{ marginBottom: 28 }}>
           <div style={{ borderRadius: 22, overflow: 'hidden', boxShadow: '0 26px 60px rgba(27,19,14,.2)' }}>
             <div style={{ padding: '13px 20px', background: '#1B130E', display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -165,33 +162,31 @@ export function GlobalChurches() {
               </div>
               <span style={{ marginLeft: 'auto', fontSize: 11, color: 'rgba(255,247,239,.4)', fontStyle: 'italic' }}>Click any pin · use + / − to zoom</span>
             </div>
-            <div style={{ height: 420 }}>
+            <div style={{ height: 'clamp(280px, 45vw, 420px)' }}>
               <WorldMap />
             </div>
           </div>
         </Reveal>
 
-        {/* US section */}
-        <Reveal style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '0 0 18px' }}>
-          <span style={{ width: 11, height: 11, borderRadius: '50%', background: 'var(--red)', display: 'inline-block' }} />
-          <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(20px,2.4vw,28px)', letterSpacing: '-.6px', margin: 0 }}>District Churches · United States</h3>
+        {/* Compact lists: U.S. and Nigeria side by side on desktop */}
+        <Reveal>
+          <div className="r2" style={{ gap: '8px clamp(24px,5vw,64px)', alignItems: 'start' }}>
+            <div>
+              <h3 style={{ display: 'flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(18px,2vw,22px)', letterSpacing: '-.4px', margin: '0 0 6px' }}>
+                <span style={{ width: 10, height: 10, borderRadius: '50%', background: 'var(--red)', display: 'inline-block' }} />
+                District Churches · United States
+              </h3>
+              {usChurches.map(c => <ChurchRow key={c.name} c={c} accent="var(--red)" />)}
+            </div>
+            <div>
+              <h3 style={{ display: 'flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(18px,2vw,22px)', letterSpacing: '-.4px', margin: '0 0 6px' }}>
+                <span style={{ width: 10, height: 10, borderRadius: '50%', background: 'var(--gold)', display: 'inline-block' }} />
+                Extension Churches · Nigeria
+              </h3>
+              {ngChurches.map(c => <ChurchRow key={c.name} c={c} accent="#B7791F" />)}
+            </div>
+          </div>
         </Reveal>
-        <div className="r3" style={{ gap: 16, marginBottom: 38 }}>
-          {usChurches.map((c, i) => (
-            <Reveal key={c.name} delay={i * 90}><ChurchCard c={c} accent="var(--red)" /></Reveal>
-          ))}
-        </div>
-
-        {/* Nigeria section */}
-        <Reveal style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '0 0 18px' }}>
-          <span style={{ width: 11, height: 11, borderRadius: '50%', background: 'var(--gold)', display: 'inline-block' }} />
-          <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(20px,2.4vw,28px)', letterSpacing: '-.6px', margin: 0 }}>Extension Churches · Nigeria</h3>
-        </Reveal>
-        <div className="r4" style={{ gap: 16 }}>
-          {ngChurches.map((c, i) => (
-            <Reveal key={c.name} delay={i * 70}><ChurchCard c={c} accent="#B7791F" /></Reveal>
-          ))}
-        </div>
       </div>
     </section>
   );

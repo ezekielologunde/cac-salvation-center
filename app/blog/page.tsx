@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
+import { fetchDbPosts } from "@/lib/blogFeed";
 import { Nav } from "@/components/navigation/Nav";
 import { FooterExperience } from "@/components/sections/FooterExperience";
 import { Reveal } from "@/components/ui/Reveal";
@@ -12,28 +12,6 @@ import { Clock, Calendar, ShoppingBag, BookOpen, ArrowRight, Building2, Headphon
 import { CACNA_URL, CAC_WORLDWIDE_URL, CAC_CONVENTION_URL, breadcrumbJsonLd } from "@/lib/site";
 
 export const revalidate = 3600;
-
-type DbBlogRow = {
-  id: string; title: string; slug: string; excerpt: string | null;
-  body: string; published_at: string | null; created_at: string;
-};
-
-function dbPostToBlogPost(p: DbBlogRow): BlogPost {
-  const date = new Date(p.published_at ?? p.created_at);
-  const words = p.body.split(/\s+/).length;
-  return {
-    slug: p.slug,
-    title: p.title,
-    excerpt: p.excerpt ?? p.body.slice(0, 160) + "…",
-    date: date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
-    dateIso: p.published_at ?? p.created_at,
-    category: "Ministry Update",
-    categoryColor: "#D62828",
-    accent: "#D62828",
-    readTime: `${Math.max(1, Math.round(words / 200))} min read`,
-    body: p.body.split(/\n\n+/),
-  };
-}
 
 export const metadata = {
   title: "Blog & News — CAC Salvation Center",
@@ -344,26 +322,9 @@ function HallRentalAdWidget() {
 }
 
 export default async function BlogPage() {
-  // Non-fatal if Supabase is unavailable (e.g. Preview deployments without
-  // production DB credentials) — falls back to the static posts below,
-  // same as app/sitemap.ts does.
-  let dbRows: DbBlogRow[] = [];
-  try {
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-    );
-    const { data } = await supabase
-      .from("blog_posts")
-      .select("id, title, slug, excerpt, body, published_at, created_at")
-      .eq("published", true)
-      .order("published_at", { ascending: false });
-    dbRows = data ?? [];
-  } catch {
-    // Fall through to the static-only blog
-  }
-
-  const dynamicPosts = dbRows.map(dbPostToBlogPost);
+  // Non-fatal if Supabase is unavailable — fetchDbPosts() returns [] and the
+  // blog falls back to the static posts, same as app/sitemap.ts does.
+  const dynamicPosts = await fetchDbPosts();
   const [featured, ...rest] = POSTS;
   const allArticles = [...rest, ...dynamicPosts];
   const byDateDesc = (a: BlogPost, b: BlogPost) => (a.dateIso < b.dateIso ? 1 : a.dateIso > b.dateIso ? -1 : 0);

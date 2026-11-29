@@ -21,7 +21,33 @@
   white-space: nowrap;
 }
 
+/* Instagram teaser: 6 across on desktop, 3 across on tablet/phone (was one
+   full-width square per post on phones, ~2,000px of scrolling). */
+.igGrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+
+/* Compact church rows (replaces 8 stacked cards). */
+.churchRow {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  min-height: 56px; padding: 10px 4px; border-bottom: 1px solid var(--line);
+  text-decoration: none; color: inherit;
+}
+.churchRow:hover .churchGo { transform: translateX(3px); }
+.churchRow:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.churchGo { flex-shrink: 0; transition: transform .2s; }
+
+/* Grow daily strip inside the news section. */
+.growLink {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 72px; padding: 16px 22px; border-radius: 20px; text-decoration: none;
+}
+.growLink:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+
+@media (max-width: 900px) {
+  .igGrid { grid-template-columns: repeat(3, 1fr); }
+}
+
 @media (max-width: 640px) {
+  .hideSm { display: none !important; }
   .section { padding: 48px 20px; }
   .heading { margin-bottom: 26px; }
   .resource { min-height: 0 !important; padding: 24px !important; gap: 20px; }
