@@ -7,8 +7,10 @@ import { ArrowLeft, Share2, Clock, Calendar, ExternalLink, Building2, ArrowRight
 import { Nav } from "@/components/navigation/Nav";
 import { FooterExperience } from "@/components/sections/FooterExperience";
 import { Reveal } from "@/components/ui/Reveal";
-import { POSTS, getPost } from "@/lib/blog";
+import { POSTS } from "@/lib/blog";
 import type { BlogPost } from "@/lib/blog";
+import { resolvePost } from "@/lib/blogFeed";
+import { scriptureRefs } from "@/lib/blogSeo";
 import { SITE, SITE_URL, breadcrumbJsonLd } from "@/lib/site";
 
 function makePublicClient() {
@@ -52,20 +54,23 @@ export async function generateStaticParams() {
   }
 }
 
-async function resolvePost(slug: string): Promise<BlogPost | null> {
-  const post = getPost(slug);
-  if (post) return post;
-  try {
-    const { data } = await makePublicClient()
-      .from("blog_posts")
-      .select("title, slug, excerpt, body, published_at, created_at")
-      .eq("slug", slug)
-      .eq("published", true)
-      .single();
-    return data ? dbRowToPost(data) : null;
-  } catch {
-    return null;
-  }
+// Search-result titles that name the kind of post (devotional, event…) so the
+// page matches what people type, e.g. "daily devotional on prayer".
+const TITLE_KIND: Record<BlogPost["category"], string> = {
+  Devotional: "Devotional",
+  "Event Spotlight": "Event",
+  "Ministry Update": "Church News",
+  Reflection: "Reflection",
+};
+
+function postKeywords(post: BlogPost): string[] {
+  return [
+    post.category,
+    ...scriptureRefs(post.title, post.excerpt, post.body.join(" ")).slice(0, 6),
+    "Christ Apostolic Church",
+    "CAC Salvation Center",
+    "Baltimore",
+  ];
 }
 
 export async function generateMetadata({
@@ -76,16 +81,29 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await resolvePost(slug);
   if (!post) return { title: "Not Found" };
+  const keywords = postKeywords(post);
   return {
-    title: `${post.title} — CAC Salvation Center`,
+    title: `${post.title} | ${TITLE_KIND[post.category]} — CAC Salvation Center`,
     description: post.excerpt,
+    keywords,
+    authors: [{ name: SITE.name, url: SITE_URL }],
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       title: post.title,
       description: post.excerpt,
       url: `${SITE_URL}/blog/${post.slug}`,
+      siteName: SITE.name,
+      locale: "en_US",
       type: "article",
       publishedTime: post.dateIso,
+      modifiedTime: post.dateIso,
+      section: post.category,
+      tags: keywords,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
     },
   };
 }
@@ -346,7 +364,12 @@ export default async function BlogSlugPage({
     description: post.excerpt,
     datePublished: post.dateIso,
     dateModified: post.dateIso,
-    image: `${SITE_URL}/images/congregation.jpg`,
+    image: [`${shareUrl}/opengraph-image`],
+    articleSection: post.category,
+    keywords: postKeywords(post).join(", "),
+    inLanguage: "en-US",
+    wordCount: post.body.join(" ").split(/\s+/).filter(Boolean).length,
+    isPartOf: { "@type": "Blog", name: "CAC Salvation Center Blog", url: `${SITE_URL}/blog` },
     url: shareUrl,
     mainEntityOfPage: { "@type": "WebPage", "@id": shareUrl },
     author: { "@type": "Organization", name: SITE.name, url: SITE_URL },

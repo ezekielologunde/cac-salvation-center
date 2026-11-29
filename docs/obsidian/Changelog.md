@@ -10,6 +10,16 @@ tags: [project/cac-salvation-center]
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
 
+## 2026-11-28 — Blog and Ilorin sermon SEO pass
+- Per-post share images (`opengraph-image` / `twitter-image`) for `/blog/[slug]`, `/ilorin/blog/[slug]` and the Ilorin index; `lib/ogCard.tsx` now shrinks long titles.
+- Richer metadata: keywords and Bible references pulled from each post, article section/tags/authors, Twitter `summary_large_image`, kind-aware titles ("| Devotional"), scripture in sermon titles.
+- Structured data: `Blog` on the blog index, `CollectionPage`/`ItemList` on the Ilorin index, breadcrumbs on Ilorin pages, per-post image/keywords/wordCount on `BlogPosting`/`Article`.
+- RSS feeds at `/blog/feed.xml` and `/ilorin/blog/feed.xml`, advertised via `<link rel="alternate">`.
+- Sitemap now lists the Ilorin messages index and every sermon page (previously none were listed).
+- Shared helpers: `lib/blogSeo.ts`; `resolvePost()` moved to `lib/blogFeed.ts`.
+- Verified on the dev server (metadata, images, feeds, sitemap). `next build` could not run in this sandbox because Google Fonts could not be fetched.
+- Noted, not changed: `dateModified` still equals the publish date (no edit timestamps exist for static posts).
+
 ## 2026-11-28 — Home page slimmed down (-12% desktop, -25% mobile)
 - Measured rendered height before/after: desktop 10,438px → 9,190px (11.6 → 10.2 screens); mobile 15,870px → 11,843px (19.5 → 14.6 screens).
 - **Instagram teaser** (`InstagramFeed.tsx`): the grid collapsed to one full-width square per post on phones (2,377px). Now `.igGrid` in `HomeSections.module.css`: 6 across on desktop, 3 across at ≤900px (≈537px on mobile).

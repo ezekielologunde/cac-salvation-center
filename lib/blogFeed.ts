@@ -42,6 +42,28 @@ export async function fetchDbPosts(): Promise<BlogPost[]> {
   }
 }
 
+/** One post by slug: the static list first, then Supabase. Used by the post page
+ *  and its social-image routes so both resolve a slug the same way. */
+export async function resolvePost(slug: string): Promise<BlogPost | null> {
+  const staticPost = POSTS.find((p) => p.slug === slug);
+  if (staticPost) return staticPost;
+  try {
+    const supabase = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+    );
+    const { data } = await supabase
+      .from("blog_posts")
+      .select("id, title, slug, excerpt, body, published_at, created_at")
+      .eq("slug", slug)
+      .eq("published", true)
+      .single();
+    return data ? dbPostToBlogPost(data) : null;
+  } catch {
+    return null;
+  }
+}
+
 const byDateDesc = (a: BlogPost, b: BlogPost) =>
   a.dateIso < b.dateIso ? 1 : a.dateIso > b.dateIso ? -1 : 0;
 

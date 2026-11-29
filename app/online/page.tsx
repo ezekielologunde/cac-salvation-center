@@ -202,7 +202,13 @@ export default async function OnlinePage() {
               title="Pastor R.T. Owoseni's sermons on Spotify"
             />
           </Reveal>
-          <Reveal style={{ textAlign: "center", marginTop: 20 }}>
+          {/* Some networks and ad-blockers block Spotify's player; this link always works. */}
+          <Reveal style={{ textAlign: "center", marginTop: 14 }}>
+            <a href="https://open.spotify.com/show/2VBBGHUo6nMITGmGGrEUoM" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: 48, fontSize: 14, fontWeight: 700, color: "var(--gold)", textDecoration: "none" }}>
+              Player not loading? Listen on Spotify ↗
+            </a>
+          </Reveal>
+          <Reveal style={{ textAlign: "center", marginTop: 6 }}>
             <Link href="/ilorin#podcast" style={{ display: "inline-flex", alignItems: "center", minHeight: 48, fontSize: 14, fontWeight: 700, color: "var(--gold)", textDecoration: "none" }}>
               Start with a series on the Ilorin page →
             </Link>
