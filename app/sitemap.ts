@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL, ROUTES } from "@/lib/site";
 import { POSTS } from "@/lib/blog";
+import { ILORIN_SERMONS, ILORIN_SERMONS_BY_DATE_DESC } from "@/lib/ilorinSermons";
 import { specialEvents } from "@/lib/events";
 import { createServiceClient } from "@/lib/supabase/server";
 
@@ -86,5 +87,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Non-fatal: Supabase unavailable at build time is acceptable
   }
 
-  return [...staticRoutes, ...staticBlogRoutes, ...dynamicBlogRoutes];
+  // Ilorin Sunday messages: the index plus one page per message. These live on
+  // www (non-root Ilorin-subdomain paths redirect there), so list the www URLs.
+  const newestSermon = ILORIN_SERMONS_BY_DATE_DESC[0]?.dateIso;
+  const ilorinRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${SITE_URL}/ilorin/blog`,
+      lastModified: newestSermon ? clampToNow(new Date(newestSermon), lastModified) : lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    },
+    ...ILORIN_SERMONS.map((s) => ({
+      url: `${SITE_URL}/ilorin/blog/${s.slug}`,
+      lastModified: clampToNow(new Date(s.dateIso), lastModified),
+      changeFrequency: "yearly" as const,
+      priority: 0.5,
+    })),
+  ];
+
+  return [...staticRoutes, ...staticBlogRoutes, ...dynamicBlogRoutes, ...ilorinRoutes];
 }

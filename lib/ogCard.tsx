@@ -25,8 +25,12 @@ async function logoDataUrl(): Promise<string> {
 }
 
 /** The card layout. Colours are the site's own (app/globals.css): ink, red, red-deep, flame, gold. */
-export async function ogCard({ kicker, title, detail, footer }: OgCardProps): Promise<ReactElement> {
+export async function ogCard({ kicker, title: rawTitle, detail, footer }: OgCardProps): Promise<ReactElement> {
   const logo = await logoDataUrl();
+  // Blog and sermon titles run longer than the event cards this was made for:
+  // shrink the type for long ones and cut anything that still would not fit.
+  const title = rawTitle.length > 88 ? `${rawTitle.slice(0, 85).trimEnd()}…` : rawTitle;
+  const titleSize = title.length <= 40 ? 76 : title.length <= 62 ? 62 : 50;
   return (
     <div
       style={{
@@ -55,7 +59,7 @@ export async function ogCard({ kicker, title, detail, footer }: OgCardProps): Pr
           <div style={{ display: "flex", fontSize: 28, fontWeight: 700, letterSpacing: 4, textTransform: "uppercase", color: "#E8A33D" }}>
             {kicker}
           </div>
-          <div style={{ display: "flex", marginTop: 28, fontSize: 76, fontWeight: 800, lineHeight: 1.06, letterSpacing: -2 }}>
+          <div style={{ display: "flex", marginTop: 28, fontSize: titleSize, fontWeight: 800, lineHeight: 1.06, letterSpacing: -2 }}>
             {title}
           </div>
           <div style={{ display: "flex", marginTop: 32, fontSize: 36, lineHeight: 1.3, color: "#FBEAD9" }}>{detail}</div>

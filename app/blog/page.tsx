@@ -9,15 +9,26 @@ import { ILORIN_SERMONS_BY_DATE_DESC, type IlorinSermon } from "@/lib/ilorinSerm
 import { ilorinColors as ilorin } from "@/components/ilorin/colors";
 import Link from "next/link";
 import { Clock, Calendar, ShoppingBag, BookOpen, ArrowRight, Building2, Headphones } from "lucide-react";
-import { CACNA_URL, CAC_WORLDWIDE_URL, CAC_CONVENTION_URL, breadcrumbJsonLd } from "@/lib/site";
+import { CACNA_URL, CAC_WORLDWIDE_URL, CAC_CONVENTION_URL, SITE, SITE_URL, breadcrumbJsonLd } from "@/lib/site";
 
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "Blog & News — CAC Salvation Center",
+  title: "Blog & News: Devotionals, Church Updates — CAC Salvation Center",
   description:
     "Devotionals, ministry updates, and reflections from the Salvation Center — written for the body, by the body.",
-  alternates: { canonical: "/blog" },
+  keywords: ["Christian devotionals", "Christ Apostolic Church news", "CAC Salvation Center blog", "Baltimore church news"],
+  alternates: {
+    canonical: "/blog",
+    types: { "application/rss+xml": [{ url: "/blog/feed.xml", title: "CAC Salvation Center Blog" }] },
+  },
+  openGraph: {
+    title: "Blog & News — CAC Salvation Center",
+    description: "Devotionals, ministry updates, and reflections from the Salvation Center.",
+    url: "/blog",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 const WHATSAPP_SHARE = (title: string, slug: string) =>
@@ -335,6 +346,23 @@ export default async function BlogPage() {
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }])).replace(/</g, "\\u003c") }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            name: "CAC Salvation Center Blog",
+            url: `${SITE_URL}/blog`,
+            inLanguage: "en-US",
+            publisher: { "@type": "Organization", name: SITE.name, url: SITE_URL },
+            blogPost: [...POSTS, ...dynamicPosts]
+              .sort(byDateDesc)
+              .slice(0, 20)
+              .map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${SITE_URL}/blog/${p.slug}`, datePublished: p.dateIso })),
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <Nav heroDark />
 
       {/* Masthead */}

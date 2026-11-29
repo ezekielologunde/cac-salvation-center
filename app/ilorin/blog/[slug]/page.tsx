@@ -6,7 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { IlorinHeader, IlorinFooter } from "@/components/ilorin/IlorinChrome";
 import { ilorinColors as c } from "@/components/ilorin/colors";
 import { ILORIN_SERMONS, ILORIN_SERMONS_BY_DATE_DESC, getIlorinSermon } from "@/lib/ilorinSermons";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, breadcrumbJsonLd } from "@/lib/site";
 
 export async function generateStaticParams() {
   return ILORIN_SERMONS.map((s) => ({ slug: s.slug }));
@@ -20,18 +20,40 @@ export async function generateMetadata({
   const { slug } = await params;
   const sermon = getIlorinSermon(slug);
   if (!sermon) return { title: "Not Found" };
+  const keywords = sermonKeywords(sermon);
   return {
-    title: `${sermon.topic} — Ilorin Messages`,
+    // Scripture in the title matches how people search ("Psalm 23 sermon").
+    title: `${sermon.topic} — ${sermon.texts} | Ilorin Sermon`,
     description: sermon.excerpt,
+    keywords,
+    authors: [{ name: sermon.minister }],
     alternates: { canonical: `/ilorin/blog/${sermon.slug}` },
     openGraph: {
       title: sermon.topic,
       description: sermon.excerpt,
       url: `${SITE_URL}/ilorin/blog/${sermon.slug}`,
+      siteName: "C.A.C Salvation Centre, Ilorin",
+      locale: "en_NG",
       type: "article",
       publishedTime: sermon.dateIso,
+      modifiedTime: sermon.dateIso,
+      authors: [sermon.minister],
+      section: "Sunday Message",
+      tags: keywords,
     },
+    twitter: { card: "summary_large_image", title: sermon.topic, description: sermon.excerpt },
   };
+}
+
+function sermonKeywords(sermon: { texts: string; topic: string; minister: string }): string[] {
+  return [
+    ...sermon.texts.split(/;\s*/).filter(Boolean),
+    sermon.topic,
+    "Ilorin sermon",
+    "Christ Apostolic Church Ilorin",
+    "C.A.C Salvation Centre",
+    sermon.minister,
+  ];
 }
 
 // A short, mostly-uppercase line in the original notes reads as a subheading
@@ -68,6 +90,12 @@ export default async function IlorinSermonPage({
     description: sermon.excerpt,
     datePublished: sermon.dateIso,
     dateModified: sermon.dateIso,
+    image: [`${shareUrl}/opengraph-image`],
+    articleSection: "Sunday Message",
+    keywords: sermonKeywords(sermon).join(", "),
+    inLanguage: "en",
+    wordCount: sermon.body.join(" ").split(/\s+/).filter(Boolean).length,
+    isPartOf: { "@type": "Blog", name: "Messages — C.A.C Salvation Centre, Ilorin", url: `${SITE_URL}/ilorin/blog` },
     url: shareUrl,
     mainEntityOfPage: { "@type": "WebPage", "@id": shareUrl },
     author: { "@type": "Person", name: sermon.minister },
@@ -81,6 +109,7 @@ export default async function IlorinSermonPage({
   return (
     <main style={{ background: c.paper, color: c.ink, fontFamily: "var(--font-body)" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Ilorin", path: "/ilorin" }, { name: "Messages", path: "/ilorin/blog" }, { name: sermon.topic, path: `/ilorin/blog/${sermon.slug}` }])).replace(/</g, "\\u003c") }} />
       <IlorinHeader variant="blog" />
 
       {/* Hero */}

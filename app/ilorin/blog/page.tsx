@@ -3,13 +3,27 @@ import { Calendar, BookOpen, Headphones } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { IlorinHeader, IlorinFooter } from "@/components/ilorin/IlorinChrome";
 import { ilorinColors as c } from "@/components/ilorin/colors";
+import type { Metadata } from "next";
 import { ILORIN_SERMONS_BY_DATE_DESC } from "@/lib/ilorinSermons";
+import { SITE_URL, breadcrumbJsonLd } from "@/lib/site";
 
-export const metadata = {
-  title: "Messages — C.A.C Salvation Centre, Ilorin",
+export const metadata: Metadata = {
+  title: "Sunday Sermons & Messages — C.A.C Salvation Centre, Ilorin",
   description:
     "Sunday messages from Pastor R.T. Owoseni and guest ministers at C.A.C Salvation Centre, Ilorin — topic, scripture text, and notes from each week.",
-  alternates: { canonical: "/ilorin/blog" },
+  keywords: ["Ilorin sermons", "Christ Apostolic Church Ilorin", "Pastor R.T. Owoseni", "Sunday messages", "C.A.C Salvation Centre"],
+  alternates: {
+    canonical: "/ilorin/blog",
+    types: { "application/rss+xml": [{ url: "/ilorin/blog/feed.xml", title: "Ilorin Sunday Messages" }] },
+  },
+  openGraph: {
+    title: "Sunday Sermons & Messages — C.A.C Salvation Centre, Ilorin",
+    description: "Weekly messages and scripture notes from Pastor R.T. Owoseni and guest ministers.",
+    url: `${SITE_URL}/ilorin/blog`,
+    siteName: "C.A.C Salvation Centre, Ilorin",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 function SermonCard({ sermon, delay }: { sermon: (typeof ILORIN_SERMONS_BY_DATE_DESC)[number]; delay: number }) {
@@ -56,8 +70,28 @@ function SermonCard({ sermon, delay }: { sermon: (typeof ILORIN_SERMONS_BY_DATE_
 export default function IlorinBlogPage() {
   const sermons = ILORIN_SERMONS_BY_DATE_DESC;
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Sunday Sermons & Messages — C.A.C Salvation Centre, Ilorin",
+    url: `${SITE_URL}/ilorin/blog`,
+    inLanguage: "en",
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: sermons.length,
+      itemListElement: sermons.map((s, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: `${SITE_URL}/ilorin/blog/${s.slug}`,
+        name: s.topic,
+      })),
+    },
+  };
+
   return (
     <main style={{ background: c.paper, color: c.ink, fontFamily: "var(--font-body)" }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Ilorin", path: "/ilorin" }, { name: "Messages", path: "/ilorin/blog" }])).replace(/</g, "\\u003c") }} />
       <IlorinHeader variant="blog" />
 
       {/* Hero */}
