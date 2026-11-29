@@ -2,13 +2,26 @@
 project: cac-salvation-center
 type: changelog
 status: active
-last_updated: 2026-11-08
+last_updated: 2026-11-28
 tags: [project/cac-salvation-center]
 ---
 
 # Changelog
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
+
+## 2026-11-28 — Home page slimmed down (-12% desktop, -25% mobile)
+- Measured rendered height before/after: desktop 10,438px → 9,190px (11.6 → 10.2 screens); mobile 15,870px → 11,843px (19.5 → 14.6 screens).
+- **Instagram teaser** (`InstagramFeed.tsx`): the grid collapsed to one full-width square per post on phones (2,377px). Now `.igGrid` in `HomeSections.module.css`: 6 across on desktop, 3 across at ≤900px (≈537px on mobile).
+- **Worship around the world** (`GlobalChurches.tsx`): kept the Leaflet map (shorter on phones, `clamp(280px,45vw,420px)`); the eight stacked church cards became compact tappable rows (`ChurchRow`), U.S. and Nigeria side by side on desktop. Same links, same data. 2,454px → 1,409px on mobile.
+- **Grow daily** is no longer its own section: it is a slim two-link strip (Hope for Today podcast, Bible Reading Calendar) at the bottom of `LatestNews.tsx`. `Youth.tsx` deleted.
+- **Prayer Line** merged into `Watchword.tsx` as a two-column band (verse left, red prayer card right; number, 5:00 AM ET and access code unchanged). `Impact.tsx` deleted; `Magnetic` is still used by `Hero`.
+- News cards: phones show the two newest, desktop/tablet three (`.hideSm`).
+- Pre-existing, untouched: `GlobalChurches.tsx` has five `no-explicit-any` ESLint errors in the Leaflet loader.
+
+## 2026-11-28 — Blog and news featured on the home page
+- New "News & devotionals" section on `/` (`components/sections/LatestNews.tsx`, placed after Upcoming events): three cards linking to `/blog/[slug]`, plus an "All blog & news" link. Picks the two newest news/event posts and the newest devotional, falling back to the newest of anything if one kind runs short.
+- New `lib/blogFeed.ts` holds `fetchDbPosts()` (Supabase `blog_posts`, try/catch → `[]` per [[Decisions]]), `dbPostToBlogPost()` and `getHomeFeaturedPosts()`. `app/blog/page.tsx` now imports these instead of keeping its own copy, so `/blog` and the home page cannot drift. The home page fetch rides its existing `revalidate = 60`.
 
 ## 2026-11-21 — CACNA 2027 convention page; pilgrimage postponed
 - New `/events/cacna-2027` (+ `specialEvents` entry, sitemap, search index): July 12–17, 2027, CAC Village, theme "Lessons from Israel's History". Only facts from CACNA's own 2027 entry; fees and the daily programme are deliberately omitted (unconfirmed) and the page points to `CACNA_2027_URL` / `CACNA_2027_REGISTER_URL` on cacna.org. No Offer in JSON-LD for the same reason. No social-image pattern exists in the repo, so none added.

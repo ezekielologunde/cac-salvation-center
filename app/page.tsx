@@ -8,6 +8,7 @@ import { Nav } from "@/components/navigation/Nav";
 import { ChurchJsonLd } from "@/components/seo/ChurchJsonLd";
 import { Hero } from "@/components/sections/Hero";
 import { createServiceClient } from "@/lib/supabase/server";
+import { getHomeFeaturedPosts } from "@/lib/blogFeed";
 
 // Title/description/OG come from the root layout; only the canonical is
 // page-specific (see the note in app/layout.tsx).
@@ -20,9 +21,8 @@ const Anniversary25 = dynamic(() => import("@/components/sections/Anniversary25"
 const Testimonials  = dynamic(() => import("@/components/sections/Testimonials").then(m => ({ default: m.Testimonials })));
 const PastorWelcome = dynamic(() => import("@/components/sections/PastorWelcome").then(m => ({ default: m.PastorWelcome })));
 const WhatToExpect  = dynamic(() => import("@/components/sections/WhatToExpect").then(m => ({ default: m.WhatToExpect })));
-const Impact        = dynamic(() => import("@/components/sections/Impact").then(m => ({ default: m.Impact })));
-const GrowResources = dynamic(() => import("@/components/sections/Youth").then(m => ({ default: m.Youth })));
 const Events        = dynamic(() => import("@/components/sections/Events").then(m => ({ default: m.Events })));
+const LatestNews    = dynamic(() => import("@/components/sections/LatestNews").then(m => ({ default: m.LatestNews })));
 const GlobalChurches = dynamic(() => import("@/components/sections/GlobalChurches").then(m => ({ default: m.GlobalChurches })));
 const PlanVisit     = dynamic(() => import("@/components/sections/PlanVisit").then(m => ({ default: m.PlanVisit })));
 const InstagramFeed = dynamic(() => import("@/components/sections/InstagramFeed").then(m => ({ default: m.InstagramFeed })));
@@ -74,6 +74,8 @@ export default async function Home() {
     // Fall through with no announcements
   }
 
+  const featuredPosts = await getHomeFeaturedPosts();
+
   return (
     <main>
       <ChurchJsonLd />
@@ -119,9 +121,8 @@ export default async function Home() {
       <Testimonials />
       <PastorWelcome />
       <WhatToExpect />
-      <Impact />
-      <GrowResources />
       <Events />
+      <LatestNews posts={featuredPosts} />
       <GlobalChurches />
       <PlanVisit />
       <InstagramFeed />
