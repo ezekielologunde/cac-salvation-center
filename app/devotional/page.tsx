@@ -112,6 +112,27 @@ export default function DevotionalPage() {
         </div>
       </section>
 
+      {/* 2027 Watchword, announced */}
+      <section style={{ background: "var(--cream-2)", padding: "clamp(40px,6vw,72px) clamp(20px,5vw,64px)", borderBottom: "1px solid var(--line)" }}>
+        <div style={{ maxWidth: 760, margin: "0 auto", textAlign: "center" }}>
+          <Reveal>
+            <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: "2.5px", textTransform: "uppercase", color: "var(--red)" }}>Announced for 2027</span>
+            <p style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(24px,3.4vw,40px)", letterSpacing: "-0.02em", color: "var(--ink)", margin: "14px 0 0", lineHeight: 1.18, textWrap: "balance" }}>
+              “Deal bountifully with Your servant, that I may live and keep Your word.”
+            </p>
+            <p lang="yo" style={{ fontStyle: "italic", fontWeight: 600, fontSize: "clamp(16px,1.9vw,22px)", color: "var(--ink)", margin: "14px 0 0", lineHeight: 1.45 }}>
+              “Fi ọpọlọpọ ba iranṣẹ rẹ ṣe, ki emi ki o le wa laaye, ki emi ki o le ma pa ọrọ rẹ mọ.”
+            </p>
+            <div style={{ marginTop: 16, fontSize: 12.5, fontWeight: 800, letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--red)" }}>
+              Psalm 119:17 · NKJV &amp; Yorùbá
+            </div>
+            <p style={{ fontSize: 14, color: "var(--ink-soft)", margin: "14px 0 0" }}>
+              As announced by Christ Apostolic Church (Nigeria &amp; Overseas). Our 2026 Watchword stands until the new year.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Verse of the day */}
       <section style={{ background: "var(--cream-2)", padding: "clamp(56px,7vw,90px) clamp(20px,5vw,64px)" }}>
         <VerseOfDay />

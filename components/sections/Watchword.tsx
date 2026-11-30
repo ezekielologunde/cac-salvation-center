@@ -19,6 +19,13 @@ export function Watchword() {
           <div style={{ marginTop: 16, fontSize: 12.5, fontWeight: 800, letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--red)" }}>
             Psalm 119:18 · NKJV &amp; Yorùbá
           </div>
+          <p style={{ margin: "18px 0 0", fontSize: 14.5, lineHeight: 1.6, color: "var(--ink-soft)" }}>
+            <strong style={{ color: "var(--red)", letterSpacing: "1.2px", textTransform: "uppercase", fontSize: 12 }}>Announced for 2027</strong>
+            <br />
+            “Deal bountifully with Your servant, that I may live and keep Your word.” — Psalm 119:17 (NKJV)
+            <br />
+            <span lang="yo" style={{ fontStyle: "italic" }}>“Fi ọpọlọpọ ba iranṣẹ rẹ ṣe, ki emi ki o le wa laaye, ki emi ki o le ma pa ọrọ rẹ mọ.”</span>
+          </p>
           <Link href="/devotional" className="press tap" style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 14, fontSize: 14.5, fontWeight: 700, color: "var(--red)", textDecoration: "none" }}>
             Read the daily devotional <span aria-hidden style={{ fontSize: 16 }}>→</span>
           </Link>
