@@ -218,4 +218,22 @@ export const bibleReadingPlan: BibleReadingWeek[] = [
     wed: "Ezekiel 40–42; John 14",
     thu: "Ezekiel 43–45; Psalm 135; John 15",
   },
+  {
+    week: 48,
+    theme: "Zechariah, Ezra & Esther → 1–3 John, Revelation 1–2",
+    sun: "Zechariah 9–11; 1 John 5",
+    mon: "Zechariah 12–14; Psalm 94; 2 John",
+    tue: "Ezra 5–6; Psalm 95; 3 John",
+    wed: "Esther 1–3; Psalm 139; Revelation 1",
+    thu: "Esther 4–6; Revelation 2",
+  },
+  {
+    week: 49,
+    theme: "Esther, Ezra & Nehemiah → Revelation 3–7",
+    sun: "Esther 7–10; Revelation 3",
+    mon: "Ezra 7–10; Psalm 97; Revelation 4",
+    tue: "Nehemiah 1–3; Revelation 5",
+    wed: "Nehemiah 4–6; Psalm 98; Revelation 6",
+    thu: "Nehemiah 7–9; Psalm 140; Revelation 7",
+  },
 ];

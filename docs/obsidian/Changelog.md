@@ -158,3 +158,7 @@ Bluehost's Lighthouse Insights flagged Performance at 82% (Best Practices, Acces
 
 ## Bible plan Week 45 (2026-11-08)
 - Week 45 (Ezekiel 31–45 → John 11–15) added to `lib/biblePlan.ts` from the weekly flyer; "Eze" normalised to Ezekiel, "Ps" to Psalm. Weeks 35, 37 and 40 are still absent. See [[Features]].
+
+## Bible plan Weeks 48 & 49, and Bible Study 40 post (2026-12-08)
+- Weeks 48 and 49 added to `lib/biblePlan.ts` from the weekly flyers; "Ps", "Neh" and "Rev" spelled out. Weeks 35, 37, 40, 46 and 47 have not been supplied.
+- Post **Trusting God's Provision and Responding to His Discipline** (Study 40, Numbers 20–21) added to `lib/blog.ts`. The handout's inside heading reads "Aaron's Staff Blossoms" (Study 38's title), so the file name's title is used. Where the handout is loose (water arrives at 20:11, not 20:2–8) the post follows the chapter. See [[Features]].
