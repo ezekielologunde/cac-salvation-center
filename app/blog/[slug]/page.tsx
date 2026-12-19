@@ -10,7 +10,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { POSTS } from "@/lib/blog";
 import type { BlogPost } from "@/lib/blog";
 import { resolvePost } from "@/lib/blogFeed";
-import { scriptureRefs } from "@/lib/blogSeo";
+import { blogCanonical, scriptureRefs } from "@/lib/blogSeo";
 import { SITE, SITE_URL, breadcrumbJsonLd } from "@/lib/site";
 
 function makePublicClient() {
@@ -87,7 +87,7 @@ export async function generateMetadata({
     description: post.excerpt,
     keywords,
     authors: [{ name: SITE.name, url: SITE_URL }],
-    alternates: { canonical: `/blog/${post.slug}` },
+    alternates: { canonical: blogCanonical(post.slug) },
     openGraph: {
       title: post.title,
       description: post.excerpt,

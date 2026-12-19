@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL, ROUTES } from "@/lib/site";
 import { POSTS } from "@/lib/blog";
+import { CACNA_ORG_CANONICAL_SLUGS } from "@/lib/blogSeo";
 import { ILORIN_SERMONS, ILORIN_SERMONS_BY_DATE_DESC } from "@/lib/ilorinSermons";
 import { specialEvents } from "@/lib/events";
 import { createServiceClient } from "@/lib/supabase/server";
@@ -59,7 +60,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Static blog posts (source of truth for the current blog)
   const staticBlogSlugs = new Set(POSTS.map((p) => p.slug));
-  const staticBlogRoutes: MetadataRoute.Sitemap = POSTS.map((post) => ({
+  // Posts whose canonical is cacna.org are not listed here (see lib/blogSeo.ts).
+  const staticBlogRoutes: MetadataRoute.Sitemap = POSTS.filter((post) => !CACNA_ORG_CANONICAL_SLUGS.has(post.slug)).map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
     lastModified: new Date(post.dateIso),
     changeFrequency: "monthly" as const,

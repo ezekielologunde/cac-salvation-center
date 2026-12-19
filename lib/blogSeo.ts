@@ -50,3 +50,27 @@ export const RSS_HEADERS = {
   "Content-Type": "application/rss+xml; charset=utf-8",
   "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
 } as const;
+
+/** Posts that are word-for-word the same on cacna.org, the main home for the
+ *  shared Bible studies (Christ Apostolic Church North America). Google is told
+ *  that copy is the original, so this site does not compete with it; the posts
+ *  stay here for our own readers. Only posts long enough to be indexed on
+ *  cacna.org are listed, because a canonical must point at an indexable page. */
+export const CACNA_ORG_CANONICAL_SLUGS: ReadonlySet<string> = new Set([
+  "aarons-staff-blossoms",
+  "consequences-of-complaints",
+  "endure-till-the-end",
+  "israels-fear-and-rebellion",
+  "miriams-rebellion",
+  "offerings-from-the-tribal-leaders",
+  "offerings-ordinance-and-korahs-rebellion",
+  "purity-and-restitution",
+  "the-red-heifer-and-purification-laws",
+  "the-twelve-spies",
+  "trusting-gods-provision-and-responding-to-his-discipline",
+]);
+
+/** The canonical URL for a blog post: cacna.org for the shared studies, otherwise this site's own path. */
+export function blogCanonical(slug: string): string {
+  return CACNA_ORG_CANONICAL_SLUGS.has(slug) ? `https://cacna.org/blog/${slug}` : `/blog/${slug}`;
+}
