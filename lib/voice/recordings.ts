@@ -53,16 +53,23 @@ export async function archiveRecording(recordingUrl: string, recordingSid: strin
   }
 }
 
-/** Removes Twilio's copy. Call only once the Supabase copy is recorded on the call row. */
-export async function deleteTwilioRecording(recordingSid: string): Promise<void> {
-  if (!SID.test(recordingSid)) return;
+/**
+ * Removes Twilio's copy. Call only once the Supabase copy is recorded on the call row.
+ * Returns true when the recording is gone (deleted now, or already absent: 404), false when it may
+ * still exist at Twilio so the caller can keep what it needs to retry.
+ */
+export async function deleteTwilioRecording(recordingSid: string): Promise<boolean> {
+  if (!SID.test(recordingSid)) return true; // not a recording we could ever have made
   try {
     const res = await fetch(`${recordingUrlFor(recordingSid)}.json`, {
       method: "DELETE",
       headers: { Authorization: authHeader() },
     });
-    if (!res.ok) console.error("[voice] could not delete Twilio copy, status", res.status);
+    if (res.ok || res.status === 404) return true;
+    console.error("[voice] could not delete Twilio copy, status", res.status);
+    return false;
   } catch (e) {
     console.error("[voice] deleteTwilioRecording failed:", e instanceof Error ? e.message : e);
+    return false;
   }
 }

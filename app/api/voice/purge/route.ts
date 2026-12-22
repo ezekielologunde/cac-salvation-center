@@ -2,7 +2,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { createServiceClient } from "@/lib/supabase/server";
 import { updateCall } from "@/lib/voice/calls";
 import { RETENTION_DAYS, VOICE_BUCKET } from "@/lib/voice/config";
-import { sendVoicemailAlert } from "@/lib/voice/notify";
+import { sendUrgentMissedAlert, sendVoicemailAlert } from "@/lib/voice/notify";
 import { archiveRecording, deleteTwilioRecording, recordingUrlFor } from "@/lib/voice/recordings";
 
 const sha = (s: string) => createHash("sha256").update(s).digest();
@@ -36,6 +36,21 @@ export async function GET(req: Request) {
   if (aErr) console.error("[voice] maintenance alert query failed:", aErr.message);
   for (const c of unalerted ?? []) {
     await sendVoicemailAlert({ callSid: c.call_sid, from: c.from_number, kind: c.kind, durationSeconds: c.duration_seconds ?? 0 });
+    summary.realerted++;
+  }
+
+  // 1b) Missed urgent calls whose immediate alert never went out (every channel failed, no voicemail).
+  const { data: urgentMissed, error: uErr } = await supabase
+    .from("calls")
+    .select("call_sid, from_number")
+    .eq("outcome", "urgent_unanswered")
+    .is("urgent_alerted_at", null)
+    .lt("created_at", minutesAgo(15))
+    .gte("created_at", minutesAgo(60 * 24 * 7))
+    .limit(50);
+  if (uErr) console.error("[voice] maintenance urgent query failed:", uErr.message);
+  for (const c of urgentMissed ?? []) {
+    await sendUrgentMissedAlert(c.call_sid, c.from_number);
     summary.realerted++;
   }
 
@@ -75,15 +90,26 @@ export async function GET(req: Request) {
     .from("calls")
     .select("id, recording_path, recording_sid")
     .lt("created_at", cutoff)
+    .order("created_at", { ascending: true })
     .limit(500);
   if (error) {
     console.error("[voice] purge query failed:", error.message);
     return new Response("Error", { status: 500 });
   }
   if (old && old.length > 0) {
-    // Twilio's copy too (a no-op if it was already deleted).
-    for (const r of old) if (r.recording_sid) await deleteTwilioRecording(r.recording_sid);
-    const paths = old.map((r) => r.recording_path).filter((p): p is string => !!p);
+    // Twilio's copy too. A row whose Twilio deletion failed is kept (it holds the recording SID), so
+    // tomorrow's run retries it instead of leaving the audio at Twilio past the retention promise.
+    const deletable: typeof old = [];
+    let twilioFailures = 0;
+    for (const r of old) {
+      if (r.recording_sid && !(await deleteTwilioRecording(r.recording_sid))) {
+        twilioFailures++;
+        continue;
+      }
+      deletable.push(r);
+    }
+    if (twilioFailures) console.error(`[voice] retention: ${twilioFailures} Twilio deletions failed, rows kept for retry`);
+    const paths = deletable.map((r) => r.recording_path).filter((p): p is string => !!p);
     if (paths.length) {
       const { error: rmErr } = await supabase.storage.from(VOICE_BUCKET).remove(paths);
       if (rmErr) {
@@ -92,12 +118,16 @@ export async function GET(req: Request) {
         return new Response("Error", { status: 500 });
       }
     }
-    const { error: delErr } = await supabase.from("calls").delete().in("id", old.map((r) => r.id));
-    if (delErr) {
-      console.error("[voice] purge delete failed:", delErr.message);
-      return new Response("Error", { status: 500 });
+    if (deletable.length) {
+      const { error: delErr } = await supabase.from("calls").delete().in("id", deletable.map((r) => r.id));
+      if (delErr) {
+        console.error("[voice] purge delete failed:", delErr.message);
+        return new Response("Error", { status: 500 });
+      }
     }
-    summary.purged = old.length;
+    summary.purged = deletable.length;
+    // Non-2xx makes the failure visible in Vercel's cron log instead of silently retrying forever.
+    if (twilioFailures) return Response.json({ ...summary, twilioFailures }, { status: 500 });
   }
   return Response.json(summary);
 }

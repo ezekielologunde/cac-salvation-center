@@ -1,6 +1,6 @@
 import { after } from "next/server";
-import { claimAlert, getCall, releaseAlert, updateCall } from "@/lib/voice/calls";
-import { alertStaff } from "@/lib/voice/alerts";
+import { getCall, updateCall } from "@/lib/voice/calls";
+import { sendUrgentMissedAlert } from "@/lib/voice/notify";
 import { urgentFallbackFlow } from "@/lib/voice/flows";
 import { isUrgentConnected, twiml } from "@/lib/voice/twilio";
 import { readWebhook, xml } from "@/lib/voice/webhook";
@@ -22,16 +22,8 @@ export async function POST(req: Request) {
   }
 
   await updateCall(callSid, { outcome: "urgent_unanswered" });
-  const from = params.From ?? "unknown number";
-  after(async () => {
-    // Alert NOW, not when (or if) a voicemail arrives: the caller may hang up without leaving one.
-    if (await claimAlert(callSid, "urgent_alerted_at")) {
-      const delivered = await alertStaff("URGENT call not answered", [
-        `Someone pressed 1 for urgent pastoral help from ${from} and the leader did not pick up.`,
-        "Please call them back.",
-      ]);
-      if (!delivered) await releaseAlert(callSid, "urgent_alerted_at");
-    }
-  });
+  const from = params.From ?? "";
+  // Alert NOW, not when (or if) a voicemail arrives: the caller may hang up without leaving one.
+  after(() => sendUrgentMissedAlert(callSid, from));
   return xml(urgentFallbackFlow());
 }

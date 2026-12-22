@@ -116,6 +116,28 @@ export async function releaseAlert(callSid: string, column: "alerted_at" | "urge
   }
 }
 
+/**
+ * How many voicemails this number left in the last hour, whichever path they took (the default
+ * no-keypress path never sets menu_choice, so this counts by outcome instead).
+ */
+export async function recentVoicemailsFrom(fromNumber: string): Promise<number> {
+  if (!fromNumber) return 0;
+  try {
+    const since = new Date(Date.now() - 3_600_000).toISOString();
+    const { count, error } = await createServiceClient()
+      .from("calls")
+      .select("id", { count: "exact", head: true })
+      .eq("from_number", fromNumber)
+      .eq("outcome", "voicemail")
+      .gte("created_at", since);
+    if (error) logFail("recentVoicemailsFrom", error.message);
+    return count ?? 0;
+  } catch (e) {
+    logFail("recentVoicemailsFrom", e);
+    return 0;
+  }
+}
+
 /** How many calls from this number made the given menu choice in the last hour (abuse cooldown). */
 export async function recentCallsFrom(fromNumber: string, menuChoice: string): Promise<number> {
   if (!fromNumber) return 0;
