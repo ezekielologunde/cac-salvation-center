@@ -2,13 +2,16 @@
 project: cac-salvation-center
 type: changelog
 status: active
-last_updated: 2026-11-28
+last_updated: 2026-12-21
 tags: [project/cac-salvation-center]
 ---
 
 # Changelog
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
+
+## 2026-12-21 — Phone line: call filter and voicemail (built, not yet live)
+- New `app/api/voice/*` Twilio webhooks, `lib/voice/*`, `/admin/calls` page, `calls` table migration (not yet applied), daily purge cron in `vercel.json`, and `scripts/check-voice.mjs` added to `npm test`. See [[Features]], [[Security]], [[Tasks]].
 
 ## 2026-11-28 — Blog and Ilorin sermon SEO pass
 - Per-post share images (`opengraph-image` / `twitter-image`) for `/blog/[slug]`, `/ilorin/blog/[slug]` and the Ilorin index; `lib/ogCard.tsx` now shrinks long titles.

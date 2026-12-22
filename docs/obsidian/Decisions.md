@@ -2,7 +2,7 @@
 project: cac-salvation-center
 type: decisions
 status: active
-last_updated: 2026-09-07
+last_updated: 2026-12-21
 tags: [project/cac-salvation-center]
 ---
 
@@ -42,3 +42,6 @@ The sermon-to-blog plan explicitly notes: "This repo has no automated tests toda
 
 ## No canonical in the root layout
 `app/layout.tsx` deliberately does not set `alternates.canonical`. Next.js metadata inheritance applies a root-layout canonical to every page that does not override it, which silently declared `/store/success`, `/admin/login` and the 404 page to be duplicates of the homepage (found while working through the Search Console report, 2026-09-07). Every indexable page sets its own canonical; the homepage sets `/` in `app/page.tsx`.
+
+## Phone line: keypad menu first, free-form voice AI later (2026-12-21)
+Callers get a keypad menu (with 911/988 first) rather than an open-ended AI conversation. It is cheaper, predictable, and safer for callers in crisis. Claude is used only where it is strongest and least risky: tagging and summarizing voicemail transcripts. Every voicemail alerts staff whatever the AI says, and a missed urgent call alerts staff immediately instead of waiting for a voicemail. A decision-council check (verdict: proceed with changes) shaped these safeguards. Carrier forwarding on unanswered calls keeps both existing phones unchanged.

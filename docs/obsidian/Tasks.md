@@ -2,7 +2,7 @@
 project: cac-salvation-center
 type: tasks
 status: active
-last_updated: 2026-09-07
+last_updated: 2026-12-21
 tags: [project/cac-salvation-center]
 ---
 
@@ -45,3 +45,17 @@ Pulled the actual URL lists from every "why pages aren't indexed" row via Search
 
 - Search Console only has a verified URL-prefix property for `https://www.cacsalvationcenter.org/`, which excludes every subdomain (`cacna.`, `city.`, `ilorin.`, `blog.`). The Domain property `cacsalvationcenter.org` exists but is unverified. Verify it by adding the TXT record Search Console shows for it at Bluehost (the domain's DNS host, `ns1/ns2.bluehost.com`), then click Verify. A Domain property covers all subdomains and both http/https.
 - `cacna.cacsalvationcenter.org` is the CACNA site (separate repo `ezekielologunde/cacnorthamerica`, local checkout `Projects/Church/CACNA`, Vercel project `cacnorthamerica`). Its canonical, hreflang and sitemap all still point at `https://cacnorthamerica.vercel.app` because `NEXT_PUBLIC_SITE_URL` (Vercel env and `.env.local`) and the default in its `lib/site.ts` are the vercel.app host. Until that is `https://cacna.cacsalvationcenter.org`, Google will index the vercel.app host and treat the subdomain as a duplicate. That repo's own `lib/site.ts` comment lists the three places to update: the code default, `NEXT_PUBLIC_SITE_URL` in Vercel, and Supabase's auth redirect allow-list. Then redeploy and add a host-based redirect from `cacnorthamerica.vercel.app` to the subdomain.
+
+## Phone line go-live checklist (2026-12-21)
+Code is written and its logic tested locally (signature, TwiML, all menu paths); nothing is deployed or applied yet.
+- Apply `supabase/migrations/20261221000000_voicemail_calls.sql` (creates `calls` and the private `voicemails` bucket).
+- Create a Twilio account and one local number; set env vars in Vercel: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER`, `VOICE_LEADER_NUMBER`, `VOICE_ALERT_SMS`, `VOICE_ALERT_EMAILS`, `CRON_SECRET`, optional `ANTHROPIC_API_KEY`.
+- Point the Twilio number's voice webhook at `https://www.cacsalvationcenter.org/api/voice/incoming` (POST). Set a Twilio spend cap and restrict geo permissions to the US.
+- Start US SMS registration (A2P 10DLC, or toll-free verification) early; approval can take days to weeks. Email alerts work meanwhile.
+- Set unanswered-call forwarding to the Twilio number on the 443 (Comcast) and 410 (Verizon) lines; write down how to undo it.
+- Live-test about 20 calls: every menu path, an urgent call the leader declines, a hang-up mid-greeting, a voicemail (alert, audio, transcript). Verify the urgent `DialCallDuration` threshold (10 s) against real Twilio behaviour.
+- Register the spare VTech extension to the console (separate, no code involved).
+- Consider a daily digest so a failed alert shows up as a gap.
+- Phone line, verify against live Twilio: that `ParentCallSid` is sent to the screening URL (otherwise `leader_accepted_at` is never set and every urgent call looks unanswered, which is safe but noisy); that deleting Twilio's recording after transcription does not break anything; that the transcribe callback fires; and that US SMS actually delivers (Twilio returns success even when carriers filter unregistered texts). Confirm the model ID in `lib/voice/classify.ts` exists on your key.
+- Phone line, set a Twilio **fallback URL** (console, voice settings) pointing at a TwiML Bin that plays the 911/988 message and records a voicemail, so a broken webhook or base-URL mismatch never leaves callers with Twilio's error message. `VOICE_PUBLIC_BASE_URL` must match the webhook host exactly (www).
+- Phone line, Twilio's own call logs are not covered by the 90-day purge; check their retention in the Twilio console.
