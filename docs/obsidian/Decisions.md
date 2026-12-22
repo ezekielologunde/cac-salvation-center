@@ -2,7 +2,7 @@
 project: cac-salvation-center
 type: decisions
 status: active
-last_updated: 2026-12-21
+last_updated: 2026-12-22
 tags: [project/cac-salvation-center]
 ---
 
@@ -45,3 +45,6 @@ The sermon-to-blog plan explicitly notes: "This repo has no automated tests toda
 
 ## Phone line: keypad menu first, free-form voice AI later (2026-12-21)
 Callers get a keypad menu (with 911/988 first) rather than an open-ended AI conversation. It is cheaper, predictable, and safer for callers in crisis. Claude is used only where it is strongest and least risky: tagging and summarizing voicemail transcripts. Every voicemail alerts staff whatever the AI says, and a missed urgent call alerts staff immediately instead of waiting for a voicemail. A decision-council check (verdict: proceed with changes) shaped these safeguards. Carrier forwarding on unanswered calls keeps both existing phones unchanged.
+
+## Keep this site on Vercel; use Cloudflare for static and marketing sites
+During the December 2026 Vercel pause, simple sites were moved to Cloudflare Workers, but this site was left on Vercel because it carries Stripe, Supabase, Twilio voice webhooks and crons. If it must move, use OpenNext for Cloudflare on Next 16.5.3 and test every signed webhook and cron first. Moving it is not planned.

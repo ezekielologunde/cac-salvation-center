@@ -2,7 +2,7 @@
 project: cac-salvation-center
 type: changelog
 status: active
-last_updated: 2026-12-21
+last_updated: 2026-12-22
 tags: [project/cac-salvation-center]
 ---
 
@@ -10,8 +10,12 @@ tags: [project/cac-salvation-center]
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
 
+## 2026-12-22 — Vercel pause; other sites moved to Cloudflare
+- Vercel paused the Hobby team (HTTP 402) and then recovered. This site (`cac-salvation-center` project) was not moved and keeps running on Vercel. Other sites (preppa.live and several smaller ones) were moved to Cloudflare Workers. Details live in the Project Hub handoff "Vercel pause and Cloudflare moves", not in this repo.
+- The voice system (PR #46) is unchanged by this. See [[Decisions]] and [[Tasks]].
+
 ## 2026-12-21 — Phone line: call filter and voicemail (built, not yet live)
-- New `app/api/voice/*` Twilio webhooks, `lib/voice/*`, `/admin/calls` page, `calls` table migration (not yet applied), daily purge cron in `vercel.json`, and `scripts/check-voice.mjs` added to `npm test`. See [[Features]], [[Security]], [[Tasks]].
+- New `app/api/voice/*` Twilio webhooks, `lib/voice/*`, `/admin/calls` page, `calls` table migration (applied to Supabase 2026-12-22), daily purge cron in `vercel.json`, and `scripts/check-voice.mjs` added to `npm test`. See [[Features]], [[Security]], [[Tasks]].
 
 ## 2026-11-28 — Blog and Ilorin sermon SEO pass
 - Per-post share images (`opengraph-image` / `twitter-image`) for `/blog/[slug]`, `/ilorin/blog/[slug]` and the Ilorin index; `lib/ogCard.tsx` now shrinks long titles.
