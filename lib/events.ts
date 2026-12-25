@@ -160,14 +160,25 @@ export const specialEvents: ChurchEvent[] = [
     href: "/events/cacna-50th-anniversary", navLabel: "CACNA 50th Anniversary",
   },
   {
+    // Facts from cacna.org/events/ministers-retreat-2027. Times and fees are not
+    // published yet; the times below are a whole-day window for the calendar.
+    id: "ministers-retreat-2027",
+    summary: "CACNA's ministers' retreat on Zoom. Registration details are coming from CACNA.",
+    locationLabel: "On Zoom",
+    title: "2027 Ministers Retreat",
+    desc: "A time of refreshing, renewal and equipping for CACNA's ministers, held on Zoom. Zoom access and registration details will be shared by CACNA closer to the date.",
+    dateLabel: "March 22–26, 2027", timeLabel: "Times to be announced", month: "MAR", day: "22",
+    startLocal: "20270322T000000", endLocal: "20270326T235900",
+    href: "https://cacna.org/events/ministers-retreat-2027", navLabel: "Ministers Retreat",
+  },
+  {
     id: "holy-land-pilgrimage-2026",
-    summary: "Postponed to May 2027. Exact dates and the final price are still to be confirmed.",
-    locationLabel: "Israel & Egypt",
-    title: "Holy Land Pilgrimage — Postponed to May 2027",
-    desc: "CACNA Latunde Region Pilgrimage to Israel & Egypt, originally planned for November 2–12, 2026, has been postponed to sometime in May 2027. Exact dates and the final price are still to be confirmed. Contact: cacnapilgrimage@gmail.com | @cacnapilgrimage",
-    dateLabel: "May 2027", timeLabel: "Exact dates to be confirmed", month: "MAY", day: "TBC",
-    // Placeholder window (all of May 2027) for sorting only; see datesTbc.
-    startLocal: "20270501T000000", endLocal: "20270531T235900", datesTbc: true,
+    summary: "May 24–31, 2027, to Israel from New York (JFK). $3,859 per person; $500 deposit holds a seat.",
+    locationLabel: "Israel",
+    title: "Holy Land Pilgrimage 2027",
+    desc: "CACNA Latunde Region Pilgrimage to Israel, May 24–31, 2027, departing New York (JFK). $3,859 per person; a $500 deposit holds your seat. Register on cacna.org. Contact: cacnapilgrimage@gmail.com | @cacnapilgrimage",
+    dateLabel: "May 24–31, 2027", timeLabel: "8 days", month: "MAY", day: "24",
+    startLocal: "20270524T000000", endLocal: "20270531T235900",
     href: "/events/pilgrimage-2026", navLabel: "Holy Land Pilgrimage",
   },
 ];
