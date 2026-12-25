@@ -2,7 +2,7 @@
 project: cac-salvation-center
 type: security
 status: active
-last_updated: 2026-08-22
+last_updated: 2026-12-21
 tags: [project/cac-salvation-center]
 ---
 
@@ -41,3 +41,15 @@ In-memory only (`lib/rateLimit.ts`), applied to at least the checkout route. Res
 ## Secrets
 
 No `.env.example` is checked into the repo, so required env vars are only discoverable from source (`STRIPE_SECRET_KEY`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_GOOGLE_ADS_ID`, `NEXT_PUBLIC_ADSENSE_ID`, Resend/Cloudinary/Supabase keys, and — per the sermon-to-blog plan — future `YOUTUBE_API_KEY`, `SERMON_PLAYLIST_ID`, `ANTHROPIC_API_KEY`, `CRON_SECRET`). Consider adding a `.env.example` for onboarding (see [[Tasks]]).
+
+## Phone line webhooks (added 2026-12-21)
+- Every `/api/voice/*` webhook goes through `lib/voice/webhook.ts`: rate limit, then Twilio signature check (HMAC-SHA1 over the exact public URL plus sorted form fields, constant-time compare) before any work. The signed URL is built from `VOICE_PUBLIC_BASE_URL` plus the request path and query, so a wrong base URL makes valid requests fail closed.
+- The only outbound dial target is `VOICE_LEADER_NUMBER` from the environment; no number from a request is ever dialled. Phone numbers and credentials live only in env vars.
+- Recording downloads send Twilio credentials only to `api.twilio.com` for our own account SID (`isTwilioRecordingUrl`), and the recording SID is pattern-checked before it becomes a storage path.
+- `calls` table has RLS enabled with no policies (service role only). Audio is in the private `voicemails` bucket and reached only through 10-minute signed URLs on the admin page, which calls `requireAdmin()`.
+- Caller speech is untrusted: the transcript goes to Claude inside delimiters, the reply is validated against an allow-list, and it can only set a category, a summary and an urgent flag. Staff are alerted about every voicemail regardless of the AI result.
+- Purge route `/api/voice/purge` requires `Authorization: Bearer $CRON_SECRET` (Vercel Cron sends it) and deletes records and audio older than 90 days.
+- Maryland requires all-party consent to record; the greeting says "This call may be recorded" before any recording starts. A church leader should confirm the wording.
+
+### Phone line: review follow-ups (2026-12-21)
+A red-team and a fresh-eyes review led to these changes: an urgent call counts as connected only if the leader pressed 1 on the screening prompt (`leader_accepted_at`), never by call duration; voicemail rows are upserted so an alert can't be lost if the first database write failed; alert claims are released if every channel failed and a daily sweep re-sends them; Twilio's audio copy is deleted only after our private copy is saved and transcription is done; AI summaries go in email only, never SMS; one number can ring the leader at most 3 times an hour and past 5 voicemails an hour only email alerts are sent; every database helper degrades instead of throwing so a database outage never ends a live call in Twilio's error message; the admin page fetches open items without a recent-N cutoff; CSP gained `media-src` for Supabase audio. Known and accepted: signed Twilio requests can be replayed (no nonce); every admin can hear every voicemail; the greeting does not mention that transcripts are processed by Twilio, Anthropic and Resend (a church leader should decide on wording).

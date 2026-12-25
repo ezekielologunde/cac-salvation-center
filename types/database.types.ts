@@ -122,6 +122,75 @@ export type Database = {
         }
         Relationships: []
       }
+      calls: {
+        Row: {
+          alerted_at: string | null
+          call_sid: string
+          category: string | null
+          created_at: string
+          duration_seconds: number | null
+          flagged_urgent: boolean
+          forwarded_from: string | null
+          from_number: string
+          handled: boolean
+          id: string
+          kind: string | null
+          leader_accepted_at: string | null
+          menu_choice: string | null
+          outcome: string
+          recording_path: string | null
+          recording_sid: string | null
+          summary: string | null
+          to_number: string
+          transcript: string | null
+          urgent_alerted_at: string | null
+        }
+        Insert: {
+          alerted_at?: string | null
+          call_sid: string
+          category?: string | null
+          created_at?: string
+          duration_seconds?: number | null
+          flagged_urgent?: boolean
+          forwarded_from?: string | null
+          from_number?: string
+          handled?: boolean
+          id?: string
+          kind?: string | null
+          leader_accepted_at?: string | null
+          menu_choice?: string | null
+          outcome?: string
+          recording_path?: string | null
+          recording_sid?: string | null
+          summary?: string | null
+          to_number?: string
+          transcript?: string | null
+          urgent_alerted_at?: string | null
+        }
+        Update: {
+          alerted_at?: string | null
+          call_sid?: string
+          category?: string | null
+          created_at?: string
+          duration_seconds?: number | null
+          flagged_urgent?: boolean
+          forwarded_from?: string | null
+          from_number?: string
+          handled?: boolean
+          id?: string
+          kind?: string | null
+          leader_accepted_at?: string | null
+          menu_choice?: string | null
+          outcome?: string
+          recording_path?: string | null
+          recording_sid?: string | null
+          summary?: string | null
+          to_number?: string
+          transcript?: string | null
+          urgent_alerted_at?: string | null
+        }
+        Relationships: []
+      }
       connect_cards: {
         Row: {
           address: string | null

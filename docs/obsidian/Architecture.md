@@ -2,7 +2,7 @@
 project: cac-salvation-center
 type: architecture
 status: active
-last_updated: 2026-08-22
+last_updated: 2026-12-21
 tags: [project/cac-salvation-center]
 ---
 
@@ -49,3 +49,6 @@ Reusable homepage building blocks live in `components/sections/*` (Hero, Events,
 ## Planned but not yet built
 
 A full design spec and implementation plan exist for a **sermon-to-blog automation pipeline** (weekly cron job that transcribes new YouTube sermon uploads and publishes them as blog posts via Claude) at `docs/superpowers/specs/2026-08-02-sermon-to-blog-automation-design.md` and `docs/superpowers/plans/2026-08-02-sermon-to-blog-automation.md`. Not implemented yet — see [[Tasks]].
+
+## Phone line (added 2026-12-21)
+Twilio webhooks under `app/api/voice/` (incoming, menu, screen, screen-accept, urgent-result, recorded, transcribed, thanks, purge) with shared code in `lib/voice/` (`twilio.ts` pure signature and TwiML helpers, `webhook.ts` guard, `flows.ts` and `script.ts` call scripts, `calls.ts` DB helpers, `alerts.ts` SMS and email, `recordings.ts` audio archive, `classify.ts` Claude tagging, `config.ts` env). New Supabase table `calls` and private bucket `voicemails` (migration in `supabase/migrations/`). Admin UI at `/admin/calls`. `vercel.json` adds a daily cron for `/api/voice/purge`. Tests: `scripts/check-voice.mjs` (part of `npm test`). See [[Security]], [[Features]].

@@ -2,7 +2,7 @@
 project: cac-salvation-center
 type: features
 status: active
-last_updated: 2026-10-07
+last_updated: 2026-12-21
 tags: [project/cac-salvation-center]
 ---
 
@@ -43,3 +43,6 @@ See [[Architecture]] for how these are implemented.
 - Choir page (removed, commit `5a09ecc`).
 - "Who we are" / "What people say" homepage sections (removed, commit `69c88e6`).
 - "Forgot password?" button on admin login (removed in favor of the self-service reset flow, commit `0c8ef4f`).
+
+## Phone line: call filter and voicemail (built 2026-12-21, **not live yet**)
+Unanswered calls on the two church lines (443 white VTech/Comcast, 410 black Yealink/Verizon VoIP) are forwarded by the carriers to a Twilio number that hits `app/api/voice/*`. A greeting (911 and 988 first, plus a recording notice) leads to a keypad menu: 1 urgent (rings the church leader's mobile, leader presses 1 to accept, else voicemail and an immediate staff alert), 2 service info, 3 prayer voicemail, 4 or no keypress message voicemail. Voicemails are recorded, copied to a private Supabase bucket, transcribed by Twilio, tagged and summarized by Claude (advisory only), and staff get an SMS and email alert. `/admin/calls` lists calls with playback, transcript and a handled toggle. Data is purged after 90 days. See [[Security]], [[Decisions]], [[Tasks]].
