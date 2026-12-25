@@ -2,13 +2,17 @@
 project: cac-salvation-center
 type: changelog
 status: active
-last_updated: 2026-11-28
+last_updated: 2026-12-24
 tags: [project/cac-salvation-center]
 ---
 
 # Changelog
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
+
+## 2026-12-24: events synced with CACNA
+- Added the 2027 Ministers Retreat (March 22–26, Zoom).
+- Holy Land Pilgrimage now shows May 24–31, 2027, Israel only, $3,859 ($500 deposit); registration links to cacna.org.
 
 ## 2026-11-28 — Blog and Ilorin sermon SEO pass
 - Per-post share images (`opengraph-image` / `twitter-image`) for `/blog/[slug]`, `/ilorin/blog/[slug]` and the Ilorin index; `lib/ogCard.tsx` now shrinks long titles.
