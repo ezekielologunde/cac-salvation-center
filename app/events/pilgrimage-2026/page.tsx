@@ -3,29 +3,28 @@ import { FooterExperience } from "@/components/sections/FooterExperience";
 import { Reveal } from "@/components/ui/Reveal";
 import { RevealText } from "@/components/ui/RevealText";
 import Link from "next/link";
-import { MapPin, Flame, Waves, Landmark, Eye, ArrowLeft, Mail } from "lucide-react";
+import { MapPin, Waves, Landmark, Eye, ArrowLeft } from "lucide-react";
 import { specialEvents } from "@/lib/events";
 import { SITE, SITE_URL, CACNA_URL, breadcrumbJsonLd } from "@/lib/site";
 
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "Holy Land Pilgrimage — Postponed to May 2027 — CAC Salvation Center",
+  title: "Holy Land Pilgrimage, May 24–31, 2027 — CAC Salvation Center",
   description:
-    "The CACNA Latunde Region Pilgrimage to Israel & Egypt, originally planned for November 2–12, 2026, has been postponed to sometime in May 2027. Exact dates and the final price are still to be confirmed.",
+    "The CACNA Latunde Region Pilgrimage to Israel, May 24–31, 2027, departing New York (JFK). $3,859 per person; a $500 deposit holds your seat.",
   alternates: { canonical: "/events/pilgrimage-2026" },
 };
 
 const ev = specialEvents.find((e) => e.id === "holy-land-pilgrimage-2026")!;
 
-// Kept from the original plan; CACNA has not republished an itinerary for the
-// new dates, so these are labelled as the original plan on the page.
+// CACNA's published sample plan (cacna.org/events/pilgrimage-2026); the travel
+// agent confirms the final day-by-day itinerary.
 const highlights = [
-  { icon: Flame, label: "Burning Bush, Ten Commandments & Mount Horeb", desc: "Walk in Moses's footsteps in Egypt." },
-  { icon: MapPin, label: "Bethlehem, Nazareth & Jerusalem", desc: "Follow Jesus's steps through the towns where He was born, raised, and taught." },
-  { icon: Waves, label: "The Dead Sea", desc: "Float in the mineral-rich waters of the lowest point on earth." },
-  { icon: Landmark, label: "The Garden Tomb", desc: "Celebrate holy communion at the place of the resurrection." },
-  { icon: Eye, label: "Jericho & Mount of Temptation", desc: "Stand in ancient Jericho and see the wilderness mountain of Jesus's temptation." },
+  { icon: Waves, label: "The Jordan River", desc: "At Yardenit, go down into the river where Jesus was baptized." },
+  { icon: MapPin, label: "Galilee", desc: "A boat ride on the Sea of Galilee, the Mount of Beatitudes, Tabgha and Capernaum." },
+  { icon: Landmark, label: "Jerusalem and Bethlehem", desc: "Gethsemane, the Upper Room, the Via Dolorosa, communion at the Garden Tomb, and the Church of the Nativity." },
+  { icon: Eye, label: "Masada and the Dead Sea", desc: "Up to the desert fortress by cable car, then a float at the lowest point on earth." },
 ];
 
 export default function PilgrimagePage() {
@@ -34,14 +33,14 @@ export default function PilgrimagePage() {
     "@type": "Event",
     name: "Holy Land Pilgrimage (CACNA Latunde Region)",
     description: ev.desc,
-    // schema.org: a postponed event keeps its original dates until new ones are set.
-    startDate: "2026-11-02",
-    endDate: "2026-11-12",
-    eventStatus: "https://schema.org/EventPostponed",
+    startDate: "2027-05-24",
+    endDate: "2027-05-31",
+    eventStatus: "https://schema.org/EventRescheduled",
+    previousStartDate: "2026-11-02",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     image: `${SITE_URL}/images/congregation.jpg`,
     url: `${SITE_URL}/events/pilgrimage-2026`,
-    location: { "@type": "Place", name: "Israel & Egypt", address: { "@type": "PostalAddress", addressCountry: "IL" } },
+    location: { "@type": "Place", name: "Israel", address: { "@type": "PostalAddress", addressCountry: "IL" } },
     organizer: { "@type": "Church", name: SITE.name, url: SITE_URL },
     performer: { "@type": "Organization", name: "Christ Apostolic Church North America" },
   };
@@ -52,7 +51,7 @@ export default function PilgrimagePage() {
       <Nav heroDark />
 
       <div role="status" style={{ background: "#2c2825", padding: "13px clamp(20px,5vw,64px)", fontSize: 14, fontWeight: 600, color: "rgba(255,247,239,.8)" }}>
-        Postponed to May 2027 — exact dates and the final price are still to be confirmed.
+        Rescheduled from November 2026: now May 24–31, 2027.
       </div>
 
       {/* Hero */}
@@ -81,32 +80,32 @@ export default function PilgrimagePage() {
 
           <Reveal delay={200}>
             <p style={{ fontSize: "clamp(16px,1.9vw,20px)", color: "rgba(255,247,239,.78)", lineHeight: 1.72, maxWidth: 640, margin: "0 0 20px", textWrap: "pretty" }}>
-              The CACNA Latunde Region Pilgrimage to Israel &amp; Egypt, originally planned for November 2–12, 2026, has been postponed to sometime in May 2027.
+              The CACNA Latunde Region Pilgrimage to Israel, May 24–31, 2027, departing New York (JFK).
             </p>
             <p style={{ fontSize: "clamp(15px,1.8vw,18px)", color: "rgba(255,247,239,.62)", lineHeight: 1.72, maxWidth: 640, margin: "0 0 36px", textWrap: "pretty" }}>
-              Exact dates and the final price are still to be confirmed.
+              $3,859 per person. A $500 deposit holds your seat. Flights, hotels and times are still being set by the travel agent.
             </p>
           </Reveal>
 
           <Reveal delay={280}>
-            <a href="mailto:cacnapilgrimage@gmail.com?subject=Holy Land Pilgrimage — May 2027" className="btn-sheen press" style={{ display: "inline-flex", alignItems: "center", gap: 9, background: "var(--gold)", color: "var(--ink)", fontWeight: 800, fontSize: 16, padding: "16px 30px", borderRadius: 999, textDecoration: "none", boxShadow: "0 16px 40px rgba(232,163,61,.4)" }}>
-              <Mail size={17} strokeWidth={2} aria-hidden /> cacnapilgrimage@gmail.com
+            <a href="https://cacna.org/pilgrimage" target="_blank" rel="noopener noreferrer" className="btn-sheen press" style={{ display: "inline-flex", alignItems: "center", gap: 9, background: "var(--gold)", color: "var(--ink)", fontWeight: 800, fontSize: 16, padding: "16px 30px", borderRadius: 999, textDecoration: "none", boxShadow: "0 16px 40px rgba(232,163,61,.4)" }}>
+              Register on cacna.org <span aria-hidden>→</span>
             </a>
             <p style={{ fontSize: 14, color: "rgba(255,247,239,.55)", margin: "16px 0 0" }}>Contact: cacnapilgrimage@gmail.com | @cacnapilgrimage</p>
           </Reveal>
         </div>
       </section>
 
-      {/* Highlights of the original plan */}
+      {/* Highlights */}
       <section style={{ background: "var(--cream)", padding: "clamp(56px,7vw,90px) clamp(20px,5vw,64px)" }}>
         <div style={{ maxWidth: 960, margin: "0 auto" }}>
           <Reveal style={{ marginBottom: 36 }}>
-            <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: "2.5px", textTransform: "uppercase", color: "var(--red)", marginBottom: 12 }}>From the original plan</div>
+            <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: "2.5px", textTransform: "uppercase", color: "var(--red)", marginBottom: 12 }}>The sample plan</div>
             <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(26px,3.6vw,44px)", letterSpacing: "-.8px", color: "var(--ink)", margin: "0 0 12px" }}>
               Sacred sites on the route.
             </h2>
             <p style={{ fontSize: 15, color: "var(--ink-soft)", lineHeight: 1.7, maxWidth: 620, margin: 0 }}>
-              These highlights come from the original 2026 plan. The itinerary, dates and price for May 2027 are still to be confirmed by CACNA.
+              A sample plan: the travel agent confirms the final day-by-day itinerary.
             </p>
           </Reveal>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>

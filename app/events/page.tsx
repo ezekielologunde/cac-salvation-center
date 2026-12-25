@@ -22,27 +22,31 @@ function evPlace(id: string) {
   if (id === "cacna-convention-2026" || id === "cacna-convention-2027")
     return { "@type": "Place", name: "CAC Village", address: { "@type": "PostalAddress", streetAddress: "14051 Stahley Rd", addressLocality: "Blue Ridge Summit", addressRegion: "PA", postalCode: "17214", addressCountry: "US" } };
   if (id === "holy-land-pilgrimage-2026")
-    return { "@type": "Place", name: "Israel & Egypt (departing JFK)", address: { "@type": "PostalAddress", addressCountry: "IL" } };
+    return { "@type": "Place", name: "Israel", address: { "@type": "PostalAddress", addressCountry: "IL" } };
   if (id === "september-2026-fasting-prayer")
     return { "@type": "VirtualLocation", url: "https://zoom.us/j/84308624690" };
+  if (id === "ministers-retreat-2027")
+    return { "@type": "VirtualLocation", url: "https://cacna.org/events/ministers-retreat-2027" };
   return { "@type": "Place", name: SITE.name, address: { "@type": "PostalAddress", streetAddress: SITE.address.street, addressLocality: SITE.address.city, addressRegion: SITE.address.region, postalCode: SITE.address.postalCode, addressCountry: SITE.address.country } };
 }
 
 function evAttendanceMode(id: string) {
-  if (id === "september-2026-fasting-prayer") return "https://schema.org/OnlineEventAttendanceMode";
+  if (id === "september-2026-fasting-prayer" || id === "ministers-retreat-2027") return "https://schema.org/OnlineEventAttendanceMode";
   return "https://schema.org/OfflineEventAttendanceMode";
 }
 
 function evOffers(id: string) {
   // 2027 fees are unconfirmed: publish no offer rather than a made-up price.
-  if (id === "cacna-convention-2027") return undefined;
+  if (id === "cacna-convention-2027" || id === "ministers-retreat-2027") return undefined;
+  if (id === "holy-land-pilgrimage-2026")
+    return { "@type": "Offer", price: "3859", priceCurrency: "USD", availability: "https://schema.org/InStock", url: "https://cacna.org/pilgrimage", validFrom: "2026-01-01T00:00:00-05:00" };
   return { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock", url: `${SITE_URL}/events`, validFrom: "2026-01-01T00:00:00-05:00" };
 }
 
 function evPerformer(id: string) {
   if (id === "choir-anniversary-2026")
     return { "@type": "PerformingGroup", name: "CAC Salvation Center Choir" };
-  if (id === "holy-land-pilgrimage-2026" || id === "cacna-convention-2027")
+  if (id === "holy-land-pilgrimage-2026" || id === "cacna-convention-2027" || id === "ministers-retreat-2027")
     return { "@type": "Organization", name: "Christ Apostolic Church North America" };
   if (id === "september-2026-fasting-prayer")
     return { "@type": "Organization", name: "CACNA Men Association, Latunde Region" };
@@ -128,8 +132,7 @@ export default async function EventsPage() {
   const allSpecialEvents = [...specialEvents, ...dynamicEvents];
   const { upcoming, past } = splitByDate(allSpecialEvents);
 
-  // Events with unconfirmed dates (the postponed pilgrimage) stay out of the
-  // Event graph; their own page carries a Postponed Event instead.
+  // Events with unconfirmed dates stay out of the Event graph.
   const datedUpcoming = upcoming.filter((e) => !e.datesTbc);
   const eventsJsonLd = datedUpcoming.length > 0 ? {
     "@context": "https://schema.org",
@@ -142,7 +145,7 @@ export default async function EventsPage() {
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: evAttendanceMode(ev.id),
       image: ev.id === "september-2026-fasting-prayer" ? `${SITE_URL}/images/september-2026-fasting-prayer.jpg` : `${SITE_URL}/images/congregation.jpg`,
-      url: ev.href ? `${SITE_URL}${ev.href}` : `${SITE_URL}/events`,
+      url: ev.href ? new URL(ev.href, SITE_URL).href : `${SITE_URL}/events`,
       location: evPlace(ev.id),
       organizer: { "@type": "Church", name: SITE.name, url: SITE_URL },
       performer: evPerformer(ev.id),
