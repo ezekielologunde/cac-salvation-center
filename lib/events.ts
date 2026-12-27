@@ -181,6 +181,19 @@ export const specialEvents: ChurchEvent[] = [
     startLocal: "20270524T000000", endLocal: "20270531T235900",
     href: "/events/pilgrimage-2026", navLabel: "Holy Land Pilgrimage",
   },
+  {
+    // Date confirmed by the anniversary committee; theme from the save-the-date
+    // flyer. Time and activities are not decided yet; the times below are a
+    // whole-day window for the calendar.
+    id: "church-25th-anniversary-2027",
+    summary: "Silver Year celebration. Theme: God’s Faithfulness. All are welcome.",
+    locationLabel: "10710 Marriottsville Rd, Randallstown, MD",
+    title: "25th Church Anniversary — God’s Faithfulness",
+    desc: "CAC Salvation Center celebrates its Silver Year — 25 years of God’s faithfulness. Theme: “God’s Faithfulness” (Lamentations 3:22–23). 10710 Marriottsville Rd, Randallstown, MD 21133. All are welcome.",
+    dateLabel: "July 17, 2027", timeLabel: "Time to be announced", month: "JUL", day: "17",
+    startLocal: "20270717T000000", endLocal: "20270717T235900",
+    navLabel: "25th Anniversary",
+  },
 ];
 
 export const CACNA_LOCATION = "CAC Village, Blue Ridge Summit, PA";
@@ -255,7 +268,7 @@ export interface AnnualMoment {
 
 export const annualMoments: AnnualMoment[] = [
   { id: "macedonia-outreach", title: "Macedonia Outreach", when: "Annually", desc: "An annual mission to forgotten rural ministers in hard-to-reach and unreachable places — carrying the gospel where most cannot go. Follow the journey: @macedonia.outreach on Instagram." },
-  { id: "church-anniversary", title: "Church Anniversary", when: "July — 24 years strong in 2026", desc: "Celebrating God’s faithfulness to the Baltimore-Maryland DCC since 2002. Exact date announced from the pulpit each year." },
+  { id: "church-anniversary", title: "Church Anniversary", when: "July — 25 years in 2027", desc: "Celebrating God’s faithfulness to the Baltimore-Maryland DCC since 2002. Exact date announced from the pulpit each year." },
   { id: "graduation-sunday", title: "Graduation Ceremony", when: "August — annually", desc: "Honoring the graduates of our family — high school, college, and beyond. Date set fresh each year." },
   { id: "mothers-day", title: "Mother’s Day Sunday", when: "2nd Sunday of May", desc: "A Sunday set apart to celebrate and pray over every mother in the house." },
   { id: "fathers-day", title: "Father’s Day Sunday", when: "3rd Sunday of June", desc: "A Sunday set apart to honor the fathers of the Salvation Center family." },

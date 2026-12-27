@@ -2,13 +2,16 @@
 project: cac-salvation-center
 type: changelog
 status: active
-last_updated: 2026-12-24
+last_updated: 2026-12-27
 tags: [project/cac-salvation-center]
 ---
 
 # Changelog
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
+
+## 2026-12-27: 25th Church Anniversary added
+- July 17, 2027, theme “God’s Faithfulness”. Time and activities not yet decided.
 
 ## 2026-12-24: events synced with CACNA
 - Added the 2027 Ministers Retreat (March 22–26, Zoom).
