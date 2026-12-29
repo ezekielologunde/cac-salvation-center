@@ -8,8 +8,8 @@ export async function POST(req: Request) {
   const { params } = hook;
 
   if (params.Digits === "1") {
-    // The leader pressed 1: record it on the CALLER's row (the screening leg is a child call), so
-    // /urgent-result can tell a real accepted call from a voicemail or an unanswered prompt.
+    // The leader (or the staff member at an extension) pressed 1: record it on the CALLER's row (the screening leg is a child call), so
+    // /urgent-result and /extension-result can tell a real accepted call from a voicemail or an unanswered prompt.
     if (params.ParentCallSid) {
       await updateCall(params.ParentCallSid, { leader_accepted_at: new Date().toISOString() });
     }

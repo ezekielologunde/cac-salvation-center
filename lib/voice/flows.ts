@@ -1,8 +1,12 @@
 import "server-only";
 import { voiceConfig } from "./config";
 import type { CallKind } from "./calls";
+import type { Extension } from "./extensions";
 import { twiml } from "./twilio";
-import { GREETING, INFO, MESSAGE_PROMPT, PRAYER_PROMPT, THANKS, URGENT_HOLD, URGENT_UNAVAILABLE } from "./script";
+import {
+  directory, extensionHold, extensionUnavailable, greeting, INFO, MESSAGE_PROMPT, PRAYER_PROMPT, THANKS,
+  URGENT_HOLD, URGENT_UNAVAILABLE,
+} from "./script";
 
 const abs = (path: string) => `${voiceConfig().baseUrl}${path}`;
 
@@ -20,10 +24,10 @@ export function recordFlow(kind: CallKind, prompt: string): string {
   );
 }
 
-/** Greeting + keypad menu. No keypress falls through to voicemail, never to a dead end. */
-export function menuFlow(): string {
+/** Keypad prompt whose no-keypress path falls through to general voicemail, never to a dead end. */
+function gatherOrMessage(gather: string): string {
   return twiml.response(
-    twiml.gather(abs("/api/voice/menu"), twiml.say(GREETING), 8),
+    gather,
     twiml.say(MESSAGE_PROMPT),
     twiml.record({
       thanksAction: abs("/api/voice/thanks"),
@@ -32,6 +36,41 @@ export function menuFlow(): string {
     }),
     twiml.hangup(),
   );
+}
+
+/** Greeting + keypad menu. */
+export function menuFlow(): string {
+  const hasExtensions = voiceConfig().extensions.length > 0;
+  return gatherOrMessage(twiml.gather(abs("/api/voice/menu"), twiml.say(greeting(hasExtensions)), 8));
+}
+
+/** Reads the staff extensions and collects three digits. `invalid` is the second and last attempt. */
+export function directoryFlow(invalid = false): string {
+  return gatherOrMessage(
+    twiml.gather(
+      abs(`/api/voice/extension${invalid ? "?retry=1" : ""}`),
+      twiml.say(directory(voiceConfig().extensions, invalid)),
+      8,
+      3,
+    ),
+  );
+}
+
+/** Rings a staff member with a press-1-to-accept screen; falls back to /extension-result. */
+export function extensionDialFlow(ext: Extension): string {
+  return twiml.response(
+    twiml.say(extensionHold(ext.name)),
+    twiml.dial({
+      number: ext.number,
+      action: abs(`/api/voice/extension-result?ext=${ext.code}`),
+      screenUrl: abs(`/api/voice/screen?ext=${ext.code}`),
+      timeoutSeconds: 20,
+    }),
+  );
+}
+
+export function extensionVoicemailFlow(ext: Extension): string {
+  return recordFlow("message", extensionUnavailable(ext.name));
 }
 
 export function infoFlow(): string {

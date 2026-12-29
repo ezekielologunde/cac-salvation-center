@@ -60,17 +60,18 @@ ${lines.map((l) => `<p style="margin:0 0 10px;line-height:1.6">${escapeHtml(l)}<
  *
  * `smsLines` defaults to `lines`. Pass `[]` for text derived from caller speech (e.g. an AI
  * summary): that stays in the email and the admin page, and never goes out as an SMS from the
- * church's own number. `smsRecipients: false` sends email only (per-caller SMS cooldown).
+ * church's own number. `sms: false` sends email only (per-caller SMS cooldown). `extraSms` adds
+ * numbers for this alert only, e.g. the owner of the extension that was called.
  */
 export async function alertStaff(
   subject: string,
   lines: string[],
-  opts: { smsLines?: string[]; sms?: boolean } = {},
+  opts: { smsLines?: string[]; sms?: boolean; extraSms?: string[] } = {},
 ): Promise<boolean> {
   const cfg = voiceConfig();
   const smsText = `${subject}. ${(opts.smsLines ?? lines).join(" ")} ${ADMIN_URL}`.replace(/\s+/g, " ");
   const sends: Promise<boolean>[] = [sendEmail(subject, lines)];
-  if (opts.sms !== false) sends.push(...cfg.alertSms.map((n) => sendSms(n, smsText)));
+  if (opts.sms !== false) sends.push(...[...new Set([...cfg.alertSms, ...(opts.extraSms ?? [])])].map((n) => sendSms(n, smsText)));
   const results = await Promise.all(sends);
   return results.some(Boolean);
 }

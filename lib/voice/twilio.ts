@@ -68,8 +68,8 @@ export const twiml = {
   say: (text: string) => `<Say>${escapeXml(text)}</Say>`,
   pause: (seconds: number) => `<Pause length="${Math.max(1, Math.min(10, Math.floor(seconds)))}"/>`,
   hangup: () => `<Hangup/>`,
-  gather: (action: string, inner: string, timeoutSeconds = 6) =>
-    `<Gather input="dtmf" numDigits="1" timeout="${timeoutSeconds}" action="${escapeXml(action)}" method="POST">${inner}</Gather>`,
+  gather: (action: string, inner: string, timeoutSeconds = 6, numDigits = 1) =>
+    `<Gather input="dtmf" numDigits="${numDigits}" timeout="${timeoutSeconds}" action="${escapeXml(action)}" method="POST">${inner}</Gather>`,
   record: (opts: {
     thanksAction: string;
     statusCallback: string;

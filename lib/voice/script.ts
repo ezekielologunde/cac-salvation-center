@@ -2,7 +2,7 @@
 
 /** Safety message comes FIRST, before any menu option, and doubles as the recording notice
  *  (Maryland requires all parties' consent to record). */
-export const GREETING =
+export const greeting = (hasExtensions: boolean) =>
   "Thank you for calling Christ Apostolic Church, Salvation Center. " +
   "This call may be recorded. " +
   "If this is an emergency, hang up and dial nine, one, one. " +
@@ -10,6 +10,7 @@ export const GREETING =
   "For urgent pastoral help, press 1. " +
   "For service times and our address, press 2. " +
   "To leave a prayer request, press 3. " +
+  (hasExtensions ? "To reach someone by extension, press 5. " : "") +
   "To leave a message, press 4, or stay on the line.";
 
 export const INFO =
@@ -35,3 +36,20 @@ export const THANKS =
 /** Read to the church leader before an urgent call is connected. */
 export const SCREEN_PROMPT =
   "Urgent call from the Christ Apostolic Church Salvation Center line. Press 1 to accept.";
+
+/** "101" is read as "one zero one", not "one hundred and one". */
+const spell = (code: string) => code.split("").join(" ");
+
+export const directory = (extensions: { code: string; name: string }[], invalid: boolean) =>
+  (invalid ? "Sorry, that is not a valid extension. " : "") +
+  "Please enter the three digit extension. " +
+  extensions.map((e) => `For ${e.name}, ${spell(e.code)}.`).join(" ");
+
+export const extensionHold = (name: string) => `Please hold while we try to reach ${name}.`;
+
+export const extensionUnavailable = (name: string) =>
+  `${name} is not available right now. Please leave your name, your number, and your message after the tone. Press the pound key when you are finished.`;
+
+/** Read to a staff member before an extension call is connected. */
+export const extensionScreen = (name: string) =>
+  `Christ Apostolic Church Salvation Center call for ${name}. Press 1 to accept.`;

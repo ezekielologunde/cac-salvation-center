@@ -1,5 +1,7 @@
 import "server-only";
 import { alertStaff } from "./alerts";
+import { voiceConfig } from "./config";
+import { extensionFromChoice } from "./extensions";
 import { claimAlert, getCall, recentVoicemailsFrom, releaseAlert, type CallKind } from "./calls";
 
 const SMS_PER_CALLER_PER_HOUR = 5;
@@ -37,12 +39,15 @@ export async function sendVoicemailAlert(args: {
   durationSeconds: number;
 }): Promise<void> {
   if (!(await claimAlert(args.callSid, "alerted_at"))) return;
-  const from = args.from || (await getCall(args.callSid))?.from_number || "";
+  const row = await getCall(args.callSid);
+  const from = args.from || row?.from_number || "";
+  // A voicemail for an extension also texts its owner, on top of the usual staff alert.
+  const ext = extensionFromChoice(row?.menu_choice, voiceConfig().extensions);
   const noisy = from ? (await recentVoicemailsFrom(from)) > SMS_PER_CALLER_PER_HOUR : false;
   const delivered = await alertStaff(
-    voicemailLabel(args.kind),
+    ext ? `${voicemailLabel(args.kind)} for ${ext.name} (ext. ${ext.code})` : voicemailLabel(args.kind),
     [`From ${from || "an unknown number"}, ${args.durationSeconds} seconds.`],
-    { sms: !noisy || args.kind === "urgent" },
+    { sms: !noisy || args.kind === "urgent", extraSms: ext?.number ? [ext.number] : [] },
   );
   if (!delivered) await releaseAlert(args.callSid, "alerted_at");
 }

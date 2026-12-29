@@ -2,13 +2,16 @@
 project: cac-salvation-center
 type: changelog
 status: active
-last_updated: 2026-12-24
+last_updated: 2026-12-29
 tags: [project/cac-salvation-center]
 ---
 
 # Changelog
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
+
+## 2026-12-29 — Phone line: staff extensions (built, not yet live)
+- Menu option 5 reads out staff extensions from `VOICE_EXTENSIONS` and rings that person's mobile, with voicemail if they don't press 1 to accept. New routes `extension` and `extension-result`, `lib/voice/extensions.ts`, extension labels on `/admin/calls`, and `scripts/check-voice-routes.mjs` added to `npm test`. No database change. See [[Features]], [[Decisions]], [[Tasks]].
 
 ## 2026-12-24: events synced with CACNA
 - Added the 2027 Ministers Retreat (March 22–26, Zoom).

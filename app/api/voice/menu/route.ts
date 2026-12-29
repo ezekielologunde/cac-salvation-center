@@ -2,7 +2,7 @@ import { after } from "next/server";
 import { recentCallsFrom, updateCall } from "@/lib/voice/calls";
 import { sendUrgentMissedAlert } from "@/lib/voice/notify";
 import { voiceConfig } from "@/lib/voice/config";
-import { infoFlow, messageFlow, prayerFlow, urgentDialFlow, urgentFallbackFlow } from "@/lib/voice/flows";
+import { directoryFlow, infoFlow, messageFlow, prayerFlow, urgentDialFlow, urgentFallbackFlow } from "@/lib/voice/flows";
 import { readWebhook, xml } from "@/lib/voice/webhook";
 
 // One number can ring the leader's mobile at most this many times an hour; beyond that the caller
@@ -36,6 +36,7 @@ export async function POST(req: Request) {
     await updateCall(callSid, { menu_choice: "prayer" });
     return xml(prayerFlow());
   }
+  if (digit === "5" && voiceConfig().extensions.length > 0) return xml(directoryFlow());
   await updateCall(callSid, { menu_choice: "message" });
   return xml(messageFlow());
 }

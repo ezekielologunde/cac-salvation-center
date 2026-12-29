@@ -1,6 +1,7 @@
 import { requireAdmin } from "@/lib/supabase/require-admin";
 import ActionButton from "@/components/admin/ActionButton";
-import { VOICE_BUCKET } from "@/lib/voice/config";
+import { VOICE_BUCKET, voiceConfig } from "@/lib/voice/config";
+import { extensionFromChoice } from "@/lib/voice/extensions";
 import type { CallRow } from "@/lib/voice/calls";
 import { markCallHandled, markCallUnhandled } from "./actions";
 
@@ -9,6 +10,8 @@ const OUTCOME_LABEL: Record<string, string> = {
   info: "Heard service info",
   urgent_connected: "Urgent — connected to leader",
   urgent_unanswered: "Urgent — NOT answered",
+  ext_connected: "Extension — connected",
+  ext_unanswered: "Extension — not answered",
   voicemail: "Voicemail",
 };
 
@@ -20,6 +23,7 @@ function when(iso: string) {
 
 function CallCard({ call, audioUrl }: { call: CallRow; audioUrl: string | null }) {
   const urgent = call.flagged_urgent || call.outcome === "urgent_unanswered";
+  const ext = extensionFromChoice(call.menu_choice, voiceConfig().extensions);
   const label = OUTCOME_LABEL[call.outcome] ?? call.outcome;
   const pill = (text: string, hot: boolean) => (
     <span style={{
@@ -39,6 +43,7 @@ function CallCard({ call, audioUrl }: { call: CallRow; audioUrl: string | null }
             {call.from_number ? <a href={`tel:${call.from_number}`} style={{ color: "inherit", textDecoration: "none" }}>{call.from_number}</a> : "Unknown number"}
             {urgent && pill("URGENT", true)}
             {call.kind === "prayer" && pill("Prayer", false)}
+            {ext && pill(`Ext. ${ext.code} ${ext.name}`, false)}
             {call.category && pill(call.category, false)}
           </p>
           <p style={{ fontSize: 12.5, color: "var(--ink-soft)", margin: 0 }}>
@@ -86,7 +91,7 @@ export default async function CallsPage() {
     supabase
       .from("calls")
       .select("*")
-      .or("handled.eq.true,outcome.in.(started,info,urgent_connected)")
+      .or("handled.eq.true,outcome.in.(started,info,urgent_connected,ext_connected,ext_unanswered)")
       .order("created_at", { ascending: false })
       .limit(100),
   ]);

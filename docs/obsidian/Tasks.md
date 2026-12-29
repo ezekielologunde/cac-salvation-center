@@ -2,7 +2,7 @@
 project: cac-salvation-center
 type: tasks
 status: active
-last_updated: 2026-12-22
+last_updated: 2026-12-29
 tags: [project/cac-salvation-center]
 ---
 
@@ -50,6 +50,7 @@ Pulled the actual URL lists from every "why pages aren't indexed" row via Search
 Code is written and its logic tested locally (signature, TwiML, all menu paths); the database migration has been applied to Supabase; the rest is not live yet.
 - ~~Apply `supabase/migrations/20261221000000_voicemail_calls.sql`~~ Done 2026-12-22 (creates `calls` and the private `voicemails` bucket).
 - Create a Twilio account and one local number; set env vars in Vercel: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER`, `VOICE_LEADER_NUMBER`, `VOICE_ALERT_SMS`, `VOICE_ALERT_EMAILS`, `CRON_SECRET`, optional `ANTHROPIC_API_KEY`.
+- For extensions, set `VOICE_EXTENSIONS` in Vercel as comma-separated `code|name|mobile`, e.g. `101|Pastor|+14105550101,102|Church Office|+14105550102,103|Choir|` (3-digit codes; leave the mobile empty for voicemail only). Never use the 443 or 410 church lines as a mobile here: they forward back to Twilio and would loop.
 - Point the Twilio number's voice webhook at `https://www.cacsalvationcenter.org/api/voice/incoming` (POST). Set a Twilio spend cap and restrict geo permissions to the US.
 - Start US SMS registration (A2P 10DLC, or toll-free verification) early; approval can take days to weeks. Email alerts work meanwhile.
 - Set unanswered-call forwarding to the Twilio number on the 443 (Comcast) and 410 (Verizon) lines; write down how to undo it.

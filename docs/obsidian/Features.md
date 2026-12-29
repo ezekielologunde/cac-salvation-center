@@ -2,7 +2,7 @@
 project: cac-salvation-center
 type: features
 status: active
-last_updated: 2026-12-21
+last_updated: 2026-12-29
 tags: [project/cac-salvation-center]
 ---
 
@@ -45,4 +45,4 @@ See [[Architecture]] for how these are implemented.
 - "Forgot password?" button on admin login (removed in favor of the self-service reset flow, commit `0c8ef4f`).
 
 ## Phone line: call filter and voicemail (built 2026-12-21, **not live yet**)
-Unanswered calls on the two church lines (443 white VTech/Comcast, 410 black Yealink/Verizon VoIP) are forwarded by the carriers to a Twilio number that hits `app/api/voice/*`. A greeting (911 and 988 first, plus a recording notice) leads to a keypad menu: 1 urgent (rings the church leader's mobile, leader presses 1 to accept, else voicemail and an immediate staff alert), 2 service info, 3 prayer voicemail, 4 or no keypress message voicemail. Voicemails are recorded, copied to a private Supabase bucket, transcribed by Twilio, tagged and summarized by Claude (advisory only), and staff get an SMS and email alert. `/admin/calls` lists calls with playback, transcript and a handled toggle. Data is purged after 90 days. See [[Security]], [[Decisions]], [[Tasks]].
+Unanswered calls on the two church lines (443 white VTech/Comcast, 410 black Yealink/Verizon VoIP) are forwarded by the carriers to a Twilio number that hits `app/api/voice/*`. A greeting (911 and 988 first, plus a recording notice) leads to a keypad menu: 1 urgent (rings the church leader's mobile, leader presses 1 to accept, else voicemail and an immediate staff alert), 2 service info, 3 prayer voicemail, 4 or no keypress message voicemail, 5 staff extensions (offered only when `VOICE_EXTENSIONS` is set: the caller enters three digits, that person's mobile rings and they press 1 to accept, else a voicemail that also texts them). Voicemails are recorded, copied to a private Supabase bucket, transcribed by Twilio, tagged and summarized by Claude (advisory only), and staff get an SMS and email alert. `/admin/calls` lists calls with playback, transcript and a handled toggle. Data is purged after 90 days. See [[Security]], [[Decisions]], [[Tasks]].

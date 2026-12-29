@@ -2,7 +2,7 @@
 project: cac-salvation-center
 type: security
 status: active
-last_updated: 2026-12-21
+last_updated: 2026-12-29
 tags: [project/cac-salvation-center]
 ---
 
@@ -44,7 +44,7 @@ No `.env.example` is checked into the repo, so required env vars are only discov
 
 ## Phone line webhooks (added 2026-12-21)
 - Every `/api/voice/*` webhook goes through `lib/voice/webhook.ts`: rate limit, then Twilio signature check (HMAC-SHA1 over the exact public URL plus sorted form fields, constant-time compare) before any work. The signed URL is built from `VOICE_PUBLIC_BASE_URL` plus the request path and query, so a wrong base URL makes valid requests fail closed.
-- The only outbound dial target is `VOICE_LEADER_NUMBER` from the environment; no number from a request is ever dialled. Phone numbers and credentials live only in env vars.
+- The only outbound dial targets are `VOICE_LEADER_NUMBER` and the mobiles in `VOICE_EXTENSIONS`, both from the environment (one caller can ring the same extension at most 5 times an hour); no number from a request is ever dialled. Phone numbers and credentials live only in env vars.
 - Recording downloads send Twilio credentials only to `api.twilio.com` for our own account SID (`isTwilioRecordingUrl`), and the recording SID is pattern-checked before it becomes a storage path.
 - `calls` table has RLS enabled with no policies (service role only). Audio is in the private `voicemails` bucket and reached only through 10-minute signed URLs on the admin page, which calls `requireAdmin()`.
 - Caller speech is untrusted: the transcript goes to Claude inside delimiters, the reply is validated against an allow-list, and it can only set a category, a summary and an urgent flag. Staff are alerted about every voicemail regardless of the AI result.
