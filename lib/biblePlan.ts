@@ -229,8 +229,8 @@ export const bibleReadingPlan: BibleReadingWeek[] = [
   },
   {
     week: 47,
-    theme: "Ezra, Haggai & Zechariah 1–8 → John 16, 1 John 1–4",
-    sun: "Ezra 1–2; John 16",
+    theme: "Ezra, Haggai & Zechariah 1–8 → John 21, 1 John 1–4",
+    sun: "Ezra 1–2; John 21",
     mon: "Ezra 3–4; Psalm 92; 1 John 1",
     tue: "Haggai; Zechariah 1; Psalm 138; 1 John 2",
     wed: "Zechariah 2–5; Psalm 93; 1 John 3",
