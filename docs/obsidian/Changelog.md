@@ -10,6 +10,10 @@ tags: [project/cac-salvation-center]
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
 
+## 2026-12-29: December fasting and prayer, reading plan weeks 46–52
+- Monthly Fasting & Prayer entry now shows December 29–31, 2026, theme “Oh! Lord, act for the sake of your name.”, with the Crossover Night in the sanctuary.
+- Weeks 46, 47, 50, 51 and 52 added to `lib/biblePlan.ts` from the weekly flyers (48 and 49 already matched). Week 47 Sunday is kept as printed (“John 16”); John 21 is probably meant. Weeks 35, 37 and 40 are still absent.
+
 ## 2026-12-29: Bible Study 41, 42 and 43 posts
 - **Balaam's Blessings** (Numbers 22–24), **Leadership Transition and Inheritance** (25–27) and **Offerings for the Festivals** (28–29) added to `lib/blog.ts`, adapted from the Unified Bible Study Manual (41 and 42 from page photos, 43 from a document). Printed questions are shortened.
 - Study 41's page 157 was not supplied, so its printed conclusion and prayer points are not included.
