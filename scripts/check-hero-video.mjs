@@ -36,7 +36,9 @@ check("hero has a Pause/Play toggle with aria-pressed", /aria-pressed=\{videoPau
 
 const online = read("app/online/page.tsx");
 const facade = read("components/ui/YouTubeFacade.tsx");
-check("/online renders no eager iframe", !/<iframe/.test(online) && /<YouTubeFacade/.test(online));
+// Lazy embeds (the Spotify show) are fine; any other iframe loads with the page.
+const eager = (online.match(/<iframe\b[\s\S]*?\/>/g) ?? []).filter((tag) => !/loading="lazy"/.test(tag));
+check("/online renders no eager iframe", eager.length === 0 && /<YouTubeFacade/.test(online));
 check("facade creates the iframe only after a tap", /if \(active\)[\s\S]*<iframe/.test(facade) && /onClick=\{\(\) => setActive\(true\)\}/.test(facade));
 check("facade player uses youtube-nocookie.com", /youtube-nocookie\.com\/embed/.test(facade) && !/www\.youtube\.com\/embed/.test(facade));
 
