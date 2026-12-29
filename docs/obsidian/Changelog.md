@@ -2,13 +2,18 @@
 project: cac-salvation-center
 type: changelog
 status: active
-last_updated: 2026-12-27
+last_updated: 2026-12-29
 tags: [project/cac-salvation-center]
 ---
 
 # Changelog
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
+
+## 2026-12-29: Bible Study 41, 42 and 43 posts
+- **Balaam's Blessings** (Numbers 22–24), **Leadership Transition and Inheritance** (25–27) and **Offerings for the Festivals** (28–29) added to `lib/blog.ts`, adapted from the Unified Bible Study Manual (41 and 42 from page photos, 43 from a document). Printed questions are shortened.
+- Study 41's page 157 was not supplied, so its printed conclusion and prayer points are not included.
+- Not in `CACNA_ORG_CANONICAL_SLUGS`: add them once the same posts are live on cacna.org.
 
 ## 2026-12-27: 25th Church Anniversary added
 - July 17, 2027, theme “God’s Faithfulness”. Time and activities not yet decided.
