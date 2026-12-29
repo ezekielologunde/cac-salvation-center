@@ -13,6 +13,23 @@ Condensed from `git log` (reconstructed from full history after unshallowing the
 ## 2026-12-29 — Phone line: staff extensions (built, not yet live)
 - Menu option 5 reads out staff extensions from `VOICE_EXTENSIONS` and rings that person's mobile, with voicemail if they don't press 1 to accept. New routes `extension` and `extension-result`, `lib/voice/extensions.ts`, extension labels on `/admin/calls`, and `scripts/check-voice-routes.mjs` added to `npm test`. No database change. See [[Features]], [[Decisions]], [[Tasks]].
 
+## 2026-12-29: Good Women prayer line, week 47 and video check
+- `/prayer` shows the CACNA Good Women Prayerline, 10 Minutes with My Maker, (978) 890-8900, code 91919191. The flyer gives no time or day.
+- Week 47 Sunday corrected from John 16 to John 21.
+- `scripts/check-hero-video.mjs` now allows lazy iframes on `/online`; it had failed since the Spotify show embed was added.
+
+## 2026-12-29: December fasting and prayer, reading plan weeks 46–52
+- Monthly Fasting & Prayer entry now shows December 29–31, 2026, theme “Oh! Lord, act for the sake of your name.”, with the Crossover Night in the sanctuary.
+- Weeks 46, 47, 50, 51 and 52 added to `lib/biblePlan.ts` from the weekly flyers (48 and 49 already matched). Week 47 Sunday is kept as printed (“John 16”); John 21 is probably meant. Weeks 35, 37 and 40 are still absent.
+
+## 2026-12-29: Bible Study 41, 42 and 43 posts
+- **Balaam's Blessings** (Numbers 22–24), **Leadership Transition and Inheritance** (25–27) and **Offerings for the Festivals** (28–29) added to `lib/blog.ts`, adapted from the Unified Bible Study Manual (41 and 42 from page photos, 43 from a document). Printed questions are shortened.
+- Study 41's page 157 was not supplied, so its printed conclusion and prayer points are not included.
+- Not in `CACNA_ORG_CANONICAL_SLUGS`: add them once the same posts are live on cacna.org.
+
+## 2026-12-27: 25th Church Anniversary added
+- July 17, 2027, theme “God’s Faithfulness”. Time and activities not yet decided.
+
 ## 2026-12-24: events synced with CACNA
 - Added the 2027 Ministers Retreat (March 22–26, Zoom).
 - Holy Land Pilgrimage now shows May 24–31, 2027, Israel only, $3,859 ($500 deposit); registration links to cacna.org.

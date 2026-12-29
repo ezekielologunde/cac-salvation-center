@@ -23,25 +23,28 @@ const AI_BOTS = [
   "Meta-ExternalAgent",
 ];
 
+// Everyone is welcome to crawl the public site; admin and checkout are private.
+const CRAWL_RULES = {
+  allow: "/",
+  disallow: [
+    "/admin", "/admin/", "/store/success",
+    // This domain ran WordPress before this Next.js rebuild. These paths
+    // are leftovers Google still remembers crawling (theme assets,
+    // uploads, category archives) that now 404 correctly — disallowing
+    // them stops the repeat crawl attempts Search Console keeps
+    // flagging under "Page indexing / Not found (404)".
+    "/wp-content/", "/wp-admin/", "/wp-includes/", "/wp-json/", "/xmlrpc.php",
+    "/category/",
+  ],
+};
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      // Everyone is welcome to crawl the public site; admin and checkout are private.
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: [
-          "/admin", "/admin/", "/store/success",
-          // This domain ran WordPress before this Next.js rebuild. These paths
-          // are leftovers Google still remembers crawling (theme assets,
-          // uploads, category archives) that now 404 correctly — disallowing
-          // them stops the repeat crawl attempts Search Console keeps
-          // flagging under "Page indexing / Not found (404)".
-          "/wp-content/", "/wp-admin/", "/wp-includes/", "/wp-json/", "/xmlrpc.php",
-          "/category/",
-        ],
-      },
-      { userAgent: AI_BOTS, allow: "/" },
+      { userAgent: "*", ...CRAWL_RULES },
+      // A bot that has its own group ignores the "*" group, so the named bots
+      // need the same rules or they lose the private paths.
+      { userAgent: AI_BOTS, ...CRAWL_RULES },
       // Google Ads' landing-page crawler ignores the "*" group, so it must be
       // addressed by name or Ads can't verify the pages it sends traffic to.
       { userAgent: ["AdsBot-Google", "AdsBot-Google-Mobile"], allow: "/" },

@@ -181,6 +181,19 @@ export const specialEvents: ChurchEvent[] = [
     startLocal: "20270524T000000", endLocal: "20270531T235900",
     href: "/events/pilgrimage-2026", navLabel: "Holy Land Pilgrimage",
   },
+  {
+    // Date confirmed by the anniversary committee; theme from the save-the-date
+    // flyer. Time and activities are not decided yet; the times below are a
+    // whole-day window for the calendar.
+    id: "church-25th-anniversary-2027",
+    summary: "Silver Year celebration. Theme: God’s Faithfulness. All are welcome.",
+    locationLabel: "10710 Marriottsville Rd, Randallstown, MD",
+    title: "25th Church Anniversary — God’s Faithfulness",
+    desc: "CAC Salvation Center celebrates its Silver Year — 25 years of God’s faithfulness. Theme: “God’s Faithfulness” (Lamentations 3:22–23). 10710 Marriottsville Rd, Randallstown, MD 21133. All are welcome.",
+    dateLabel: "July 17, 2027", timeLabel: "Time to be announced", month: "JUL", day: "17",
+    startLocal: "20270717T000000", endLocal: "20270717T235900",
+    navLabel: "25th Anniversary",
+  },
 ];
 
 export const CACNA_LOCATION = "CAC Village, Blue Ridge Summit, PA";
@@ -229,9 +242,9 @@ export const monthlyServices: ChurchEvent[] = [
   {
     id: "monthly-fasting-prayer",
     title: "3 Days Monthly Fasting & Prayer",
-    desc: "A monthly reset for the whole house — three days of fasting and prayer. Daily 5:00–5:30 AM and 3:00–4:00 PM on the conference line, with a 7:00 PM Zoom service the first two nights, closing into the Crossover Service. This month's theme: “Lord deliver me from the evil spirit of unforgiveness” (Matthew 6:12). Conference Line: 857-216-6700, code 531312 · Zoom ID: 846 3538 8414, passcode 351844.",
+    desc: "A monthly reset for the whole house — three days of fasting and prayer. Daily 5:00–5:30 AM and 3:00–4:00 PM on the conference line, and a 7:00 PM Zoom service. December 29–31, 2026 closes into the Crossover Night, 10:00 PM in the church sanctuary. This month's theme: “Oh! Lord, act for the sake of your name.” Conference Line: 857-216-6700, code 531312 · Zoom ID: 846 3538 8414, passcode 351844.",
     dateLabel: "Last 3 days of every month", timeLabel: "5:00–5:30 AM & 3:00–4:00 PM ET",
-    startLocal: "20260729T050000", endLocal: "20260731T220000",
+    startLocal: "20261229T050000", endLocal: "20261231T220000",
   },
   {
     id: "crossover-service",
@@ -255,7 +268,7 @@ export interface AnnualMoment {
 
 export const annualMoments: AnnualMoment[] = [
   { id: "macedonia-outreach", title: "Macedonia Outreach", when: "Annually", desc: "An annual mission to forgotten rural ministers in hard-to-reach and unreachable places — carrying the gospel where most cannot go. Follow the journey: @macedonia.outreach on Instagram." },
-  { id: "church-anniversary", title: "Church Anniversary", when: "July — 24 years strong in 2026", desc: "Celebrating God’s faithfulness to the Baltimore-Maryland DCC since 2002. Exact date announced from the pulpit each year." },
+  { id: "church-anniversary", title: "Church Anniversary", when: "July — 25 years in 2027", desc: "Celebrating God’s faithfulness to the Baltimore-Maryland DCC since 2002. Exact date announced from the pulpit each year." },
   { id: "graduation-sunday", title: "Graduation Ceremony", when: "August — annually", desc: "Honoring the graduates of our family — high school, college, and beyond. Date set fresh each year." },
   { id: "mothers-day", title: "Mother’s Day Sunday", when: "2nd Sunday of May", desc: "A Sunday set apart to celebrate and pray over every mother in the house." },
   { id: "fathers-day", title: "Father’s Day Sunday", when: "3rd Sunday of June", desc: "A Sunday set apart to honor the fathers of the Salvation Center family." },
