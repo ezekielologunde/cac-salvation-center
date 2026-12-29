@@ -2,6 +2,7 @@ import { after } from "next/server";
 import { alertStaff } from "@/lib/voice/alerts";
 import { claimAlert, getCall, releaseAlert, upsertCall } from "@/lib/voice/calls";
 import { classifyTranscript } from "@/lib/voice/classify";
+import { voiceConfig } from "@/lib/voice/config";
 import { deleteTwilioRecording } from "@/lib/voice/recordings";
 import { readWebhook } from "@/lib/voice/webhook";
 
@@ -36,6 +37,7 @@ export async function POST(req: Request) {
     if (result.urgent && (await claimAlert(callSid, "urgent_alerted_at"))) {
       const delivered = await alertStaff("Voicemail looks URGENT", [result.summary || "Please listen as soon as you can."], {
         smsLines: ["Please listen as soon as you can."],
+        extraSms: [voiceConfig().leaderNumber],
       });
       if (!delivered) await releaseAlert(callSid, "urgent_alerted_at");
     }

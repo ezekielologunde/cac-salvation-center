@@ -16,7 +16,7 @@ export async function sendUrgentMissedAlert(callSid: string, from: string): Prom
   const delivered = await alertStaff("URGENT call not answered", [
     `Someone pressed 1 for urgent pastoral help from ${from || "an unknown number"} and the leader did not pick up.`,
     "Please call them back.",
-  ]);
+  ], { extraSms: [voiceConfig().leaderNumber] });
   if (!delivered) await releaseAlert(callSid, "urgent_alerted_at");
 }
 
@@ -42,12 +42,15 @@ export async function sendVoicemailAlert(args: {
   const row = await getCall(args.callSid);
   const from = args.from || row?.from_number || "";
   // A voicemail for an extension also texts its owner, on top of the usual staff alert.
-  const ext = extensionFromChoice(row?.menu_choice, voiceConfig().extensions);
+  // Spiritual matters (prayer, urgent) also text the church leader.
+  const { extensions, leaderNumber } = voiceConfig();
+  const ext = extensionFromChoice(row?.menu_choice, extensions);
+  const pastoral = args.kind === "prayer" || args.kind === "urgent";
   const noisy = from ? (await recentVoicemailsFrom(from)) > SMS_PER_CALLER_PER_HOUR : false;
   const delivered = await alertStaff(
     ext ? `${voicemailLabel(args.kind)} for ${ext.name} (ext. ${ext.code})` : voicemailLabel(args.kind),
     [`From ${from || "an unknown number"}, ${args.durationSeconds} seconds.`],
-    { sms: !noisy || args.kind === "urgent", extraSms: ext?.number ? [ext.number] : [] },
+    { sms: !noisy || args.kind === "urgent", extraSms: [ext?.number ?? "", pastoral ? leaderNumber : ""] },
   );
   if (!delivered) await releaseAlert(args.callSid, "alerted_at");
 }

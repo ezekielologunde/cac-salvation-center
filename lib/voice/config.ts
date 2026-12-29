@@ -12,7 +12,7 @@ function list(raw: string | undefined): string[] {
  *
  *   TWILIO_AUTH_TOKEN / TWILIO_ACCOUNT_SID  Twilio credentials (webhook verification, recordings, SMS)
  *   TWILIO_FROM_NUMBER                      Twilio number SMS alerts are sent from (E.164)
- *   VOICE_LEADER_NUMBER                     church leader's mobile that urgent calls ring (E.164)
+ *   VOICE_LEADER_NUMBER                     church leader's mobile: urgent calls ring it; urgent and prayer alerts text it (E.164)
  *   VOICE_EXTENSIONS                        staff extensions, `code|name|mobile` comma-separated (see extensions.ts)
  *   VOICE_ALERT_SMS                         comma-separated E.164 numbers texted on every voicemail
  *   VOICE_ALERT_EMAILS                      comma-separated emails notified on every voicemail

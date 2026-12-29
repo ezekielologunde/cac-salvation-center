@@ -7,11 +7,12 @@ import { registerHooks } from "node:module";
 
 const BASE = "https://voice.test";
 const TOKEN = "test-token";
+const LEADER = "+14105550109";
 const PASTOR = "+14105550101";
 const OFFICE = "+14105550102";
 Object.assign(process.env, {
   TWILIO_AUTH_TOKEN: TOKEN, TWILIO_ACCOUNT_SID: "ACtest", TWILIO_FROM_NUMBER: "+14105550100",
-  VOICE_PUBLIC_BASE_URL: BASE, VOICE_LEADER_NUMBER: "+14105550109", VOICE_ALERT_SMS: `+14105550108,${OFFICE}`,
+  VOICE_PUBLIC_BASE_URL: BASE, VOICE_LEADER_NUMBER: LEADER, VOICE_ALERT_SMS: `+14105550108,${OFFICE}`,
 });
 delete process.env.RESEND_API_KEY;
 delete process.env.ANTHROPIC_API_KEY;
@@ -21,6 +22,7 @@ const EXTENSIONS = `101|Pastor & Team|${PASTOR},102|Church Office|${OFFICE},103|
 const rows = new Map();
 const background = [];
 const texts = [];
+let aiReply = null;
 class Query {
   filters = [];
   constructor() { this.run = () => [...rows.values()].filter((r) => this.filters.every((f) => f(r))); }
@@ -47,6 +49,7 @@ globalThis.fetch = async (url, init) => {
     texts.push({ to: init.body.get("To"), body: init.body.get("Body") });
     return new Response("{}", { status: 201 });
   }
+  if (String(url).includes("api.anthropic.com")) return Response.json({ content: [{ type: "text", text: JSON.stringify(aiReply) }] });
   return new Response("", { status: 404 });
 };
 console.error = () => {}; // expected noise: no audio to archive
@@ -155,7 +158,34 @@ for (const [code, name, expected] of [
   await post("menu", { ...c.p, Digits: "4" });
   texts.length = 0;
   await post("recorded?kind=message", { CallSid: c.p.CallSid, RecordingStatus: "completed", RecordingDuration: "5", RecordingSid: "RE2" });
-  assert.ok(texts.length === 2 && !texts.some((t) => t.to === PASTOR));
+  assert.ok(texts.length === 2 && !texts.some((t) => t.to === PASTOR || t.to === LEADER));
+}
+
+// --- prayer and urgent voicemails, and a missed urgent call, also text the church leader ---
+for (const [digit, kind] of [["3", "prayer"], ["1", "urgent"]]) {
+  const c = await call();
+  await post("menu", { ...c.p, Digits: digit });
+  if (kind === "urgent") {
+    texts.length = 0;
+    await post("urgent-result", { ...c.p, DialCallStatus: "no-answer" });
+    assert.ok(texts.some((t) => t.to === LEADER && t.body.startsWith("URGENT call not answered")));
+  }
+  texts.length = 0;
+  await post(`recorded?kind=${kind}`, { CallSid: c.p.CallSid, RecordingStatus: "completed", RecordingDuration: "9", RecordingSid: "RE3" });
+  assert.deepEqual(texts.map((t) => t.to).sort(), [LEADER, "+14105550108", OFFICE].sort(), `${kind} reaches the leader and staff`);
+}
+
+// --- a voicemail the AI reads as urgent texts the leader too, without the caller's words ---
+{
+  const c = await call();
+  await post("menu", { ...c.p, Digits: "4" });
+  process.env.ANTHROPIC_API_KEY = "test";
+  aiReply = { category: "pastoral", urgent: true, summary: "SECRET" };
+  texts.length = 0;
+  await post("transcribed?kind=message", { CallSid: c.p.CallSid, TranscriptionStatus: "completed", TranscriptionText: "help" });
+  delete process.env.ANTHROPIC_API_KEY;
+  assert.ok(texts.some((t) => t.to === LEADER), "leader is told");
+  assert.ok(!texts.some((t) => t.body.includes("SECRET")), "the summary never goes out by text");
 }
 
 // --- voicemail-only extension, wrong extension, repeat caller, forged request ---
