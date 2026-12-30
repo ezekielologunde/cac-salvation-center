@@ -242,7 +242,7 @@ export const monthlyServices: ChurchEvent[] = [
   {
     id: "monthly-fasting-prayer",
     title: "3 Days Monthly Fasting & Prayer",
-    desc: "A monthly reset for the whole house — three days of fasting and prayer. Daily 5:00–5:30 AM and 3:00–4:00 PM on the conference line, and a 7:00 PM Zoom service. December 29–31, 2026 closes into the Crossover Night, 10:00 PM in the church sanctuary. This month's theme: “Oh! Lord, act for the sake of your name.” Conference Line: 857-216-6700, code 531312 · Zoom ID: 846 3538 8414, passcode 351844.",
+    desc: "A monthly reset for the whole house — three days of fasting and prayer. Daily 5:00–5:30 AM and 3:00–4:00 PM on the conference line, and a 7:00 PM Zoom service. December 29–31, 2026 closes into the Crossover Night, 9:00 PM in the church sanctuary. This month's theme: “Oh! Lord, act for the sake of your name.” Conference Line: 857-216-6700, code 531312 · Zoom ID: 846 3538 8414, passcode 351844.",
     dateLabel: "Last 3 days of every month", timeLabel: "5:00–5:30 AM & 3:00–4:00 PM ET",
     startLocal: "20261229T050000", endLocal: "20261231T220000",
   },
@@ -250,8 +250,8 @@ export const monthlyServices: ChurchEvent[] = [
     id: "crossover-service",
     title: "Cross Over Service",
     desc: "Crossing into the new month with the family — a late-night service of thanksgiving, prayer, and prophecy.",
-    dateLabel: "Last day of every month", timeLabel: "10:00 PM ET",
-    startLocal: "20260630T220000", endLocal: "20260701T000000",
+    dateLabel: "Last day of every month", timeLabel: "9:00 PM ET",
+    startLocal: "20260630T210000", endLocal: "20260701T000000",
     recurMonthly: "-1",
   },
 ];

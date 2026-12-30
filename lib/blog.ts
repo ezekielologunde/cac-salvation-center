@@ -299,6 +299,9 @@ export const POSTS: BlogPost[] = [
       "**Four oracles.** Balak took Balaam from one high place to another, hoping for a curse (22:36–41). He heard blessing each time: Israel is set apart and cannot be cursed (23:7–10); God does not change, and Israel is strong and protected (23:18–24); Israel's future is fruitful and victorious (24:3–9); and a vision of Israel's dominion with a prophecy that points to Christ (24:15–24). Balak was angry, but Balaam could only say what God commanded (24:10–14).",
       "The study's questions for reflection: _Does fear ever make you forget that God is in control, as it did Balak? Can you see God's protection even when you do not know the danger? Are you tempted to compromise your obedience to God, like Balaam? How do you stay confident in God's blessing when others oppose or harm you?_",
       "God used a pagan prophet and a talking donkey to keep His covenant. He works in ways we do not see, and that gives us comfort, confidence and security against spiritual attack.",
+      "**To close.** What God has blessed, no one can curse. Our part is to trust His protection, including the protection we never see, and to say and do only what He asks of us, even when there is a reward for doing otherwise.",
+      "**Prayer points:** _Lord, help me not to forget that You are in control when I am afraid. Thank You for protecting me from dangers I do not know about. Keep me from trading obedience for gain, as Balaam was tempted to do. Make me confident in Your blessing when others oppose me._",
+      "_The closing paragraph and prayer points were written for this website from Numbers 22–24 and the study's reflection questions. They are not the manual's text._",
     ],
   },
   {
