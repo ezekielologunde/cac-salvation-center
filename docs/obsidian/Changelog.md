@@ -18,7 +18,7 @@ Condensed from `git log` (reconstructed from full history after unshallowing the
 - The plan now covers weeks 21–52 with no gaps.
 
 ## 2026-12-29 — Phone line: staff extensions (built, not yet live)
-- Menu option 5 reads out staff extensions from `VOICE_EXTENSIONS` and rings that person's mobile, with voicemail if they don't press 1 to accept. New routes `extension` and `extension-result`, `lib/voice/extensions.ts`, extension labels on `/admin/calls`, and `scripts/check-voice-routes.mjs` added to `npm test`. Prayer and urgent alerts now also text the church leader. No database change. See [[Features]], [[Decisions]], [[Tasks]].
+- Menu option 5 reads out staff extensions from `VOICE_EXTENSIONS` and rings that person's mobile, with voicemail if they don't press 1 to accept. New routes `extension` and `extension-result`, `lib/voice/extensions.ts`, extension labels on `/admin/calls`, and `scripts/check-voice-routes.mjs` added to `npm test`. Prayer and urgent alerts now also text the church leader. A missed urgent call still alerts if its first database write was lost, and `/admin/calls` pages through open calls instead of stopping at 300. No database change. See [[Features]], [[Decisions]], [[Tasks]].
 
 ## 2026-12-29: Good Women prayer line, week 47 and video check
 - `/prayer` shows the CACNA Good Women Prayerline, 10 Minutes with My Maker, (978) 890-8900, code 91919191. The flyer gives no time or day.

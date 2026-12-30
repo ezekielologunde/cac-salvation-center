@@ -175,6 +175,30 @@ for (const [digit, kind] of [["3", "prayer"], ["1", "urgent"]]) {
   assert.deepEqual(texts.map((t) => t.to).sort(), [LEADER, "+14105550108", OFFICE].sort(), `${kind} reaches the leader and staff`);
 }
 
+// --- the first insert was lost: a missed urgent call is still recorded and still alerts ---
+{
+  const c = await call();
+  rows.delete(c.p.CallSid);
+  assert.match((await post("menu", { ...c.p, Digits: "1" })).body, /<Dial/);
+  assert.equal(c.row()?.from_number, c.p.From, "pressing 1 restores the row before the leader is rung");
+  rows.delete(c.p.CallSid);
+  texts.length = 0;
+  await post("urgent-result", { ...c.p, DialCallStatus: "no-answer" });
+  assert.equal(c.row()?.outcome, "urgent_unanswered");
+  assert.ok(texts.some((t) => t.to === LEADER && t.body.includes(c.p.From)), "leader is told who called");
+}
+{
+  const leader = process.env.VOICE_LEADER_NUMBER;
+  process.env.VOICE_LEADER_NUMBER = "";
+  const c = await call();
+  rows.delete(c.p.CallSid);
+  texts.length = 0;
+  await post("menu", { ...c.p, Digits: "1" });
+  process.env.VOICE_LEADER_NUMBER = leader;
+  assert.equal(c.row()?.outcome, "urgent_unanswered");
+  assert.ok(texts.length > 0, "an urgent call that could not be rung through still alerts staff");
+}
+
 // --- a voicemail the AI reads as urgent texts the leader too, without the caller's words ---
 {
   const c = await call();

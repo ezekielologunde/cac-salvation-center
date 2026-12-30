@@ -1,5 +1,5 @@
 import { after } from "next/server";
-import { recentCallsFrom, updateCall } from "@/lib/voice/calls";
+import { recentCallsFrom, updateCall, upsertUrgentCall } from "@/lib/voice/calls";
 import { sendUrgentMissedAlert } from "@/lib/voice/notify";
 import { voiceConfig } from "@/lib/voice/config";
 import { directoryFlow, infoFlow, messageFlow, prayerFlow, urgentDialFlow, urgentFallbackFlow } from "@/lib/voice/flows";
@@ -19,11 +19,11 @@ export async function POST(req: Request) {
   if (digit === "1") {
     const { leaderNumber } = voiceConfig();
     const recent = await recentCallsFrom(params.From ?? "", "urgent");
-    await updateCall(callSid, { menu_choice: "urgent" });
+    await upsertUrgentCall(params);
     // No leader number configured, or this number is hammering the line: still capture the message.
     if (leaderNumber && recent < URGENT_DIALS_PER_CALLER_PER_HOUR) return xml(urgentDialFlow(leaderNumber));
     // Never dialed, so /urgent-result won't run: record the missed urgent call and alert staff here.
-    await updateCall(callSid, { outcome: "urgent_unanswered" });
+    await upsertUrgentCall(params, { outcome: "urgent_unanswered" });
     const from = params.From ?? "";
     after(() => sendUrgentMissedAlert(callSid, from));
     return xml(urgentFallbackFlow());

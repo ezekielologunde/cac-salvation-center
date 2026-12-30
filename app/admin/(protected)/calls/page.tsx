@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireAdmin } from "@/lib/supabase/require-admin";
 import ActionButton from "@/components/admin/ActionButton";
 import { VOICE_BUCKET, voiceConfig } from "@/lib/voice/config";
@@ -76,18 +77,22 @@ function CallCard({ call, audioUrl }: { call: CallRow; audioUrl: string | null }
   );
 }
 
-export default async function CallsPage() {
+const OPEN_PER_PAGE = 300;
+
+export default async function CallsPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+  const page = Math.max(1, Math.min(1000, Math.trunc(Number((await searchParams).page)) || 1));
+  const firstOpen = (page - 1) * OPEN_PER_PAGE;
   const { supabase } = await requireAdmin();
-  // Open items are fetched on their own, with no recent-N cutoff, so a flood of junk calls can never
-  // push an unhandled urgent call off the page. Everything else is the latest 100.
+  // Open items are fetched on their own and paged, so a flood of junk calls can never put an unhandled
+  // urgent call out of reach. Everything else is the latest 100.
   const [openResult, restResult] = await Promise.all([
     supabase
       .from("calls")
-      .select("*")
+      .select("*", { count: "exact" })
       .eq("handled", false)
       .in("outcome", ["voicemail", "urgent_unanswered"])
       .order("created_at", { ascending: false })
-      .limit(300),
+      .range(firstOpen, firstOpen + OPEN_PER_PAGE - 1),
     supabase
       .from("calls")
       .select("*")
@@ -96,6 +101,7 @@ export default async function CallsPage() {
       .limit(100),
   ]);
   const open = (openResult.data ?? []) as CallRow[];
+  const openTotal = openResult.count ?? open.length;
   const rest = (restResult.data ?? []) as CallRow[];
   const calls = [...open, ...rest];
 
@@ -112,8 +118,8 @@ export default async function CallsPage() {
       <div style={{ marginBottom: 28 }}>
         <h1 style={{ fontSize: 22, fontWeight: 700, color: "var(--ink)", margin: "0 0 6px", display: "flex", alignItems: "center", gap: 12 }}>
           Calls &amp; Voicemail
-          {open.length > 0 && (
-            <span style={{ background: "var(--red)", color: "white", borderRadius: 20, fontSize: 13, fontWeight: 700, padding: "3px 11px" }}>{open.length}</span>
+          {openTotal > 0 && (
+            <span style={{ background: "var(--red)", color: "white", borderRadius: 20, fontSize: 13, fontWeight: 700, padding: "3px 11px" }}>{openTotal}</span>
           )}
         </h1>
         <p style={{ fontSize: 14, color: "var(--ink-soft)", margin: 0 }}>
@@ -121,9 +127,16 @@ export default async function CallsPage() {
         </p>
       </div>
 
+      {(page > 1 || openTotal > firstOpen + open.length) && (
+        <nav aria-label="Open calls pages" style={{ display: "flex", gap: 16, fontSize: 14, fontWeight: 600, marginBottom: 16 }}>
+          {page > 1 && <Link href={`/admin/calls?page=${page - 1}`} style={{ color: "var(--red)" }}>Newer open calls</Link>}
+          {openTotal > firstOpen + open.length && <Link href={`/admin/calls?page=${page + 1}`} style={{ color: "var(--red)" }}>Older open calls</Link>}
+        </nav>
+      )}
+
       {open.length === 0 ? (
         <div style={{ background: "white", borderRadius: 12, padding: "48px 32px", textAlign: "center", color: "var(--ink-soft)", boxShadow: "0 1px 4px rgba(0,0,0,0.07)", marginBottom: 40 }}>
-          <p style={{ fontSize: 16, margin: 0 }}>Nothing waiting for follow-up.</p>
+          <p style={{ fontSize: 16, margin: 0 }}>{page > 1 ? "No open calls on this page." : "Nothing waiting for follow-up."}</p>
         </div>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 48 }}>

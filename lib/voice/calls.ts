@@ -51,6 +51,20 @@ export async function upsertCall(call: CallInsert): Promise<boolean> {
   }
 }
 
+/**
+ * Records progress on an urgent call, creating the row if the first insert was lost to a database
+ * blip. Without a row the alert claim matches nothing, so a missed urgent call would alert nobody.
+ */
+export function upsertUrgentCall(params: Record<string, string>, patch: CallUpdate = {}): Promise<boolean> {
+  return upsertCall({
+    ...patch,
+    call_sid: params.CallSid ?? "",
+    from_number: (params.From ?? "").slice(0, 40),
+    to_number: (params.To ?? "").slice(0, 40),
+    menu_choice: "urgent",
+  });
+}
+
 /** Returns true only if a row was actually updated. */
 export async function updateCall(callSid: string, patch: CallUpdate): Promise<boolean> {
   try {

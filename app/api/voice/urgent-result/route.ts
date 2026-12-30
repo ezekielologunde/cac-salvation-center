@@ -1,5 +1,5 @@
 import { after } from "next/server";
-import { getCall, updateCall } from "@/lib/voice/calls";
+import { getCall, updateCall, upsertUrgentCall } from "@/lib/voice/calls";
 import { sendUrgentMissedAlert } from "@/lib/voice/notify";
 import { urgentFallbackFlow } from "@/lib/voice/flows";
 import { isUrgentConnected, twiml } from "@/lib/voice/twilio";
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
     return xml(twiml.response(twiml.hangup()));
   }
 
-  await updateCall(callSid, { outcome: "urgent_unanswered" });
+  await upsertUrgentCall(params, { outcome: "urgent_unanswered" });
   const from = params.From ?? "";
   // Alert NOW, not when (or if) a voicemail arrives: the caller may hang up without leaving one.
   after(() => sendUrgentMissedAlert(callSid, from));
