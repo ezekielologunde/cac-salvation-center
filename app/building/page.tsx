@@ -250,7 +250,7 @@ export default function BuildingPage() {
                 Give to the Building Fund <ArrowRight size={17} strokeWidth={2.5} aria-hidden />
               </Link>
               <p style={{ fontSize: 13, color: "var(--ink-soft)", marginTop: 16 }}>
-                Mark your gift &ldquo;<strong style={{ color: "var(--ink)" }}>Building Fund</strong>&rdquo; on Zelle, Tithe.ly, or Givelify.
+                Mark your gift &ldquo;<strong style={{ color: "var(--ink)" }}>Building Fund</strong>&rdquo; on Zelle or Tithe.ly.
               </p>
             </div>
           </Reveal>

@@ -5,7 +5,7 @@ import { FooterExperience } from "@/components/sections/FooterExperience";
 import { Reveal } from "@/components/ui/Reveal";
 import { IconBadge } from "@/components/ui/IconBadge";
 import Link from "next/link";
-import { Banknote, Phone, HeartHandshake, Building2, ArrowRight } from "lucide-react";
+import { Banknote, Phone, Building2, ArrowRight } from "lucide-react";
 
 const amounts = [25, 50, 100, 250, 500];
 const funds = ["Tithes & Offerings", "Missions", "Building Fund"];
@@ -101,26 +101,6 @@ export default function GivingPage() {
                 {displayAmount ? `Give $${displayAmount} via Tithe.ly →` : "Give via Tithe.ly →"}
               </a>
               <p style={{ fontSize: 12.5, color: "var(--ink-soft)", textAlign: "center", marginTop: 14 }}>Secure · Tax-deductible · No account required</p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={140}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 14, margin: "26px 0 22px", color: "var(--ink-soft)", fontSize: 12, fontWeight: 700, letterSpacing: "2px", textTransform: "uppercase" }}>
-              <span style={{ flex: 1, height: 1, background: "var(--line)" }} aria-hidden />
-              Or use Givelify
-              <span style={{ flex: 1, height: 1, background: "var(--line)" }} aria-hidden />
-            </div>
-            <div style={{ background: "linear-gradient(135deg,#1B130E,#3a2a1f)", borderRadius: 22, padding: "28px 28px", display: "flex", alignItems: "center", gap: 22, flexWrap: "wrap", boxShadow: "0 18px 44px rgba(27,19,14,.18)" }}>
-              <div style={{ display: "grid", placeItems: "center", width: 56, height: 56, borderRadius: 16, background: "linear-gradient(135deg,var(--flame),var(--red))", flexShrink: 0, boxShadow: "0 10px 22px rgba(214,40,40,.32)" }}>
-                <HeartHandshake size={26} strokeWidth={2} color="#fff" aria-hidden />
-              </div>
-              <div style={{ flex: "1 1 220px" }}>
-                <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 20, color: "#fff", margin: "0 0 4px" }}>Give on Givelify</h3>
-                <p style={{ fontSize: 14, color: "rgba(255,247,239,.7)", margin: 0, lineHeight: 1.55 }}>Search <strong style={{ color: "#fff", fontWeight: 700 }}>&ldquo;CAC Salvation Center · Randallstown&rdquo;</strong> in the Givelify app or web.</p>
-              </div>
-              <a href="https://www.givelify.com/" target="_blank" rel="noopener noreferrer" className="press" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#fff", color: "var(--ink)", fontWeight: 800, fontSize: 14.5, padding: "13px 22px", borderRadius: 999, textDecoration: "none" }}>
-                Open Givelify <ArrowRight size={16} strokeWidth={2.5} aria-hidden />
-              </a>
             </div>
           </Reveal>
         </div>

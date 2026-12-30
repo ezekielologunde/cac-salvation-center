@@ -36,7 +36,7 @@ export const SEARCH_INDEX: SearchItem[] = [
   { title: "CACNA 2026", desc: "National convention July 13–18, Blue Ridge Summit PA", href: "/events/cacna-2026", tag: "Event", keywords: "cacna 2026 national convention july blue ridge summit pennsylvania north america" },
   { title: "Good Women Anniversary", desc: "Annual celebration of womanhood in faith — June 28", href: "/events/good-women-anniversary", tag: "Event", keywords: "good women anniversary womanhood faith celebration june 28" },
   // Give
-  { title: "Giving", desc: "Tithe & offering — Zelle, Tithe.ly, Givelify, in-person", href: "/giving", tag: "Page", keywords: "giving tithe offering donate zelle givelify tithely first fruits" },
+  { title: "Giving", desc: "Tithe & offering — Zelle, Tithe.ly, in-person", href: "/giving", tag: "Page", keywords: "giving tithe offering donate zelle tithely first fruits" },
   { title: "Building Project", desc: "A house for His Name — multi-million dollar building fund", href: "/building", tag: "Page", keywords: "building project fund capital campaign sanctuary house of god construction" },
   // Resources
   { title: "Blog & News", desc: "Salvation Herald — stories, devotionals, and church news", href: "/blog", tag: "Blog", keywords: "blog news salvation herald stories articles devotional reflections" },

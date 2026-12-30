@@ -131,14 +131,13 @@ export const FAQ_ITEMS: FaqItem[] = [
   // Source: app/giving/page.tsx: ZELLE constant ("(443) 675-8889") and the
   // Zelle card ("add your name + fund ... in the memo"); `funds` ("Tithes &
   // Offerings", "Missions", "Building Fund"); the Tithe.ly "Give online
-  // securely" section; the Givelify card (search "CAC Salvation Center ·
-  // Randallstown"); "More ways to give" > "In person" ("Cash or check
+  // securely" section; "More ways to give" > "In person" ("Cash or check
   // (payable to CAC Salvation Center) during any Sunday service").
   {
     id: "giving",
     question: "How do I give?",
     answer:
-      'You can give by Zelle to (443) 675-8889, adding your name and the fund (Tithes & Offerings, Missions, or Building Fund) in the memo. You can also give by card online through Tithe.ly, or on Givelify by searching for "CAC Salvation Center · Randallstown". In person, give cash or a check payable to CAC Salvation Center during any Sunday service.',
+      'You can give by Zelle to (443) 675-8889, adding your name and the fund (Tithes & Offerings, Missions, or Building Fund) in the memo. You can also give by card online through Tithe.ly. In person, give cash or a check payable to CAC Salvation Center during any Sunday service.',
     links: [{ label: "Give", href: "/giving" }],
   },
 
