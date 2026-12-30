@@ -10,6 +10,9 @@ tags: [project/cac-salvation-center]
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
 
+## 2026-12-30: Givelify removed
+- The church does not use Givelify. Its card on `/giving` and its mentions on `/building`, the FAQ and site search are gone. Zelle, Tithe.ly, in-person and phone giving are unchanged.
+
 ## 2026-12-30: Prayer line time
 - `/prayer` now gives the Good Women Prayerline time, daily at 8:00 AM ET, matching cacna.org.
 
