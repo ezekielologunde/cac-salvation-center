@@ -20,7 +20,7 @@ export const SEARCH_INDEX: SearchItem[] = [
   { title: "Salvation City", desc: "Our Rosedale, MD assembly — Salvation City campus", href: "/salvationcity", tag: "Page", keywords: "rosedale salvation city campus maryland assembly branch" },
   { title: "Devotional", desc: "Daily Word, podcast, and spiritual reflections", href: "/devotional", tag: "Page", keywords: "devotional daily word podcast reflection morning bible" },
   { title: "Bible Reading Plan", desc: "Hope for Today — structured weekly Bible readings", href: "/bible-plan", tag: "Page", keywords: "bible reading plan hope today scripture weekly study" },
-  { title: "Good Women Prayerline", desc: "10 Minutes with My Maker: (978) 890-8900, code 91919191", href: "/prayer#good-women-prayerline", tag: "Page", keywords: "good women prayer line 10 minutes with my maker cacna" },
+  { title: "Good Women Prayerline", desc: "10 Minutes with My Maker: daily 8:00 AM ET, (978) 890-8900, code 91919191", href: "/prayer#good-women-prayerline", tag: "Page", keywords: "good women prayer line 10 minutes with my maker cacna" },
   { title: "Prayer", desc: "Submit a prayer request. Daily 5 AM prayer line: (857) 216-6700", href: "/prayer", tag: "Page", keywords: "prayer request intercession prayer line 5am urgent personal" },
   { title: "Salvation", desc: "Accept Jesus Christ as Lord and Saviour today", href: "/salvation", tag: "Page", keywords: "salvation born again accept christ jesus gospel sinner forgiveness eternal life" },
   // Visit

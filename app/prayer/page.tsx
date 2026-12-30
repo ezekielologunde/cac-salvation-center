@@ -75,7 +75,7 @@ export default function PrayerPage() {
       <section id="good-women-prayerline" style={{ background: "var(--ink)", padding: "clamp(40px,5vw,64px) clamp(20px,5vw,64px)", textAlign: "center" }}>
         <Reveal style={{ maxWidth: 720, margin: "0 auto" }}>
           <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(24px,3vw,38px)", letterSpacing: "-.6px", color: "var(--cream)", margin: "0 0 10px" }}>10 Minutes with My Maker</h2>
-          <p style={{ fontSize: 15, color: "rgba(255,247,239,.7)", margin: "0 0 22px" }}>The CACNA Good Women Prayerline.</p>
+          <p style={{ fontSize: 15, color: "rgba(255,247,239,.7)", margin: "0 0 22px" }}>The CACNA Good Women Prayerline. A daily morning prayer at 8:00 AM ET (7:00 AM CT, 5:00 AM PT).</p>
           <a href="tel:+19788908900" className="press-lg" style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "var(--cream)", color: "var(--ink)", fontWeight: 800, fontSize: 16, padding: "16px 32px", borderRadius: 999, textDecoration: "none" }}>
             (978) 890-8900
           </a>
