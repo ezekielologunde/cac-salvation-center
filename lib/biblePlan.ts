@@ -140,8 +140,15 @@ export const bibleReadingPlan: BibleReadingWeek[] = [
     wed: "Isaiah 17–19; Psalm 62; 1 Corinthians 1",
     thu: "Isaiah 20–22; 1 Corinthians 2",
   },
-  // Week 35 is missing here -- not supplied when Week 36 was added
-  // (2026-09-10). Add it if the reading card for that week turns up.
+  {
+    week: 35,
+    theme: "Isaiah, 2 Chronicles & 2 Kings → 1 Corinthians 3–7",
+    sun: "Isaiah 23–25; 1 Corinthians 3",
+    mon: "Isaiah 26–29; Psalm 65; 1 Corinthians 4",
+    tue: "Isaiah 30–32; 1 Corinthians 5",
+    wed: "Isaiah 33–35; 1 Corinthians 6",
+    thu: "2 Chronicles 28; 2 Kings 17; Psalm 66; 1 Corinthians 7",
+  },
   {
     week: 36,
     theme: "2 Kings & Isaiah → 1 Corinthians 8–12",
@@ -151,8 +158,15 @@ export const bibleReadingPlan: BibleReadingWeek[] = [
     wed: "2 Kings 20; Isaiah 38–40; Psalm 68; 1 Corinthians 11",
     thu: "Isaiah 41–44; 1 Corinthians 12",
   },
-  // Week 37 is missing here -- not supplied when Week 38 was added
-  // (2026-09-20). Add it if the reading card for that week turns up.
+  {
+    week: 37,
+    theme: "Isaiah → 1 Corinthians 13 – 2 Corinthians 1",
+    sun: "Isaiah 45–48; 1 Corinthians 13",
+    mon: "Isaiah 49–52; Psalm 69; 1 Corinthians 14",
+    tue: "Isaiah 53–55; Psalm 128; 1 Corinthians 15",
+    wed: "Isaiah 56–59; Psalm 70; 1 Corinthians 16",
+    thu: "Isaiah 60–63; 2 Corinthians 1",
+  },
   {
     week: 38,
     theme: "Isaiah, 2 Kings & Nahum → 2 Corinthians 2–6",
@@ -171,8 +185,15 @@ export const bibleReadingPlan: BibleReadingWeek[] = [
     wed: "Jeremiah 5–7; Psalm 75; 2 Corinthians 10",
     thu: "Jeremiah 8–10; 2 Corinthians 11",
   },
-  // Week 40 is missing here -- not supplied when Week 41 was added
-  // (2026-10-18). Add it if the reading card for that week turns up.
+  {
+    week: 40,
+    theme: "Jeremiah → 2 Corinthians 12 – James 3",
+    sun: "Jeremiah 11–13; 2 Corinthians 12",
+    mon: "Jeremiah 14–16; Psalm 76; 2 Corinthians 13",
+    tue: "Jeremiah 17–20; James 1",
+    wed: "Jeremiah 22–23, 26; Psalm 77; James 2",
+    thu: "Jeremiah 25, 35, 36, 45; Psalm 133; James 3",
+  },
   {
     week: 41,
     theme: "Jeremiah → James 4–5, 1 Peter 1–3",

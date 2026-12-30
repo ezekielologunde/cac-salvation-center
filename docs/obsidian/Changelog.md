@@ -2,13 +2,20 @@
 project: cac-salvation-center
 type: changelog
 status: active
-last_updated: 2026-12-29
+last_updated: 2026-12-30
 tags: [project/cac-salvation-center]
 ---
 
 # Changelog
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
+
+## 2026-12-30: Crossover Night at 9 PM
+- The December fasting entry and the monthly Cross Over Service now start at 9:00 PM ET (was 10:00 PM).
+
+## 2026-12-30: Reading plan weeks 35, 37 and 40
+- Added from the official cards posted in the church's Bible reading group. Week 37 Thursday is printed “2 Cro 1” and entered as 2 Corinthians 1.
+- The plan now covers weeks 21–52 with no gaps.
 
 ## 2026-12-29 — Phone line: staff extensions (built, not yet live)
 - Menu option 5 reads out staff extensions from `VOICE_EXTENSIONS` and rings that person's mobile, with voicemail if they don't press 1 to accept. New routes `extension` and `extension-result`, `lib/voice/extensions.ts`, extension labels on `/admin/calls`, and `scripts/check-voice-routes.mjs` added to `npm test`. Prayer and urgent alerts now also text the church leader. No database change. See [[Features]], [[Decisions]], [[Tasks]].
