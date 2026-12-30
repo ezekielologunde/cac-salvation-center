@@ -58,10 +58,13 @@ export const RSS_HEADERS = {
  *  cacna.org are listed, because a canonical must point at an indexable page. */
 export const CACNA_ORG_CANONICAL_SLUGS: ReadonlySet<string> = new Set([
   "aarons-staff-blossoms",
+  "balaams-blessings",
   "consequences-of-complaints",
   "endure-till-the-end",
   "israels-fear-and-rebellion",
+  "leadership-transition-and-inheritance",
   "miriams-rebellion",
+  "offerings-for-the-festivals",
   "offerings-from-the-tribal-leaders",
   "offerings-ordinance-and-korahs-rebellion",
   "purity-and-restitution",
