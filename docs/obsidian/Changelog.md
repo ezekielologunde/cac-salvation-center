@@ -17,6 +17,9 @@ Condensed from `git log` (reconstructed from full history after unshallowing the
 - Added from the official cards posted in the church's Bible reading group. Week 37 Thursday is printed “2 Cro 1” and entered as 2 Corinthians 1.
 - The plan now covers weeks 21–52 with no gaps.
 
+## 2026-12-29 — Phone line: staff extensions (built, not yet live)
+- Menu option 5 reads out staff extensions from `VOICE_EXTENSIONS` and rings that person's mobile, with voicemail if they don't press 1 to accept. New routes `extension` and `extension-result`, `lib/voice/extensions.ts`, extension labels on `/admin/calls`, and `scripts/check-voice-routes.mjs` added to `npm test`. Prayer and urgent alerts now also text the church leader. A missed urgent call still alerts if its first database write was lost, and `/admin/calls` pages through open calls instead of stopping at 300. No database change. See [[Features]], [[Decisions]], [[Tasks]].
+
 ## 2026-12-29: Good Women prayer line, week 47 and video check
 - `/prayer` shows the CACNA Good Women Prayerline, 10 Minutes with My Maker, (978) 890-8900, code 91919191. The flyer gives no time or day.
 - Week 47 Sunday corrected from John 16 to John 21.
@@ -37,6 +40,13 @@ Condensed from `git log` (reconstructed from full history after unshallowing the
 ## 2026-12-24: events synced with CACNA
 - Added the 2027 Ministers Retreat (March 22–26, Zoom).
 - Holy Land Pilgrimage now shows May 24–31, 2027, Israel only, $3,859 ($500 deposit); registration links to cacna.org.
+
+## 2026-12-22 — Vercel pause; other sites moved to Cloudflare
+- Vercel paused the Hobby team (HTTP 402) and then recovered. This site (`cac-salvation-center` project) was not moved and keeps running on Vercel. Other sites (preppa.live and several smaller ones) were moved to Cloudflare Workers. Details live in the Project Hub handoff "Vercel pause and Cloudflare moves", not in this repo.
+- The voice system (PR #46) is unchanged by this. See [[Decisions]] and [[Tasks]].
+
+## 2026-12-21 — Phone line: call filter and voicemail (built, not yet live)
+- New `app/api/voice/*` Twilio webhooks, `lib/voice/*`, `/admin/calls` page, `calls` table migration (applied to Supabase 2026-12-22), daily purge cron in `vercel.json`, and `scripts/check-voice.mjs` added to `npm test`. See [[Features]], [[Security]], [[Tasks]].
 
 ## 2026-11-28 — Blog and Ilorin sermon SEO pass
 - Per-post share images (`opengraph-image` / `twitter-image`) for `/blog/[slug]`, `/ilorin/blog/[slug]` and the Ilorin index; `lib/ogCard.tsx` now shrinks long titles.
