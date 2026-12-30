@@ -10,6 +10,9 @@ tags: [project/cac-salvation-center]
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
 
+## 2026-12-30: 21 Days of Prayer and Fasting
+- Added the CACNA Youth and Young Adult event, January 3–23, 2027, from its flyer to `specialEvents`.
+
 ## 2026-12-30: Crossover Night at 9 PM
 - The December fasting entry and the monthly Cross Over Service now start at 9:00 PM ET (was 10:00 PM).
 

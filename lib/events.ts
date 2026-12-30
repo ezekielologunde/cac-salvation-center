@@ -160,6 +160,16 @@ export const specialEvents: ChurchEvent[] = [
     href: "/events/cacna-50th-anniversary", navLabel: "CACNA 50th Anniversary",
   },
   {
+    id: "cacna-21-days-2027",
+    title: "21 Days of Prayer & Fasting",
+    desc: "CACNA Youth & Young Adult Ministry. “Greater Glory. Greater Impact.” (Haggai 2:9). Encountering Christ, transforming a generation. Daily prayer at 9:00 PM ET on Zoom, ID 890 073 1751, passcode CAC. Grand finale: Here in His Presence, an overnight prayer gathering at CAC Village, January 22–23.",
+    summary: "Daily prayer at 9:00 PM ET on Zoom with CACNA Youth & Young Adults.",
+    locationLabel: "Zoom, with the finale at CAC Village",
+    dateLabel: "January 3–23, 2027", timeLabel: "9:00 PM ET daily", month: "JAN", day: "3",
+    startLocal: "20270103T210000", endLocal: "20270123T235900",
+    navLabel: "21 Days of Prayer",
+  },
+  {
     // Facts from cacna.org/events/ministers-retreat-2027. Times and fees are not
     // published yet; the times below are a whole-day window for the calendar.
     id: "ministers-retreat-2027",
