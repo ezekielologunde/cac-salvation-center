@@ -10,6 +10,9 @@ tags: [project/cac-salvation-center]
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
 
+## 2026-12-30: Prayer line time
+- `/prayer` now gives the Good Women Prayerline time, daily at 8:00 AM ET, matching cacna.org.
+
 ## 2026-12-30: 21 Days of Prayer and Fasting
 - Added the CACNA Youth and Young Adult event, January 3–23, 2027, from its flyer to `specialEvents`.
 
