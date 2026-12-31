@@ -10,6 +10,8 @@ import { Banknote, Phone, Building2, ArrowRight } from "lucide-react";
 const amounts = [25, 50, 100, 250, 500];
 const funds = ["Tithes & Offerings", "Missions", "Building Fund"];
 const ZELLE = "(443) 675-8889";
+const LEGAL_NAME = "Christ Apostolic Church Salvation Center Inc";
+const EIN = "82-0578036";
 
 export default function GivingPage() {
   const [amount, setAmount] = useState<number | null>(100);
@@ -153,6 +155,13 @@ export default function GivingPage() {
               </Reveal>
             ))}
           </div>
+          <Reveal delay={160}>
+            <p style={{ fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.7, textAlign: "center", margin: "32px auto 0" }}>
+              <strong style={{ color: "var(--ink)" }}>For your tax records</strong><br />
+              {LEGAL_NAME} is a 501(c)(3) nonprofit.<br />
+              Tax ID (EIN): <strong style={{ color: "var(--ink)", whiteSpace: "nowrap" }}>{EIN}</strong>
+            </p>
+          </Reveal>
         </div>
       </section>
 
