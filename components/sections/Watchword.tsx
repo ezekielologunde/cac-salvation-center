@@ -25,7 +25,7 @@ export function Watchword() {
             “Fi ọpọlọpọ ba iranṣẹ rẹ ṣe, ki emi ki o le wa laaye, ki emi ki o le ma pa ọrọ rẹ mọ.”
           </p>
           <div style={{ marginTop: 16, fontSize: 12.5, fontWeight: 800, letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--red)" }}>
-            Psalm 119:17 · NKJV &amp; Yorùbá
+            Psalm 119:17 · NKJV · <span lang="yo">Orin Dafidi, Orí 119, ẹsẹ 17</span>
           </div>
           <Link href="/devotional" className="press tap" style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 14, fontSize: 14.5, fontWeight: 700, color: "var(--red)", textDecoration: "none" }}>
             Read the daily devotional <span aria-hidden style={{ fontSize: 16 }}>→</span>
