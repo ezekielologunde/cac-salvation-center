@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Navigation, Menu, X } from "lucide-react";
 
+import { CurrentYear } from "@/components/ui/CurrentYear";
 import { ilorinColors as c } from "./colors";
 
 const HOME_LINKS = [
@@ -111,7 +112,7 @@ export function IlorinFooter({ variant = "home" }: { variant?: "home" | "blog" }
           </Link>
         )}
       </div>
-      <div style={{ fontSize: 13, color: c.onDeep, marginTop: 20, textAlign: "center" }}>© 2026 Christ Apostolic Church Salvation Centre, Ilorin · Kwara State, Nigeria</div>
+      <div style={{ fontSize: 13, color: c.onDeep, marginTop: 20, textAlign: "center" }}>© <CurrentYear /> Christ Apostolic Church Salvation Centre, Ilorin · Kwara State, Nigeria</div>
     </footer>
   );
 }

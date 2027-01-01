@@ -9,23 +9,16 @@ export function Watchword() {
     <section style={{ background: "var(--cream-2)", padding: "clamp(48px,6vw,80px) clamp(20px,5vw,64px)", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
       <div className="r2c" style={{ maxWidth: 1180, margin: "0 auto", gap: "clamp(28px,5vw,64px)" }}>
         <Reveal>
-          <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: "2.5px", textTransform: "uppercase", color: "var(--red)" }}>Our 2026 Watchword</span>
+          <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: "2.5px", textTransform: "uppercase", color: "var(--red)" }}>Our 2027 Watchword</span>
           <p style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(24px,3vw,38px)", letterSpacing: "-0.02em", color: "var(--ink)", margin: "16px 0 0", lineHeight: 1.18, textWrap: "balance" }}>
-            “Open my eyes, that I may see wondrous things from Your law.”
+            “Deal bountifully with Your servant, that I may live and keep Your word.”
           </p>
           <p lang="yo" style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(15px,1.6vw,19px)", color: "var(--red-deep)", margin: "12px 0 0", lineHeight: 1.35, textWrap: "balance" }}>
-            “Là mí li ojú, kí èmi kí ó lè máa wò ohun ìyanu wọ̀nnì láti inú òfin rẹ.”
+            “Fi ọpọlọpọ ba iranṣẹ rẹ ṣe, ki emi ki o le wa laaye, ki emi ki o le ma pa ọrọ rẹ mọ.”
           </p>
           <div style={{ marginTop: 16, fontSize: 12.5, fontWeight: 800, letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--red)" }}>
-            Psalm 119:18 · NKJV &amp; Yorùbá
+            Psalm 119:17 · NKJV &amp; Yorùbá
           </div>
-          <p style={{ margin: "18px 0 0", fontSize: 14.5, lineHeight: 1.6, color: "var(--ink-soft)" }}>
-            <strong style={{ color: "var(--red)", letterSpacing: "1.2px", textTransform: "uppercase", fontSize: 12 }}>Announced for 2027</strong>
-            <br />
-            “Deal bountifully with Your servant, that I may live and keep Your word.” — Psalm 119:17 (NKJV)
-            <br />
-            <span lang="yo" style={{ fontStyle: "italic" }}>“Fi ọpọlọpọ ba iranṣẹ rẹ ṣe, ki emi ki o le wa laaye, ki emi ki o le ma pa ọrọ rẹ mọ.”</span>
-          </p>
           <Link href="/devotional" className="press tap" style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 14, fontSize: 14.5, fontWeight: 700, color: "var(--red)", textDecoration: "none" }}>
             Read the daily devotional <span aria-hidden style={{ fontSize: 16 }}>→</span>
           </Link>

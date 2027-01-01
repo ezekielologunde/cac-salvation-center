@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "node scripts/check-network-seo.mjs && node scripts/check-hero-video.mjs && node scripts/check-voice.mjs && node scripts/check-voice-routes.mjs"
+    "test": "node scripts/check-network-seo.mjs && node scripts/check-hero-video.mjs && node scripts/check-voice.mjs && node scripts/check-voice-routes.mjs && node scripts/check-yearly-content.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.0",

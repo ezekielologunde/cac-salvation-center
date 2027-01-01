@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import { CurrentYear } from "@/components/ui/CurrentYear";
 import { Reveal } from "@/components/ui/Reveal";
 import { RevealText } from "@/components/ui/RevealText";
 import { FacebookIcon } from "@/components/ui/SocialIcons";
 import { MapPin, Phone, Mail, Navigation, ArrowUpRight, Video } from "lucide-react";
 import { CITY_URL } from "@/lib/site";
+
+// Re-render daily so the footer year is right in the HTML too, not only after hydration.
+export const revalidate = 86400;
 
 const CITY_TITLE = "CAC Salvation City — Rosedale, MD";
 const CITY_DESCRIPTION =
@@ -295,7 +299,7 @@ export default function SalvationCityPage() {
               </div>
             </div>
           </div>
-          <div style={{ fontSize: 13, color: c.onDeep, marginTop: 22 }}>© 2026 Christ Apostolic Church — Salvation City · Rosedale, MD</div>
+          <div style={{ fontSize: 13, color: c.onDeep, marginTop: 22 }}>© <CurrentYear /> Christ Apostolic Church — Salvation City · Rosedale, MD</div>
         </div>
       </footer>
 

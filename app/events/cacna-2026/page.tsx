@@ -70,7 +70,7 @@ const packList = [
 
 const logistics = [
   { icon: MapPin, label: "Location", detail: "CAC Village, 14051 Stahley Rd, Blue Ridge Summit, PA 17214" },
-  { icon: Car, label: "Driving from Randallstown", detail: "Approx. 2 hours via I-70 W · Carpooling will be coordinated from the church" },
+  { icon: Car, label: "Driving from Randallstown", detail: "Approx. 2 hours via I-70 W", upcomingNote: "Carpooling will be coordinated from the church" },
   { icon: CalendarDays, label: "Dates", detail: "Monday July 13 – Saturday July 18, 2026" },
   { icon: Clock, label: "Registration", detail: "Opens Monday July 13 · Ministers' prayers the same day" },
 ];
@@ -287,14 +287,16 @@ export default function CACNA2026Page() {
                     </div>
                     <div>
                       <div style={{ fontWeight: 800, fontSize: 14, color: "var(--ink)", marginBottom: 4 }}>{l.label}</div>
-                      <div style={{ fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.55 }}>{l.detail}</div>
+                      <div style={{ fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.55 }}>{l.detail}{!isPast && l.upcomingNote ? ` · ${l.upcomingNote}` : null}</div>
                     </div>
                   </div>
                 ))}
               </div>
-              <p style={{ fontSize: 13.5, color: "var(--ink-soft)", marginTop: 20, lineHeight: 1.6 }}>
-                Carpooling from Randallstown will be organised by the church. Speak to any elder or contact the office to join a car.
-              </p>
+              {!isPast && (
+                <p style={{ fontSize: 13.5, color: "var(--ink-soft)", marginTop: 20, lineHeight: 1.6 }}>
+                  Carpooling from Randallstown will be organised by the church. Speak to any elder or contact the office to join a car.
+                </p>
+              )}
             </div>
           </Reveal>
         </div>
@@ -311,7 +313,11 @@ export default function CACNA2026Page() {
             <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(26px,4vw,48px)", letterSpacing: "-.8px", color: "var(--ink)", margin: 0 }}>Fees by age group</h2>
           </Reveal>
           <Reveal delay={80} style={{ marginBottom: 36 }}>
-            <p style={{ fontSize: 15, color: "var(--ink-soft)", lineHeight: 1.7, maxWidth: 620 }}>Rates rise as the convention approaches, so register early — children attend completely free.</p>
+            <p style={{ fontSize: 15, color: "var(--ink-soft)", lineHeight: 1.7, maxWidth: 620 }}>
+              {isPast
+                ? "Registration rates for the 2026 convention. Children attended completely free."
+                : "Rates rise as the convention approaches, so register early — children attend completely free."}
+            </p>
           </Reveal>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,280px),1fr))", gap: 18 }}>
             {fees.map((f, i) => (
@@ -356,7 +362,7 @@ export default function CACNA2026Page() {
           </Reveal>
           <Reveal delay={280}>
             <p style={{ fontSize: 13.5, color: "var(--ink-soft)", marginTop: 20, lineHeight: 1.6, textAlign: "center" }}>
-              <strong style={{ color: "var(--ink)" }}>Book your hotel early.</strong> For further information, contact the Chairman or Secretary above.
+              {!isPast && <><strong style={{ color: "var(--ink)" }}>Book your hotel early.</strong> </>}For further information, contact the Chairman or Secretary above.
             </p>
           </Reveal>
         </div>
