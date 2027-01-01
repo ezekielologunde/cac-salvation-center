@@ -10,6 +10,9 @@ tags: [project/cac-salvation-center]
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
 
+## 2027-01-01: 2027 theme on the homepage
+- “Your Year of Divine Favor and Supernatural Elevation” (Psalm 75:6–7), from the New Year flyer, above the Watchword.
+
 ## 2027-01-01: Church 21 Days of Prayer and Fasting
 - Added January 4–24, 2027 to `specialEvents`, with the monthly fast’s times, conference line and Zoom. No theme yet.
 

@@ -7,6 +7,14 @@ import { Phone } from "lucide-react";
 export function Watchword() {
   return (
     <section style={{ background: "var(--cream-2)", padding: "clamp(48px,6vw,80px) clamp(20px,5vw,64px)", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
+      {/* The church's theme for the year, from the New Year flyer. */}
+      <Reveal style={{ maxWidth: 820, margin: "0 auto clamp(36px,5vw,56px)", textAlign: "center" }}>
+        <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: "2.5px", textTransform: "uppercase", color: "var(--red)" }}>Our 2027 theme</span>
+        <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(28px,4vw,48px)", letterSpacing: "-0.02em", color: "var(--ink)", margin: "12px 0 0", lineHeight: 1.12, textWrap: "balance" }}>
+          Your Year of Divine Favor and Supernatural Elevation
+        </h2>
+        <div style={{ marginTop: 12, fontSize: 12.5, fontWeight: 800, letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--red)" }}>Psalm 75:6–7</div>
+      </Reveal>
       <div className="r2c" style={{ maxWidth: 1180, margin: "0 auto", gap: "clamp(28px,5vw,64px)" }}>
         <Reveal>
           <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: "2.5px", textTransform: "uppercase", color: "var(--red)" }}>Our 2027 Watchword</span>
