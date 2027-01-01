@@ -175,6 +175,18 @@ export const specialEvents: ChurchEvent[] = [
     navLabel: "21 Days of Prayer",
   },
   {
+    // Dates from the pastor's office; times and lines are the monthly fast's.
+    // No theme or flyer given yet. Separate from the CACNA youth 21 days.
+    id: "church-21-days-2027",
+    title: "Church 21 Days of Prayer & Fasting",
+    desc: "CAC Salvation Center’s 21 days of prayer and fasting. Daily 5:00–5:30 AM and 3:00–4:00 PM on the conference line, and a 7:00 PM Zoom service. Conference Line: 857-216-6700, code 531312 · Zoom ID: 846 3538 8414, passcode 351844.",
+    summary: "Daily on the conference line and Zoom with the whole church.",
+    locationLabel: "Conference line and Zoom",
+    dateLabel: "January 4–24, 2027", timeLabel: "5:00 AM, 3:00 PM & 7:00 PM ET", month: "JAN", day: "4",
+    startLocal: "20270104T050000", endLocal: "20270124T200000",
+    navLabel: "Church 21 Days",
+  },
+  {
     // Facts from cacna.org/events/ministers-retreat-2027. Times and fees are not
     // published yet; the times below are a whole-day window for the calendar.
     id: "ministers-retreat-2027",

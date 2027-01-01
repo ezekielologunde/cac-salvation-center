@@ -10,6 +10,9 @@ tags: [project/cac-salvation-center]
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
 
+## 2027-01-01: Church 21 Days of Prayer and Fasting
+- Added January 4–24, 2027 to `specialEvents`, with the monthly fast’s times, conference line and Zoom. No theme yet.
+
 ## 2027-01-01: New year content
 - The homepage and `/devotional` show the 2027 Watchword (Psalm 119:17) as current; the "Announced for 2027" blocks are gone. The Daily Confession on `/devotional` is the 2027 one, word for word from the church's card.
 - Footer copyright years come from `components/ui/CurrentYear.tsx`, so they no longer need a yearly edit.

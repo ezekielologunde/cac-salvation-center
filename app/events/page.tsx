@@ -25,13 +25,15 @@ function evPlace(id: string) {
     return { "@type": "Place", name: "Israel", address: { "@type": "PostalAddress", addressCountry: "IL" } };
   if (id === "september-2026-fasting-prayer")
     return { "@type": "VirtualLocation", url: "https://zoom.us/j/84308624690" };
+  if (id === "church-21-days-2027")
+    return { "@type": "VirtualLocation", url: "https://zoom.us/j/84635388414" };
   if (id === "ministers-retreat-2027")
     return { "@type": "VirtualLocation", url: "https://cacna.org/events/ministers-retreat-2027" };
   return { "@type": "Place", name: SITE.name, address: { "@type": "PostalAddress", streetAddress: SITE.address.street, addressLocality: SITE.address.city, addressRegion: SITE.address.region, postalCode: SITE.address.postalCode, addressCountry: SITE.address.country } };
 }
 
 function evAttendanceMode(id: string) {
-  if (id === "september-2026-fasting-prayer" || id === "ministers-retreat-2027") return "https://schema.org/OnlineEventAttendanceMode";
+  if (id === "september-2026-fasting-prayer" || id === "ministers-retreat-2027" || id === "church-21-days-2027") return "https://schema.org/OnlineEventAttendanceMode";
   return "https://schema.org/OfflineEventAttendanceMode";
 }
 
