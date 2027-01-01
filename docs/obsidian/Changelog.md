@@ -2,13 +2,20 @@
 project: cac-salvation-center
 type: changelog
 status: active
-last_updated: 2026-12-31
+last_updated: 2027-01-01
 tags: [project/cac-salvation-center]
 ---
 
 # Changelog
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
+
+## 2027-01-01: New year content
+- The homepage and `/devotional` show the 2027 Watchword (Psalm 119:17) as current; the "Announced for 2027" blocks are gone. The Daily Confession on `/devotional` is the 2027 one, word for word from the church's card.
+- Footer copyright years come from `components/ui/CurrentYear.tsx`, so they no longer need a yearly edit.
+- The blog's "Upcoming Event" box picks the soonest event that is not over and has a link (`nextLinkedEvent` in `lib/events.ts`), and hides when there is none.
+- `/events/cacna-2026` no longer asks visitors to register early, book a hotel or join a carpool now that the convention is over.
+- `scripts/check-yearly-content.mjs` covers the above and runs in `npm test`.
 
 ## 2026-12-31: Tax ID on the Giving page
 - `/giving` now shows the church's legal name, 501(c)(3) status and EIN (82-0578036) under “More ways to give”. Source: the IRS exempt organizations list, through ProPublica Nonprofit Explorer.

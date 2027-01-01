@@ -3,7 +3,7 @@ import { Nav } from "@/components/navigation/Nav";
 import { FooterExperience } from "@/components/sections/FooterExperience";
 import { Reveal } from "@/components/ui/Reveal";
 import { POSTS, type BlogPost } from "@/lib/blog";
-import { specialEvents } from "@/lib/events";
+import { nextLinkedEvent, specialEvents } from "@/lib/events";
 import { bibleReadingPlan } from "@/lib/biblePlan";
 import { ILORIN_SERMONS_BY_DATE_DESC, type IlorinSermon } from "@/lib/ilorinSermons";
 import { ilorinColors as ilorin } from "@/components/ilorin/colors";
@@ -230,7 +230,8 @@ function ScriptureWidget() {
 }
 
 function UpcomingEventWidget() {
-  const ev = specialEvents.find(e => e.href) ?? specialEvents[0];
+  const ev = nextLinkedEvent(specialEvents);
+  if (!ev) return null;
   return (
     <aside style={{
       background: "var(--cream-2)", border: "1px solid var(--line)",

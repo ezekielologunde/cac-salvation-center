@@ -60,6 +60,11 @@ export function splitByDate(events: ChurchEvent[]): { upcoming: ChurchEvent[]; p
   return { upcoming, past };
 }
 
+/** The soonest event that is not over and has a page to link to, if any. */
+export function nextLinkedEvent(events: ChurchEvent[]): ChurchEvent | undefined {
+  return splitByDate(events).upcoming.find((e) => e.href);
+}
+
 export const specialEvents: ChurchEvent[] = [
   {
     id: "good-women-anniversary-2026",

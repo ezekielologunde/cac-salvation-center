@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Reveal } from '@/components/ui/Reveal';
+import { CurrentYear } from '@/components/ui/CurrentYear';
 import { FacebookIcon, InstagramIcon, YoutubeIcon, TikTokIcon } from '@/components/ui/SocialIcons';
 import { haptic } from '@/lib/haptics';
 import { MapPin, Phone, Mail } from 'lucide-react';
@@ -134,7 +135,7 @@ export function FooterExperience() {
 
         {/* Bottom bar */}
         <div style={{ maxWidth: 1240, margin: '0 auto', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '20px 0 28px', fontSize: 12.5, color: 'rgba(255,247,239,.3)' }}>
-          <span>© 2026 Christ Apostolic Church Salvation Center · Baltimore DCC · Registered 501(c)(3) nonprofit — donations are tax-deductible</span>
+          <span>© <CurrentYear /> Christ Apostolic Church Salvation Center · Baltimore DCC · Registered 501(c)(3) nonprofit — donations are tax-deductible</span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0 20px' }}>
             <a href={CAC_WORLDWIDE_URL} target="_blank" rel="noopener noreferrer" className="tap-row" style={{ color: 'rgba(255,247,239,.3)', textDecoration: 'none' }}>CAC Worldwide</a>
             <a href={CACNA_URL} target="_blank" rel="noopener noreferrer" className="tap-row" style={{ color: 'rgba(255,247,239,.3)', textDecoration: 'none' }}>CAC North America</a>
