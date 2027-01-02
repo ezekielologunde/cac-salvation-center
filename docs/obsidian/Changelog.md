@@ -284,4 +284,4 @@ Bluehost's Lighthouse Insights flagged Performance at 82% (Best Practices, Acces
 - **Weekly services** (`WhatToExpect.tsx`): Sunday Worship first, a church photo beside a deep red panel, with Bible Study and Wakati Itusile under it on peach.
 - **Upcoming events** (`Events.tsx`): the next event large in a dark box with its date in orange, and the three after it as a list. Still sorted from `lib/events.ts`.
 - **News and devotionals** (`LatestNews.tsx`): one wide photo with the Pastor's newest sermon on a red card over its corner, and the newest devotional and news beside it. Stories come from `pickStories`, like the blog page (`getHomePosts` replaces `getHomeFeaturedPosts`).
-- **Sister churches** (`GlobalChurches.tsx`): on red, a wide map zoomed to the U.S. and Nigeria, with a white card of churches for each country over its edge.
+- **Sister churches** (`GlobalChurches.tsx`): on red, a wide map zoomed to the U.S. and Nigeria, with a white card of churches for each country over its edge. CAC Salvation Center comes first and has a larger pin.

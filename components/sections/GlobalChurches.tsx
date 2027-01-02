@@ -15,7 +15,11 @@ type Church = {
   lat: number; lng: number;
 };
 
+// This church: first in the list, with a larger pin over its neighbours'.
+const HOME: Church = { city: 'Randallstown, MD', name: 'CAC Salvation Center', address: '10710 Marriottsville Rd, Randallstown, MD 21133', href: '/visit', external: false, cta: 'Plan your visit', lat: 39.37797, lng: -76.8505 };
+
 const usChurches: Church[] = [
+  HOME,
   { city: 'Philadelphia, PA', name: 'CAC Kingdom Embassy', address: '1107 Bleigh Ave, Philadelphia, PA 19111', href: 'https://cackingdomembassy.org', external: true, cta: 'Visit site', lat: 40.0523, lng: -75.0813 },
   { city: 'Catonsville, MD', name: 'CAC Palace of Peace', address: '1451 N Rolling Rd, Catonsville, MD 21228', href: 'https://cacpalaceofpeace.org', external: true, cta: 'Visit site', lat: 39.2783, lng: -76.7347 },
   { city: 'Rosedale, MD', name: 'CAC Salvation City', address: '8330 Pulaski Highway, Unit P, Rosedale, MD 21237', href: '/salvationcity', external: false, cta: 'Learn more', lat: 39.3634, lng: -76.5098 },
@@ -91,11 +95,11 @@ function WorldMap() {
         { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }
       ).addTo(world);
 
-      const dot = (color: string) => L.divIcon({
+      const dot = (color: string, size: number) => L.divIcon({
         className: '',
-        html: `<div style="width:14px;height:14px;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer;transition:transform .15s" onmouseover="this.style.transform='scale(1.4)'" onmouseout="this.style.transform='scale(1)'"></div>`,
-        iconSize: [14, 14],
-        iconAnchor: [7, 7],
+        html: `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer;transition:transform .15s" onmouseover="this.style.transform='scale(1.4)'" onmouseout="this.style.transform='scale(1)'"></div>`,
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2],
         popupAnchor: [0, -10],
       });
 
@@ -108,7 +112,7 @@ function WorldMap() {
         const cta = c.href
           ? `<a href="${c.href}" target="${c.external ? '_blank' : '_self'}" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:${c.color};text-decoration:none">${c.cta} →</a>`
           : '';
-        L.marker([c.lat, c.lng], { icon: dot(c.color), title: c.name, alt: c.name })
+        L.marker([c.lat, c.lng], { icon: dot(c.color, c.name === HOME.name ? 24 : 14), zIndexOffset: c.name === HOME.name ? 1000 : 0, title: c.name, alt: c.name })
           .addTo(world)
           .bindPopup(
             `<div style="font-family:Georgia,serif;min-width:190px">
