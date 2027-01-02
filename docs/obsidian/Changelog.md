@@ -280,3 +280,4 @@ Bluehost's Lighthouse Insights flagged Performance at 82% (Best Practices, Acces
 - **Theme, Watchword, prayer line** (`Watchword.tsx`): one band each instead of sharing one. The theme is on red and now reads "My Year of Divine Favor and Supernatural Elevation"; the Watchword is centred on white; the prayer line is on a dark band with a large heading.
 - **Join online** (`JoinOnline.tsx`): centred on cream, with the Zoom button first, one large player, and the three service times under it.
 - **25th anniversary** (`Anniversary25.tsx`): the choir photo behind a deep red, a large heading, the date in gold, and the poster as a tilted card. The scrolling banner (`Testimonials.tsx`) is removed.
+- **Pastor's message** (`PastorWelcome.tsx`): one large quote on dark brown with the portrait on the right. The rest of the message is no longer on the homepage.
