@@ -8,9 +8,14 @@ import { useEffect, useRef, useState } from "react";
  * browser makes no request to YouTube) and a play button. The privacy-mode
  * player is created on tap, then takes focus.
  *
+ * Give it a video `id`, or a `playlist` with its own `poster` to start from
+ * the newest video in that playlist.
+ *
  * Fills its positioned parent (e.g. a 16:9 padding-bottom box).
  */
-export function YouTubeFacade({ id, title, live = false }: { id: string; title: string; live?: boolean }) {
+type Source = { id: string } | { playlist: string; poster: string };
+
+export function YouTubeFacade({ title, live = false, ...source }: Source & { title: string; live?: boolean }) {
   const [active, setActive] = useState(false);
   const frameRef = useRef<HTMLIFrameElement>(null);
 
@@ -20,11 +25,14 @@ export function YouTubeFacade({ id, title, live = false }: { id: string; title: 
 
   const fill = { position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: "none" } as const;
 
+  const isVideo = "id" in source;
+  const path = isVideo ? `${encodeURIComponent(source.id)}?` : `videoseries?list=${encodeURIComponent(source.playlist)}&`;
+
   if (active) {
     return (
       <iframe
         ref={frameRef}
-        src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`}
+        src={`https://www.youtube-nocookie.com/embed/${path}autoplay=1&rel=0`}
         title={title}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowFullScreen
@@ -43,7 +51,7 @@ export function YouTubeFacade({ id, title, live = false }: { id: string; title: 
       style={{ ...fill, padding: 0, cursor: "pointer", background: "#000", display: "block" }}
     >
       <Image
-        src={`https://img.youtube.com/vi/${id}/hqdefault.jpg`}
+        src={isVideo ? `https://img.youtube.com/vi/${source.id}/hqdefault.jpg` : source.poster}
         alt=""
         fill
         sizes="(max-width: 940px) 100vw, 900px"
