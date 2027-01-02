@@ -10,6 +10,10 @@ tags: [project/cac-salvation-center]
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
 
+## 2027-01-01: Sermon articles on the blog
+- New `Sermon` blog category, fed by `lib/sermonArticles.ts` and shown in its own section on `/blog`. Each article retells one of Pastor (Dr.) H.O. Ilufoye's messages and embeds its episode from his own Spotify show. 32 articles, covering messages from May 2023 to August 2026; `/blog` shows the newest six and the rest behind “Show all”.
+- Blog post bodies now support `## ` subheadings.
+
 ## 2027-01-01: Yoruba reference on the Watchword
 - “Orin Dafidi, Orí 119, ẹsẹ 17” now sits beside “Psalm 119:17” on the homepage and devotional page.
 
