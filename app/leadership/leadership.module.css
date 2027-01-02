@@ -1,0 +1,49 @@
+/* Leadership: the superintendent and first lady, the five pastors, the choir. */
+.page h1, .page h2, .page h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; margin: 0; text-wrap: balance; }
+.page h2 { font-size: clamp(42px, 5.4vw, 74px); line-height: 0.98; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.band { padding: clamp(64px, 8vw, 112px) clamp(20px, 5vw, 64px); }
+.page a:focus-visible, .page summary:focus-visible { outline: 3px solid var(--flame); outline-offset: 3px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.buttons a { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; border-radius: 999px; font-weight: 700; font-size: 17px; text-decoration: none; white-space: nowrap; }
+.red { background: var(--red); color: #fff; }
+.red:hover { background: var(--red-deep); }
+.glass { border: 2px solid #fff; color: #fff; }
+.glass:hover { background: #fff; color: var(--ink); }
+.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: clamp(24px, 4vw, 60px); padding: 116px max(clamp(20px, 5vw, 64px), calc((100vw - 1180px) / 2)) 0; background: #E9E9EA; }
+.heroText { padding: clamp(40px, 5vw, 76px) 0 clamp(44px, 6vw, 88px); align-self: center; }
+.page h1 { font-size: clamp(56px, 7.6vw, 112px); line-height: 0.9; letter-spacing: -0.045em; }
+.hero h2 { font-size: clamp(25px, 2.5vw, 34px); line-height: 1.1; letter-spacing: -0.03em; color: var(--red-deep); margin-top: 30px; }
+.hero p { font-size: 18px; line-height: 1.6; margin: 12px 0 0; max-width: 32em; }
+.couple { position: relative; align-self: stretch; min-height: clamp(380px, 46vw, 640px); margin-right: calc(-1 * max(clamp(20px, 5vw, 64px), calc((100vw - 1180px) / 2))); }
+.couple img { object-fit: cover; object-position: 56% 20%; }
+.team { background: var(--cream); }
+.five { list-style: none; margin: clamp(34px, 4.4vw, 62px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(36px, 4vw, 56px) clamp(18px, 2.4vw, 30px); }
+.five li { grid-column: span 2; }
+.five li:nth-child(4) { grid-column: 2 / span 2; }
+.face { border-radius: 24px; background: #fff; }
+.five h3 { font-size: 27px; line-height: 1.08; margin-top: 20px; }
+.five strong { display: block; font-size: 17px; color: var(--red-deep); margin-top: 6px; }
+.five p { font-size: 17px; line-height: 1.55; margin: 8px 0 0; }
+.choir { position: relative; display: flex; align-items: flex-end; min-height: clamp(460px, 52vw, 680px); background: var(--ink); color: #fff; padding: 64px clamp(20px, 5vw, 64px); }
+.choir img { object-fit: cover; object-position: 50% 35%; }
+.choir::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27,19,14,0) 30%, rgba(27,19,14,.92) 92%); }
+.choir .wrap { position: relative; z-index: 1; width: 100%; }
+.choir p { font-size: 20px; line-height: 1.5; margin: 14px 0 0; }
+.choir .buttons { margin-top: 26px; }
+@media (max-width: 1000px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .heroText { padding: 34px 0 8px; }
+  .couple { margin: 0 calc(-1 * clamp(20px, 5vw, 64px)); min-height: 0; aspect-ratio: 1.7; }
+}
+@media (max-width: 800px) {
+  .couple { aspect-ratio: 1.15; }
+  .five { display: block; }
+  .five li { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 0 18px; padding: 22px 0; border-top: 1px solid #CDBFB3; }
+  .face { grid-row: 1 / span 3; border-radius: 18px; align-self: start; }
+  .five h3 { font-size: 24px; margin: 0; }
+  .five p { grid-column: 2; }
+  .choir { min-height: 560px; padding: 40px 20px; }
+  .choir::after { background: linear-gradient(180deg, rgba(27,19,14,0) 22%, rgba(27,19,14,.9) 56%); }
+  .buttons a { width: 100%; }
+}
