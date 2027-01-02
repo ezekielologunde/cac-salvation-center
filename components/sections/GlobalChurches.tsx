@@ -1,7 +1,14 @@
 "use client";
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
-import styles from './home.module.css';
+import { useEffect, useRef } from 'react';
+import { Reveal } from '@/components/ui/Reveal';
+import styles from './HomeSections.module.css';
+
+const pinSvg = (color: string) => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill={color}>
+    <path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" />
+  </svg>
+);
 
 const mapsUrl = (q: string) => `https://maps.google.com/?q=${encodeURIComponent(q)}`;
 
@@ -107,38 +114,80 @@ function WorldMap() {
   return <div ref={ref} aria-label="Church locations" style={{ width: '100%', height: '100%', zIndex: 0 }} />;
 }
 
-// One compact, fully tappable row per church.
-function ChurchRow({ c }: { c: Church }) {
+// One compact, fully tappable row per church. The map above already carries the
+// same details in its popups, so this is the no-map / quick-scan fallback.
+function ChurchRow({ c, accent }: { c: Church; accent: string }) {
   const inner = (
     <>
-      <span><strong>{c.name}</strong>{c.city}</span>
-      <span>{c.cta}</span>
+      <span style={{ minWidth: 0 }}>
+        <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 16, letterSpacing: '-.2px', lineHeight: 1.2 }}>{c.name}</span>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: 'var(--ink-soft)', marginTop: 3 }}>
+          {pinSvg(accent)} {c.city}
+        </span>
+      </span>
+      <span className={styles.churchGo} style={{ fontSize: 12.5, fontWeight: 700, color: accent, whiteSpace: 'nowrap' }}>{c.cta} <span aria-hidden>→</span></span>
     </>
   );
   return c.external
-    ? <a href={c.href} target="_blank" rel="noopener noreferrer">{inner}</a>
-    : <Link href={c.href}>{inner}</Link>;
+    ? <a href={c.href} target="_blank" rel="noopener noreferrer" className={styles.churchRow}>{inner}</a>
+    : <Link href={c.href} className={styles.churchRow}>{inner}</Link>;
 }
 
-/** Our sister churches, on /visit. Closed until tapped; the map and its code only load then. */
-export function SisterChurches() {
-  const [map, setMap] = useState(false);
+export function GlobalChurches() {
   return (
-    <section className={styles.churches} aria-label="Our sister churches">
-      <details className={styles.wrap} onToggle={(e) => setMap(e.currentTarget.open)}>
-        <summary>Our sister churches in the U.S. and Nigeria</summary>
-        {map && <div className={styles.worldMap}><WorldMap /></div>}
-        <div className={styles.churchLists}>
-          <div>
-            <h3>United States</h3>
-            {usChurches.map(c => <ChurchRow key={c.name} c={c} />)}
+    <section style={{ background: 'var(--cream-2)', padding: 'clamp(70px,9vw,120px) clamp(20px,5vw,64px)' }}>
+      <div style={{ maxWidth: 1240, margin: '0 auto' }}>
+        <Reveal style={{ textAlign: 'center', marginBottom: 40 }}>
+          <span style={{ fontSize: 13, fontWeight: 800, letterSpacing: '2.5px', textTransform: 'uppercase', color: 'var(--red)' }}>One family, many homes</span>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(34px,5vw,66px)', letterSpacing: '-1.5px', margin: '12px 0 0', lineHeight: 1 }}>
+            Worship with us around the world
+          </h2>
+          <p style={{ fontSize: 16, color: 'var(--ink-soft)', maxWidth: 560, margin: '16px auto 0' }}>
+            Find a seat at one of our district churches in the U.S. or our extension churches in Nigeria — tap any pin for details.
+          </p>
+        </Reveal>
+
+        {/* Single interactive world map */}
+        <Reveal style={{ marginBottom: 28 }}>
+          <div style={{ borderRadius: 22, overflow: 'hidden', boxShadow: '0 26px 60px rgba(27,19,14,.2)' }}>
+            <div style={{ padding: '13px 20px', background: '#1B130E', display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span style={{ width: 10, height: 10, borderRadius: '50%', background: US_COLOR, flexShrink: 0, boxShadow: '0 0 0 2px rgba(197,48,48,.3)' }} />
+                <span style={{ fontWeight: 800, fontSize: 12.5, color: 'rgba(255,247,239,.85)' }}>United States · 3 churches</span>
+              </div>
+              <span style={{ color: 'rgba(255,247,239,.2)', fontSize: 16 }}>|</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span style={{ width: 10, height: 10, borderRadius: '50%', background: NG_COLOR, flexShrink: 0, boxShadow: '0 0 0 2px rgba(183,121,31,.3)' }} />
+                <span style={{ fontWeight: 800, fontSize: 12.5, color: 'rgba(255,247,239,.85)' }}>Nigeria · 5 churches</span>
+              </div>
+              <span style={{ marginLeft: 'auto', fontSize: 11, color: 'rgba(255,247,239,.4)', fontStyle: 'italic' }}>Click any pin · use + / − to zoom</span>
+            </div>
+            <div style={{ height: 'clamp(280px, 45vw, 420px)' }}>
+              <WorldMap />
+            </div>
           </div>
-          <div>
-            <h3>Nigeria</h3>
-            {ngChurches.map(c => <ChurchRow key={c.name} c={c} />)}
+        </Reveal>
+
+        {/* Compact lists: U.S. and Nigeria side by side on desktop */}
+        <Reveal>
+          <div className="r2" style={{ gap: '8px clamp(24px,5vw,64px)', alignItems: 'start' }}>
+            <div>
+              <h3 style={{ display: 'flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(18px,2vw,22px)', letterSpacing: '-.4px', margin: '0 0 6px' }}>
+                <span style={{ width: 10, height: 10, borderRadius: '50%', background: 'var(--red)', display: 'inline-block' }} />
+                District Churches · United States
+              </h3>
+              {usChurches.map(c => <ChurchRow key={c.name} c={c} accent="var(--red)" />)}
+            </div>
+            <div>
+              <h3 style={{ display: 'flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(18px,2vw,22px)', letterSpacing: '-.4px', margin: '0 0 6px' }}>
+                <span style={{ width: 10, height: 10, borderRadius: '50%', background: 'var(--gold)', display: 'inline-block' }} />
+                Extension Churches · Nigeria
+              </h3>
+              {ngChurches.map(c => <ChurchRow key={c.name} c={c} accent="#B7791F" />)}
+            </div>
           </div>
-        </div>
-      </details>
+        </Reveal>
+      </div>
     </section>
   );
 }

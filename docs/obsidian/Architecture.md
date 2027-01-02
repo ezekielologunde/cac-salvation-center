@@ -44,7 +44,7 @@ Reusable homepage building blocks live in `components/sections/*` (Hero, Events,
 - **Stripe** — `app/api/checkout/route.ts` creates a Checkout Session (validates cart items against `lib/products.ts`, rate-limited); `app/api/stripe/webhook/route.ts` handles `checkout.session.completed`, writes the order to Supabase, and sends confirmation emails via Resend to both customer and staff. See [[Payments]].
 - **Resend** — transactional email (order confirmations, contact/prayer/connect-card/newsletter acknowledgements), all branded with the church logo (see commit `4ea8a4d`).
 - **Cloudinary** — `app/api/cloudinary/sign/route.ts` issues signed upload params for the admin gallery/blog image uploads; `lib/cloudinary-loader.ts` is a custom Next.js `loader` so `next/image` serves Cloudinary-hosted assets without Vercel's own image-optimization quota (see commit `e36c685`).
-- **Instagram** — `app/api/instagram/route.ts` and the homepage's `components/sections/Instagram.tsx` both read the church's Instagram feed through `lib/instagram.ts`.
+- **Instagram** — `app/api/instagram/route.ts` serves the church's Instagram feed, read through `lib/instagram.ts`, to the homepage's `components/sections/InstagramFeed.tsx`.
 
 ## Planned but not yet built
 
