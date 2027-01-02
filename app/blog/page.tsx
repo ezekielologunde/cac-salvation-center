@@ -340,7 +340,8 @@ export default async function BlogPage() {
   const [featured, ...rest] = POSTS;
   const allArticles = [...rest, ...dynamicPosts];
   const byDateDesc = (a: BlogPost, b: BlogPost) => (a.dateIso < b.dateIso ? 1 : a.dateIso > b.dateIso ? -1 : 0);
-  const heraldArticles = allArticles.filter((p) => p.category !== "Devotional").sort(byDateDesc);
+  const heraldArticles = allArticles.filter((p) => p.category !== "Devotional" && p.category !== "Sermon").sort(byDateDesc);
+  const sermonArticles = allArticles.filter((p) => p.category === "Sermon").sort(byDateDesc);
   const devotionalArticles = allArticles.filter((p) => p.category === "Devotional").sort(byDateDesc);
   const dateStr = new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
 
@@ -442,6 +443,44 @@ export default async function BlogPage() {
           </div>
         </div>
       </section>
+
+      {/* Sermons — articles from Pastor Ilufoye's messages, each with its Spotify player */}
+      {sermonArticles.length > 0 && (
+        <section style={{ background: "var(--cream)", padding: "0 clamp(20px,5vw,64px) clamp(40px,5vw,72px)" }}>
+          <div style={{ maxWidth: 1140, margin: "0 auto" }}>
+            <Reveal style={{ marginBottom: 28 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 14, borderBottom: "2px solid var(--ink)", paddingBottom: 12 }}>
+                <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 13, letterSpacing: "3px", textTransform: "uppercase", color: "var(--ink)" }}>
+                  Sermons
+                </span>
+                <div style={{ flex: 1, height: 1, background: "var(--line)" }} />
+              </div>
+              <p style={{ fontSize: 14.5, color: "var(--ink-soft)", lineHeight: 1.7, margin: "14px 0 0", maxWidth: 680 }}>
+                Read and listen to messages from Pastor (Dr.) H.O. Ilufoye.
+              </p>
+            </Reveal>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))", gap: 22 }}>
+              {sermonArticles.slice(0, 6).map((p, i) => (
+                <Reveal key={p.slug} delay={(i % 6) * 70}>
+                  <ArticleCard post={p} />
+                </Reveal>
+              ))}
+            </div>
+            {sermonArticles.length > 6 && (
+              <details style={{ marginTop: 26 }}>
+                <summary style={{ cursor: "pointer", display: "inline-flex", alignItems: "center", minHeight: 44, padding: "0 22px", borderRadius: 999, border: "1.5px solid var(--line)", background: "var(--paper)", fontSize: 14, fontWeight: 700, color: "var(--red)", marginBottom: 22 }}>
+                  Show all {sermonArticles.length} sermons
+                </summary>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))", gap: 22 }}>
+                  {sermonArticles.slice(6).map((p) => (
+                    <ArticleCard key={p.slug} post={p} />
+                  ))}
+                </div>
+              </details>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* The Herald — news, events & reflections */}
       {heraldArticles.length > 0 && (

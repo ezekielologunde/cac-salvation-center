@@ -1,4 +1,6 @@
-export type PostCategory = "Event Spotlight" | "Devotional" | "Ministry Update" | "Reflection";
+import { SERMON_POSTS } from "@/lib/sermonArticles";
+
+export type PostCategory = "Event Spotlight" | "Devotional" | "Ministry Update" | "Reflection" | "Sermon";
 
 export interface BlogPost {
   slug: string;
@@ -12,6 +14,9 @@ export interface BlogPost {
   readTime: string;
   featured?: boolean;
   href?: string;
+  /** Set on articles written from a sermon: shows the preacher, texts and Spotify player. */
+  sermon?: { preacher: string; texts: string; spotifyEpisodeId: string };
+  /** Paragraphs. Supports **bold**, _italic_, and "## " for a subheading. */
   body: string[];
 }
 
@@ -1548,6 +1553,7 @@ export const POSTS: BlogPost[] = [
       "A prayer to carry through the week: _Lord, help me to stay humble and recognise the authority You have placed in my life. Protect me, Lord, from selfish ambitions and help me to focus on Your will. O Lord, give me the strength and courage to follow Your guidance, even when it is tough. Lord, help me to remain faithful and loyal to You, and respect the leaders You have set before me._",
     ],
   },
+  ...SERMON_POSTS,
 ];
 
 export function getPost(slug: string): BlogPost | undefined {

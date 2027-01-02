@@ -61,11 +61,13 @@ const TITLE_KIND: Record<BlogPost["category"], string> = {
   "Event Spotlight": "Event",
   "Ministry Update": "Church News",
   Reflection: "Reflection",
+  Sermon: "Sermon",
 };
 
 function postKeywords(post: BlogPost): string[] {
   return [
     post.category,
+    ...(post.sermon ? [post.sermon.preacher] : []),
     ...scriptureRefs(post.title, post.excerpt, post.body.join(" ")).slice(0, 6),
     "Christ Apostolic Church",
     "CAC Salvation Center",
@@ -86,7 +88,7 @@ export async function generateMetadata({
     title: `${post.title} | ${TITLE_KIND[post.category]} — CAC Salvation Center`,
     description: post.excerpt,
     keywords,
-    authors: [{ name: SITE.name, url: SITE_URL }],
+    authors: [post.sermon ? { name: post.sermon.preacher } : { name: SITE.name, url: SITE_URL }],
     alternates: { canonical: blogCanonical(post.slug) },
     openGraph: {
       title: post.title,
@@ -143,6 +145,23 @@ function BodyParagraph({
   text: string;
   first?: boolean;
 }) {
+  if (text.startsWith("## ")) {
+    return (
+      <h2
+        style={{
+          fontFamily: "var(--font-display)",
+          fontWeight: 800,
+          fontSize: "clamp(22px,2.6vw,28px)",
+          letterSpacing: "-.5px",
+          lineHeight: 1.15,
+          color: "var(--ink)",
+          margin: "44px 0 16px",
+        }}
+      >
+        {text.slice(3)}
+      </h2>
+    );
+  }
   const nodes = renderBody(text);
   if (first) {
     const [head, ...tail] = nodes;
@@ -190,6 +209,35 @@ function BodyParagraph({
     >
       {nodes}
     </p>
+  );
+}
+
+function SermonPlayer({ title, sermon }: { title: string; sermon: NonNullable<BlogPost["sermon"]> }) {
+  return (
+    <div style={{ marginBottom: 36 }}>
+      <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--ink)", margin: "0 0 4px", fontWeight: 700 }}>
+        Preached by {sermon.preacher}
+      </p>
+      <p style={{ fontSize: 14, lineHeight: 1.6, color: "var(--ink-soft)", margin: "0 0 16px" }}>{sermon.texts}</p>
+      <iframe
+        title={`Listen to “${title}” on Spotify`}
+        src={`https://open.spotify.com/embed/episode/${sermon.spotifyEpisodeId}`}
+        width="100%"
+        height={152}
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+        style={{ border: 0, borderRadius: 12, display: "block" }}
+      />
+      {/* Some networks and ad-blockers block Spotify's player; this link always works. */}
+      <a
+        href={`https://open.spotify.com/episode/${sermon.spotifyEpisodeId}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{ display: "inline-flex", alignItems: "center", minHeight: 44, fontSize: 14, fontWeight: 700, color: "var(--red)", textDecoration: "none" }}
+      >
+        Player not loading? Listen on Spotify ↗
+      </a>
+    </div>
   );
 }
 
@@ -372,7 +420,9 @@ export default async function BlogSlugPage({
     isPartOf: { "@type": "Blog", name: "CAC Salvation Center Blog", url: `${SITE_URL}/blog` },
     url: shareUrl,
     mainEntityOfPage: { "@type": "WebPage", "@id": shareUrl },
-    author: { "@type": "Organization", name: SITE.name, url: SITE_URL },
+    author: post.sermon
+      ? { "@type": "Person", name: post.sermon.preacher }
+      : { "@type": "Organization", name: SITE.name, url: SITE_URL },
     publisher: {
       "@type": "Organization",
       name: SITE.name,
@@ -559,6 +609,7 @@ export default async function BlogSlugPage({
           {/* Prose */}
           <Reveal>
             <article style={{ maxWidth: 700 }}>
+              {post.sermon && <SermonPlayer title={post.title} sermon={post.sermon} />}
               {post.body.map((para, i) => (
                 <BodyParagraph key={i} text={para} first={i === 0} />
               ))}
