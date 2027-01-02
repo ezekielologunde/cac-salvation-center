@@ -3590,7 +3590,6 @@ const MINISTER_ARTICLES: (SermonArticle & { preacher: string })[] = [
     dateIso: "2020-11-29",
     preacher: "Christ Apostolic Church Salvation Center",
     texts: "Hebrews 9:27",
-    spotifyEpisodeId: "6GuxNSpKg0KiQ6nRyvfG8C",
     body: [
       "You can cancel an appointment at work. You can call the doctor’s office and say that you are not coming. But there is one appointment that nobody can cancel, and this short message, given at a service of thanksgiving for a life, was about that one.",
       "The preacher said that a service like this should not pass without a word from Scripture. He chose a single verse that many of us already know and drew four things from it: “And as it is appointed for men to die once, but after this the judgment” (Hebrews 9:27).",
@@ -3688,7 +3687,6 @@ const MINISTER_ARTICLES: (SermonArticle & { preacher: string })[] = [
     dateIso: "2020-06-07",
     preacher: "Christ Apostolic Church Salvation Center",
     texts: "2 Samuel 22:2–3; Psalm 22:22",
-    spotifyEpisodeId: "3uhKKVJlkXrKsFgQ26VuIx",
     body: [
       "June 2020 was a month of testimonies at CAC Salvation Center. Some of the church gathered in the building and others joined by Zoom. The preacher called it a day of thanksgiving, a day to worship the Lord, to reflect and to look back.",
       "He looked back with David. In 2 Samuel 22 David sings to the God who has brought him through: “The Lord is my rock and my fortress and my deliverer” (2 Samuel 22:2). What drew the preacher to David was his heart.",
