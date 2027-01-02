@@ -1,0 +1,56 @@
+.page { background: var(--cream); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
+
+.head { padding: calc(var(--bar-h, 0px) + 112px) 0 32px; }
+.head h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(38px, 6vw, 64px); letter-spacing: -0.03em; line-height: 1; margin: 0 0 12px; }
+.head p { font-size: 17px; line-height: 1.6; color: var(--ink-soft); margin: 0; max-width: 40em; }
+
+.masthead { padding-top: calc(var(--bar-h, 0px) + 104px); }
+.masthead h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(44px, 11.6vw, 156px); letter-spacing: -0.045em; line-height: 0.95; margin: 0 0 18px; text-align: center; white-space: nowrap; }
+.masthead p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; margin: 0; padding: 11px 0; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); font-size: 14.5px; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.row { display: block; padding: 17px 0; text-decoration: none; color: var(--ink); }
+.row h3 { font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.01em; line-height: 1.28; margin: 0 0 5px; }
+.row:hover h3 { color: var(--red); }
+.row p { font-size: 15.5px; line-height: 1.6; color: var(--ink-soft); margin: 0 0 6px; max-width: 62ch; }
+.meta { display: block; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+
+/* Sections and search, then either the magazine or the results */
+.toolbar { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 12px 28px; padding: 16px 0 26px; }
+.keep { font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 3vw, 36px); letter-spacing: -0.02em; margin: 56px 0 12px; }
+.end { margin: 14px 0 0; padding-bottom: 72px; }
+
+.controls { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; }
+.controls label span { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.controls input, .controls select { width: 100%; min-height: 48px; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 1px solid #a08c7d; border-radius: 10px; padding: 0 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.chip { min-height: 44px; padding: 0 17px; font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background: transparent; border: 1px solid #a08c7d; border-radius: 999px; cursor: pointer; touch-action: manipulation; }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.count { font-size: 14.5px; color: var(--ink-soft); margin: 14px 0 6px; }
+.results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 5vw, 64px); }
+.button { min-height: 48px; margin-top: 26px; padding: 0 26px; font: inherit; font-size: 16px; font-weight: 700; color: #fff; background: var(--red); border: 0; border-radius: 999px; cursor: pointer; }
+.link { display: inline-flex; align-items: center; min-height: 44px; color: var(--red); font-weight: 700; font-size: 15.5px; }
+
+/* /blog/all */
+.index h2 { font-family: var(--font-display); font-weight: 800; font-size: 25px; margin: 40px 0 6px; }
+.index ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 56px; }
+.index li { break-inside: avoid; }
+.index li a { display: block; padding: 11px 0; color: var(--ink); font-size: 16px; line-height: 1.4; text-decoration: none; border-top: 1px solid var(--line); }
+.index li a:hover { color: var(--red); text-decoration: underline; }
+
+@media (max-width: 1000px) { .toolbar { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 800px) {
+  .head { padding: calc(var(--bar-h, 0px) + 96px) 0 24px; }
+  .results { grid-template-columns: minmax(0, 1fr); }
+  .index ul { columns: 1; }
+}
+@media (max-width: 560px) { .controls { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 640px) {
+  .toolbar { padding-bottom: 20px; }
+  .toolbar .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px; padding: 0 20px; scrollbar-width: none; }
+  .toolbar .chips > * { flex: none; }
+  .toolbar .controls { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+}

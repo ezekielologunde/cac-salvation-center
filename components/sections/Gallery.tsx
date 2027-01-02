@@ -12,7 +12,7 @@ const STATIC_PHOTOS = [
   { src: "/images/worship.jpg",      alt: "Women singing at Easter Sunday service",                       id: "s2" },
   { src: "/images/choir.jpg",        alt: "The Salvation Center choir in red and white robes",            id: "s3" },
   { src: "/images/stage.jpg",        alt: "Church stage with leadership beneath the CAC banner",          id: "s4" },
-  { src: "/images/pastor.jpg",       alt: "Pastor Dr. H.O. Ilufoye preaching",                           id: "s5" },
+  { src: "/images/pastor.jpg",       alt: "A minister preaching at Easter Sunday service",              id: "s5" },
   { src: "/images/pastor-choir.jpg", alt: "Pastor Dr. H.O. Ilufoye with the choir in worship",           id: "s6" },
 ];
 

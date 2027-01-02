@@ -10,6 +10,13 @@ tags: [project/cac-salvation-center]
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
 
+## 2027-01-02: New blog page
+- `/blog` is redesigned as a magazine front page: sermons, devotionals, Bible studies, news and Ilorin messages mixed in cards of different sizes, with preacher portraits and church notices (events, store, hall) between them. `lib/blogMagazine.ts` picks the newest of each kind, so new posts move in by themselves; group photos from the church gallery rotate daily; the rows are laid out in `app/blog/page.tsx`.
+- Type buttons, search and a preacher list swap the magazine for a results list. Filters live in the address (`?q=`, `?type=`, `?by=`). The page is about a quarter of its old size.
+- `pastor.jpg` was labelled as Pastor Ilufoye in the gallery and Instagram sections; it is another minister. Labels corrected.
+- New `/blog/all`: every title on one plain page, by preacher.
+- `lib/blogIndex.ts` builds the list and shows a slug saved twice only once. The store, hall and event boxes are now notices inside the magazine.
+
 ## 2027-01-02: Articles from the other ministers
 - 104 more sermon articles on `/blog`, in `lib/ministerArticles.ts`, from messages preached at the church by ministers other than Pastor (Dr.) H.O. Ilufoye. They sit in their own section, grouped by minister; messages with no named preacher come last. Each embeds its episode from the church's Spotify show.
 - `churchNote` on a sermon article adds a short note in the church's own voice under the text. Used on marriage and family messages (domestic violence hotline) and two others (988).

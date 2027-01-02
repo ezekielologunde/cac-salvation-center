@@ -90,6 +90,7 @@ export const ROUTES: { path: string; priority: number; url?: string }[] = [
   { path: "/testimonies", priority: 0.7 },
   { path: "/ilorin", priority: 0.6, url: ILORIN_URL },
   { path: "/blog", priority: 0.6 },
+  { path: "/blog/all", priority: 0.4 },
   { path: "/store", priority: 0.5 },
   { path: "/gallery", priority: 0.6 },
   { path: "/visit", priority: 0.9 },

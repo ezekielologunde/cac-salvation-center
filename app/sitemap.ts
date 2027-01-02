@@ -41,6 +41,7 @@ const WEEKLY = new Set([
   "/devotional",
   "/bible-plan",
   "/blog",
+  "/blog/all",
   "/testimonies",
 ]);
 
