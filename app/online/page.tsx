@@ -3,7 +3,8 @@ import { FooterExperience } from "@/components/sections/FooterExperience";
 import { Reveal } from "@/components/ui/Reveal";
 import Image from "next/image";
 import Link from "next/link";
-import { getSermons, getLiveStream, formatSermonDate } from "@/lib/sermons";
+import { getLivestreams, formatStreamDate, STREAMS_PLAYLIST_ID, STREAMS_URL } from "@/lib/sermons";
+import { formatLength } from "@/lib/livestreams";
 import { Video } from "lucide-react";
 import { SITE, SITE_URL } from "@/lib/site";
 import { YouTubeFacade } from "@/components/ui/YouTubeFacade";
@@ -31,17 +32,48 @@ export const metadata = {
   alternates: { canonical: "/online" },
 };
 
-export default async function OnlinePage() {
-  const [live, pastSermons] = await Promise.all([getLiveStream(), getSermons(9)]);
-  const featured = live ?? pastSermons[0];
+/** Links to the rest of a service whose stream dropped and restarted. */
+function OtherParts({ parts, title }: { parts: { id: string; seconds: number }[]; title: string }) {
+  if (!parts.length) return null;
+  return (
+    <p style={{ display: "flex", flexWrap: "wrap", alignItems: "center", columnGap: 14, fontSize: 13, color: "rgba(255,255,255,.6)", margin: "4px 2px 0" }}>
+      More of this service:
+      {parts.map((p, i) => (
+        <a
+          key={p.id}
+          href={`https://www.youtube.com/watch?v=${p.id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`More of ${title}, ${formatLength(p.seconds) || `part ${i + 2}`}`}
+          style={{ display: "inline-flex", alignItems: "center", minHeight: 44, color: "var(--gold)", fontWeight: 700, textDecoration: "none" }}
+        >
+          {formatLength(p.seconds) || `Part ${i + 2}`} ↗
+        </a>
+      ))}
+    </p>
+  );
+}
 
-  const videoJsonLd = featured ? {
+export default async function OnlinePage() {
+  const { live, services } = await getLivestreams(10);
+  // YouTube could not be read. Once the page has been built, failing here
+  // makes Next keep serving the last good copy and try again later.
+  if (!live && !services.length && process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build") {
+    throw new Error("No livestreams could be read from YouTube");
+  }
+  const latest = services[0];
+  const featured = live ?? latest;
+  const past = live ? services.slice(0, 9) : services.slice(1);
+  const featuredParts = live ? [] : latest?.otherParts ?? [];
+
+  // Google needs a real upload date; leave the markup out rather than invent one.
+  const videoJsonLd = featured?.published ? {
     "@context": "https://schema.org",
     "@type": "VideoObject",
     name: featured.title,
     description: `${featured.title} — CAC Salvation Center. Watch live or on demand; we stream every Sunday at 10:30 AM ET.`,
     thumbnailUrl: [`https://img.youtube.com/vi/${featured.id}/hqdefault.jpg`],
-    uploadDate: featured.published || new Date().toISOString(),
+    uploadDate: featured.published,
     embedUrl: `https://www.youtube.com/embed/${featured.id}`,
     contentUrl: `https://www.youtube.com/watch?v=${featured.id}`,
     isFamilyFriendly: true,
@@ -112,16 +144,25 @@ export default async function OnlinePage() {
         <Reveal>
           <div style={{ maxWidth: 900, margin: "0 auto", borderRadius: 28, overflow: "hidden", boxShadow: "0 40px 80px rgba(0,0,0,.5)" }}>
             <div style={{ position: "relative", width: "100%", paddingBottom: "56.25%" }}>
-              <YouTubeFacade
-                id={featured?.id ?? "xIZBd9UYIDw"}
-                title={featured?.title ?? "CAC Salvation Center — Latest Service"}
-                live={!!live}
-              />
+              {featured
+                ? <YouTubeFacade id={featured.id} title={featured.title} live={!!live} />
+                : <YouTubeFacade playlist={STREAMS_PLAYLIST_ID} poster="/images/congregation.jpg" title="Recent livestreams from CAC Salvation Center" />}
             </div>
+            {featured && (
+              <div style={{ background: "#161B22", padding: "22px 28px 0" }}>
+                <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(20px,2.4vw,28px)", letterSpacing: "-.5px", lineHeight: 1.2, color: "#fff", margin: 0 }}>{featured.title}</h2>
+                {!live && (
+                  <p style={{ fontSize: 14, color: "rgba(255,255,255,.6)", margin: "6px 0 0" }}>
+                    {[formatStreamDate(featured), formatLength(featured.seconds)].filter(Boolean).join(" · ")}
+                  </p>
+                )}
+                <OtherParts parts={featuredParts} title={featured.title} />
+              </div>
+            )}
             <div style={{ background: "#161B22", padding: "20px 28px", display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
               {live
                 ? <span style={{ fontSize: 12, fontWeight: 700, color: "var(--red)", marginRight: 8, animation: "pulse-red 1.8s infinite" }}>● LIVE NOW</span>
-                : <span style={{ fontSize: 12, fontWeight: 700, color: "var(--gold)", marginRight: 8 }}>● Latest service</span>
+                : <span style={{ fontSize: 12, fontWeight: 700, color: "var(--gold)", marginRight: 8 }}>● {featured ? "Latest livestream" : "Recent livestreams"}</span>
               }
               <span style={{ fontSize: 12, color: "rgba(255,255,255,.4)", fontWeight: 600, marginRight: 4 }}>Watch on:</span>
               {platforms.slice(0, 3).map(p => (
@@ -137,19 +178,20 @@ export default async function OnlinePage() {
         </Reveal>
       </section>
 
-      {/* Past sermons grid */}
+      {/* Earlier livestreams, one card per service */}
+      {past.length > 0 && (
       <section style={{ padding: "20px clamp(20px,5vw,64px) 80px" }}>
         <div style={{ maxWidth: 900, margin: "0 auto" }}>
           <Reveal style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 28 }}>
             <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(22px,3vw,36px)", letterSpacing: "-.8px", color: "#fff", margin: 0 }}>
-              Past Sermons
+              Recent livestreams
             </h2>
-            <a href="https://www.youtube.com/channel/UCoogH4HuVXSn4okSpRlsDQA" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, fontWeight: 700, color: "var(--gold)", textDecoration: "none", whiteSpace: "nowrap" }}>
-              All videos →
+            <a href={STREAMS_URL} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, fontWeight: 700, color: "var(--gold)", textDecoration: "none", whiteSpace: "nowrap" }}>
+              All livestreams →
             </a>
           </Reveal>
           <div className="r3" style={{ gap: 20 }}>
-            {pastSermons.map((v, i) => (
+            {past.map((v, i) => (
               <Reveal key={v.id} delay={i * 80}>
                 <a
                   href={`https://www.youtube.com/watch?v=${v.id}`}
@@ -173,14 +215,16 @@ export default async function OnlinePage() {
                   </div>
                   <div style={{ padding: "16px 18px 18px" }}>
                     <div style={{ fontSize: 14.5, fontWeight: 700, color: "#fff", lineHeight: 1.4 }}>{v.title}</div>
-                    <div style={{ fontSize: 12, color: "rgba(255,255,255,.4)", marginTop: 6 }}>{formatSermonDate(v.published)}</div>
+                    <div style={{ fontSize: 12, color: "rgba(255,255,255,.6)", marginTop: 6 }}>{[formatStreamDate(v), formatLength(v.seconds)].filter(Boolean).join(" · ")}</div>
                   </div>
                 </a>
+                <OtherParts parts={v.otherParts} title={v.title} />
               </Reveal>
             ))}
           </div>
         </div>
       </section>
+      )}
 
       {/* Messages from Ilorin — Pastor R.T. Owoseni's Spotify show (newest episodes first) */}
       <section id="ilorin-messages" style={{ padding: "20px clamp(20px,5vw,64px) 60px" }}>
