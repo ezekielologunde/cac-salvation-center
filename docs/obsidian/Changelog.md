@@ -10,6 +10,9 @@ tags: [project/cac-salvation-center]
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
 
+## 2027-01-01: “Dr.” in Pastor Ilufoye's name
+- The sermon articles and site keywords now say “Pastor Dr. Ilufoye” instead of “Pastor Ilufoye”.
+
 ## 2027-01-01: Sermon articles on the blog
 - New `Sermon` blog category, fed by `lib/sermonArticles.ts` and shown in its own section on `/blog`. Each article retells one of Pastor (Dr.) H.O. Ilufoye's messages and embeds its episode from his own Spotify show. 32 articles, covering messages from May 2023 to August 2026; `/blog` shows the newest six and the rest behind “Show all”.
 - Blog post bodies now support `## ` subheadings.

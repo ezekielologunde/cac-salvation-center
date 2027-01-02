@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     "CAC church Baltimore", "Christ Apostolic Church Baltimore", "cac church maryland",
     "Nigerian church near me", "Yoruba church Maryland", "Aladura church USA",
     "church in Randallstown MD", "Baltimore church", "CAC Maryland",
-    "Sunday service", "online church", "prayer line", "Pastor H.O. Ilufoye",
+    "Sunday service", "online church", "prayer line", "Pastor Dr. H.O. Ilufoye",
   ],
   applicationName: SITE.shortName,
   // No `alternates.canonical` here: a root-layout canonical is inherited by
