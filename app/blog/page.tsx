@@ -9,6 +9,7 @@ import { ILORIN_SERMONS_BY_DATE_DESC, type IlorinSermon } from "@/lib/ilorinSerm
 import { ilorinColors as ilorin } from "@/components/ilorin/colors";
 import Link from "next/link";
 import { Clock, Calendar, ShoppingBag, BookOpen, ArrowRight, Building2, Headphones } from "lucide-react";
+import { PASTOR } from "@/lib/sermonArticles";
 import { CACNA_URL, CAC_WORLDWIDE_URL, CAC_CONVENTION_URL, SITE, SITE_URL, breadcrumbJsonLd } from "@/lib/site";
 
 export const revalidate = 3600;
@@ -341,7 +342,17 @@ export default async function BlogPage() {
   const allArticles = [...rest, ...dynamicPosts];
   const byDateDesc = (a: BlogPost, b: BlogPost) => (a.dateIso < b.dateIso ? 1 : a.dateIso > b.dateIso ? -1 : 0);
   const heraldArticles = allArticles.filter((p) => p.category !== "Devotional" && p.category !== "Sermon").sort(byDateDesc);
-  const sermonArticles = allArticles.filter((p) => p.category === "Sermon").sort(byDateDesc);
+  const allSermons = allArticles.filter((p) => p.category === "Sermon").sort(byDateDesc);
+  const sermonArticles = allSermons.filter((p) => !p.sermon || p.sermon.preacher === PASTOR);
+  const byMinister = new Map<string, BlogPost[]>();
+  for (const p of allSermons) {
+    if (!p.sermon || p.sermon.preacher === PASTOR) continue;
+    byMinister.set(p.sermon.preacher, [...(byMinister.get(p.sermon.preacher) ?? []), p]);
+  }
+  // Most messages first; the church's own name (preacher not known) goes last.
+  const ministers = [...byMinister].sort(
+    ([a, x], [b, y]) => Number(a === SITE.name) - Number(b === SITE.name) || y.length - x.length || a.localeCompare(b),
+  );
   const devotionalArticles = allArticles.filter((p) => p.category === "Devotional").sort(byDateDesc);
   const dateStr = new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
 
@@ -478,6 +489,45 @@ export default async function BlogPage() {
                 </div>
               </details>
             )}
+          </div>
+        </section>
+      )}
+
+      {/* Messages by other ministers — compact lists, one per minister */}
+      {ministers.length > 0 && (
+        <section style={{ background: "var(--cream)", padding: "0 clamp(20px,5vw,64px) clamp(40px,5vw,72px)" }}>
+          <div style={{ maxWidth: 1140, margin: "0 auto" }}>
+            <Reveal style={{ marginBottom: 20 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 14, borderBottom: "2px solid var(--ink)", paddingBottom: 12 }}>
+                <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 13, letterSpacing: "3px", textTransform: "uppercase", color: "var(--ink)" }}>
+                  Messages from our ministers
+                </h2>
+                <div style={{ flex: 1, height: 1, background: "var(--line)" }} />
+              </div>
+              <p style={{ fontSize: 14.5, color: "var(--ink-soft)", lineHeight: 1.7, margin: "14px 0 0", maxWidth: 680 }}>
+                Choose a minister to read and listen to their messages at CAC Salvation Center.
+              </p>
+            </Reveal>
+            {ministers.map(([name, posts]) => (
+              <details key={name} style={{ borderBottom: "1px solid var(--line)" }}>
+                <summary style={{ cursor: "pointer", padding: "14px 4px", minHeight: 48, fontSize: 16.5, fontWeight: 700, color: "var(--ink)" }}>
+                  {name === SITE.name ? "Other messages" : name}{" "}
+                  <span style={{ fontWeight: 400, fontSize: 14, color: "var(--ink-soft)" }}>
+                    {posts.length} {posts.length === 1 ? "message" : "messages"}
+                  </span>
+                </summary>
+                <ul style={{ listStyle: "none", margin: "0 0 16px", padding: "0 4px 0 20px" }}>
+                  {posts.map((p) => (
+                    <li key={p.slug}>
+                      <Link href={`/blog/${p.slug}`} style={{ display: "block", padding: "11px 0", textDecoration: "none", color: "var(--red)", fontWeight: 600, fontSize: 15.5, lineHeight: 1.45 }}>
+                        {p.title}
+                        <span style={{ display: "block", fontWeight: 400, fontSize: 13, color: "var(--ink-soft)" }}>{p.date}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
           </div>
         </section>
       )}
