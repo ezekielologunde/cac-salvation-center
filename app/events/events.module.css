@@ -1,0 +1,63 @@
+/* Events: one block per month, then weekly and monthly services, past events folded away. */
+.page h1, .page h2, .page h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; margin: 0; text-wrap: balance; }
+.page h2 { font-size: clamp(42px, 5.4vw, 74px); line-height: 0.98; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.band { padding: clamp(64px, 8vw, 112px) clamp(20px, 5vw, 64px); }
+.page a:focus-visible, .page summary:focus-visible { outline: 3px solid var(--flame); outline-offset: 3px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.buttons a { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; border-radius: 999px; font-weight: 700; font-size: 17px; text-decoration: none; white-space: nowrap; }
+.white { background: #fff; color: var(--red-deep); }
+.acts { display: flex; flex-wrap: wrap; gap: 0 26px; align-items: flex-start; margin-top: 8px; }
+.more, .add summary, .add a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 17px; color: inherit; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.add summary { list-style: none; }
+.add summary::-webkit-details-marker { display: none; }
+.add div { display: flex; gap: 20px; }
+.regular ul { list-style: none; margin: clamp(26px, 3vw, 42px) 0 0; padding: 0; display: grid; gap: 40px clamp(20px, 3vw, 44px); }
+.week { grid-template-columns: repeat(3, 1fr); }
+.month { grid-template-columns: repeat(4, 1fr); }
+.regular li { border-top: 2px solid currentColor; padding-top: 18px; display: flex; flex-direction: column; align-items: flex-start; }
+.regular strong { font-size: 18px; }
+.regular b { font-family: var(--font-display); font-weight: 800; font-size: clamp(64px, 7.4vw, 104px); letter-spacing: -0.055em; line-height: 0.95; margin: 12px 0 16px; white-space: nowrap; }
+.regular small { font-size: .3em; letter-spacing: -0.01em; margin-left: .2em; }
+.regular h3 { font-size: 28px; line-height: 1.08; }
+.month h3 { font-size: 25px; margin-top: 10px; }
+.regular p { font-size: 17px; line-height: 1.55; margin: 10px 0 0; }
+.regular em { font-style: normal; font-weight: 700; font-size: 17px; margin-top: 10px; }
+.regular .add { margin-top: 6px; }
+.regular .second { margin-top: clamp(54px, 6vw, 88px); }
+.past { padding-top: clamp(34px, 4vw, 54px) !important; padding-bottom: clamp(34px, 4vw, 54px) !important; }
+.past summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; min-height: 56px; }
+.past summary::-webkit-details-marker { display: none; }
+.past summary::after { content: "+"; font-size: 46px; font-weight: 400; line-height: 1; color: var(--red); }
+.past details[open] summary::after { content: "\2212"; }
+.past h2 { font-size: clamp(30px, 3.4vw, 46px); }
+.past ul { list-style: none; margin: 22px 0 0; padding: 0; }
+.past li { display: grid; grid-template-columns: 210px 1fr; gap: 2px 24px; padding: 14px 0; border-top: 1px solid #CDBFB3; font-size: 18px; }
+.past a { color: inherit; text-underline-offset: 4px; }
+@media (max-width: 900px) { .month { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 800px) { .week, .month { grid-template-columns: minmax(0, 1fr); } .regular ul { gap: 30px; } .regular b { font-size: 76px; } .past li { grid-template-columns: minmax(0, 1fr); } .buttons a { width: 100%; } }
+.hero { padding: clamp(160px, 13vw, 184px) clamp(20px, 5vw, 64px) clamp(30px, 4vw, 54px); background: #fff; }
+.page h1 { font-size: clamp(58px, 10.4vw, 152px); line-height: 0.88; letter-spacing: -0.05em; }
+.cal { padding: 0 clamp(20px, 5vw, 64px) clamp(64px, 8vw, 112px); background: #fff; }
+.mon { display: grid; grid-template-columns: 300px 1fr; gap: 20px clamp(24px, 4vw, 60px); border-top: 3px solid var(--ink); padding: 30px 0 clamp(40px, 5vw, 68px); }
+.mon > h2 { font-size: clamp(42px, 4.6vw, 62px); color: var(--red); position: sticky; top: 140px; align-self: start; }
+.cards { display: grid; gap: 18px; }
+.card { border-radius: 28px; padding: clamp(24px, 3vw, 42px); background: var(--cream-2); display: grid; grid-template-columns: 170px 1fr; gap: 10px clamp(20px, 3vw, 42px); align-items: start; }
+.card > b { font-family: var(--font-display); font-weight: 800; font-size: 58px; letter-spacing: -0.055em; line-height: 0.95; white-space: nowrap; }
+.card h3 { font-size: clamp(28px, 3vw, 42px); line-height: 1.03; }
+.card p { font-size: 18px; line-height: 1.55; margin: 12px 0 0; }
+.lead { background: linear-gradient(150deg, #C62424, var(--red-deep)); color: #fff; }
+.gold { background: var(--ink); color: #fff; grid-template-columns: 1fr 300px; }
+.gold > b { color: var(--gold); font-size: 92px; }
+.gold > img { grid-column: 2; grid-row: 1 / span 2; width: 100%; height: auto; border-radius: 16px; }
+.gold > div { align-self: start; }
+.gold > b + img + div { grid-column: 1; }
+.regular { background: var(--cream-2); }
+.regular strong { color: var(--red-deep); }
+.past { background: #fff; }
+.end { background: linear-gradient(135deg, #C62424, var(--red-deep)); color: #fff; }
+.end .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.end .buttons { margin: 0; }
+@media (max-width: 1000px) { .mon { grid-template-columns: minmax(0, 1fr); } .mon > h2 { position: static; } }
+@media (max-width: 800px) { .card, .gold { grid-template-columns: minmax(0, 1fr); border-radius: 24px; } .gold > img { grid-column: 1; grid-row: auto; } .end .buttons { width: 100%; } }
+.none { font-size: 20px; margin: 0; }
