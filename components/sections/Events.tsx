@@ -17,7 +17,7 @@ export function Events() {
       <div className={`${styles.wrap} ${featured ? styles.split : ""}`}>
         {featured && (
           <div className={styles.poster}>
-            <Image src="/images/25th-anniversary-poster.webp" alt="Poster for the 25th anniversary of CAC Salvation Center, July 2027" fill sizes="(max-width: 720px) 100vw, 520px" style={{ objectFit: "cover" }} />
+            <Image src="/images/25th-anniversary-poster-july-17.webp" alt="Poster for the 25th anniversary of CAC Salvation Center, July 17, 2027" fill sizes="(max-width: 720px) 100vw, 520px" style={{ objectFit: "cover" }} />
           </div>
         )}
         <div>

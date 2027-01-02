@@ -27,7 +27,7 @@ See [[Architecture]] for how these are implemented.
 - **SEO / structured data**: sitemap, robots.txt, JSON-LD (Event, VideoObject, Organization/reviews), Search Console verification, an `llms.txt` route aimed at AI crawlers, and multiple targeted commits fixing Google Search Console rich-result warnings.
 - **Search**: in-site search modal (`components/ui/SearchModal.tsx`, `lib/search-index.ts`) with weighted relevance and links out to Google site/web search for anything not found locally.
 - **Analytics**: Vercel Analytics/Speed Insights + optional GA4/Google Ads/AdSense (env-gated).
-- **25th anniversary** homepage section (July 2027) in `components/sections/Events.tsx`: the poster (`public/images/25th-anniversary-poster.webp`) beside the date and the next two events. The hero's gold "Celebrating 25 years" pill links to it.
+- **25th anniversary** homepage section (July 17, 2027) in `components/sections/Events.tsx`: the poster (`public/images/25th-anniversary-poster-july-17.webp`) beside the date and the next two events. The hero's gold "Celebrating 25 years" pill links to it.
 
 ## Partial / worth double-checking
 

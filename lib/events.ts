@@ -295,7 +295,7 @@ export interface AnnualMoment {
 
 export const annualMoments: AnnualMoment[] = [
   { id: "macedonia-outreach", title: "Macedonia Outreach", when: "Annually", desc: "An annual mission to forgotten rural ministers in hard-to-reach and unreachable places — carrying the gospel where most cannot go. Follow the journey: @macedonia.outreach on Instagram." },
-  { id: "church-anniversary", title: "Church Anniversary", when: "July — 25 years in 2027", desc: "Celebrating God’s faithfulness to the Baltimore-Maryland DCC since 2002. Exact date announced from the pulpit each year." },
+  { id: "church-anniversary", title: "Church Anniversary", when: "July — 25 years on July 17, 2027", desc: "Celebrating God’s faithfulness to the Baltimore-Maryland DCC since 2002. Our 25th is on July 17, 2027; in other years the date is announced from the pulpit." },
   { id: "graduation-sunday", title: "Graduation Ceremony", when: "August — annually", desc: "Honoring the graduates of our family — high school, college, and beyond. Date set fresh each year." },
   { id: "mothers-day", title: "Mother’s Day Sunday", when: "2nd Sunday of May", desc: "A Sunday set apart to celebrate and pray over every mother in the house." },
   { id: "fathers-day", title: "Father’s Day Sunday", when: "3rd Sunday of June", desc: "A Sunday set apart to honor the fathers of the Salvation Center family." },
