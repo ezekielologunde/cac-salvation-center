@@ -1,29 +1,13 @@
-import { Nav } from "@/components/navigation/Nav";
-import { FooterExperience } from "@/components/sections/FooterExperience";
-import { Reveal } from "@/components/ui/Reveal";
 import Image from "next/image";
 import Link from "next/link";
-import { getLivestreams, formatStreamDate, STREAMS_PLAYLIST_ID, STREAMS_URL } from "@/lib/sermons";
-import { formatLength } from "@/lib/livestreams";
-import { Video } from "lucide-react";
+import { Nav } from "@/components/navigation/Nav";
+import { FooterExperience } from "@/components/sections/FooterExperience";
+import { YouTubeFacade } from "@/components/ui/YouTubeFacade";
+import { formatStreamDate, getLivestreams, STREAMS_PLAYLIST_ID, STREAMS_URL } from "@/lib/sermons";
+import { formatLength, type Service, type Stream } from "@/lib/livestreams";
 import { ZOOM_URL } from "@/lib/serviceTimes";
 import { SITE, SITE_URL } from "@/lib/site";
-import { YouTubeFacade } from "@/components/ui/YouTubeFacade";
-
-const platforms = [
-  { name: "Zoom", desc: "Our online room for every service", href: ZOOM_URL },
-  { name: "YouTube", desc: "Live every Sunday & replays", href: "https://www.youtube.com/channel/UCoogH4HuVXSn4okSpRlsDQA" },
-  { name: "Facebook", desc: "Stream + community discussion", href: "https://www.facebook.com/CacSalvationCenterBaltimore" },
-  { name: "Spotify", desc: "Hope for Today — weekly podcast", href: "https://open.spotify.com/show/0wFUgSZq4CuVuM0M9gRFUw" },
-  { name: "Apple Podcasts", desc: "Subscribe for auto-downloads", href: "https://podcasts.apple.com/search?term=CAC+Salvation+Center" },
-];
-
-const schedule = [
-  { day: "Sunday", name: "Sunday Worship", time: "10:30 AM ET", type: "Onsite & Online" },
-  { day: "Wednesday", name: "Bible Study", time: "7:00 PM ET", type: "Online Only" },
-  { day: "Friday", name: "Wakati Itusile", time: "7:00 PM ET", type: "Online Only" },
-  { day: "Daily", name: "Morning Prayer Line", time: "5:00 AM ET", type: "(857) 216-6700 · Code: 531312" },
-];
+import s from "./online.module.css";
 
 export const metadata = {
   title: "Watch Online — CAC Salvation Center",
@@ -31,25 +15,61 @@ export const metadata = {
   alternates: { canonical: "/online" },
 };
 
+const WEEK = [
+  ["Sunday", "10:30", "AM", "Sunday Worship", "In person and online"],
+  ["Wednesday", "7:00", "PM", "Bible Study", "On Zoom"],
+  ["Friday", "7:00", "PM", "Wakati Itusile", "On Zoom"],
+  ["Every day", "5:00", "AM", "Morning Prayer", "By phone"],
+];
+
+const ELSEWHERE = [
+  ["YouTube", "https://www.youtube.com/channel/UCoogH4HuVXSn4okSpRlsDQA"],
+  ["Facebook", "https://www.facebook.com/CacSalvationCenterBaltimore"],
+  ["Apple Podcasts", "https://podcasts.apple.com/search?term=CAC+Salvation+Center"],
+];
+
+const out = { target: "_blank", rel: "noopener noreferrer" } as const;
+
+const when = (v: Stream) => [formatStreamDate(v), formatLength(v.seconds)].filter(Boolean).join(" · ");
+
 /** Links to the rest of a service whose stream dropped and restarted. */
-function OtherParts({ parts, title }: { parts: { id: string; seconds: number }[]; title: string }) {
-  if (!parts.length) return null;
+function OtherParts({ v, className }: { v: Service; className: string }) {
+  if (!v.otherParts?.length) return null;
   return (
-    <p style={{ display: "flex", flexWrap: "wrap", alignItems: "center", columnGap: 14, fontSize: 13, color: "rgba(255,255,255,.6)", margin: "4px 2px 0" }}>
-      More of this service:
-      {parts.map((p, i) => (
-        <a
-          key={p.id}
-          href={`https://www.youtube.com/watch?v=${p.id}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`More of ${title}, ${formatLength(p.seconds) || `part ${i + 2}`}`}
-          style={{ display: "inline-flex", alignItems: "center", minHeight: 44, color: "var(--gold)", fontWeight: 700, textDecoration: "none" }}
-        >
-          {formatLength(p.seconds) || `Part ${i + 2}`} ↗
-        </a>
-      ))}
+    <p className={className}>
+      More of this service:{" "}
+      {v.otherParts.map((p, i) => {
+        const label = formatLength(p.seconds) || `Part ${i + 2}`;
+        return <a key={p.id} href={`https://www.youtube.com/watch?v=${p.id}`} {...out} aria-label={`More of ${v.title}, ${label}`}>{label}</a>;
+      })}
     </p>
+  );
+}
+
+/** Each show's newest episodes play on the page; the button always works, even where Spotify's player is blocked. */
+const SHOWS = [
+  { id: "0wFUgSZq4CuVuM0M9gRFUw", name: "CAC Salvation Center", text: "Messages from our church family in Maryland." },
+  { id: "2jMZzw2XYrXIxMgWqnc6S0", name: "Pastor Dr. Hezekiah Ilufoye", text: "Sermons and teaching from our pastor." },
+  { id: "2VBBGHUo6nMITGmGGrEUoM", name: "CAC Salvation Centre, Ilorin", text: "Pastor R.T. Owoseni, from our parent church in Nigeria.", anchor: "ilorin-messages" },
+];
+
+function Shows({ s }: { s: Record<string, string> }) {
+  return (
+    <section className={`${s.band} ${s.listen}`}>
+      <div className={s.wrap}>
+        <h2>Listen on Spotify</h2>
+        <ul className={s.shows}>
+          {SHOWS.map((x) => (
+            <li key={x.id} id={x.anchor}>
+              <h3>{x.name}</h3>
+              <p>{x.text}</p>
+              <iframe src={`https://open.spotify.com/embed/show/${x.id}`} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title={`${x.name} on Spotify`} />
+              <a href={`https://open.spotify.com/show/${x.id}`} {...out} aria-label={`Open ${x.name} in Spotify`} className={`${s.spotify} press`}>Open in Spotify</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 
@@ -61,20 +81,19 @@ export default async function OnlinePage() {
     throw new Error("No livestreams could be read from YouTube");
   }
   const latest = services[0];
-  const featured = live ?? latest;
-  const past = live ? services.slice(0, 9) : services.slice(1);
-  const featuredParts = live ? [] : latest?.otherParts ?? [];
+  const main = live ?? latest;
+  const past = (live ? services : services.slice(1)).slice(0, 6);
 
   // Google needs a real upload date; leave the markup out rather than invent one.
-  const videoJsonLd = featured?.published ? {
+  const videoJsonLd = main?.published ? {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    name: featured.title,
-    description: `${featured.title} — CAC Salvation Center. Watch live or on demand; we stream every Sunday at 10:30 AM ET.`,
-    thumbnailUrl: [`https://img.youtube.com/vi/${featured.id}/hqdefault.jpg`],
-    uploadDate: featured.published,
-    embedUrl: `https://www.youtube.com/embed/${featured.id}`,
-    contentUrl: `https://www.youtube.com/watch?v=${featured.id}`,
+    name: main.title,
+    description: `${main.title} — CAC Salvation Center. Watch live or on demand; we stream every Sunday at 10:30 AM ET.`,
+    thumbnailUrl: [`https://img.youtube.com/vi/${main.id}/hqdefault.jpg`],
+    uploadDate: main.published,
+    embedUrl: `https://www.youtube.com/embed/${main.id}`,
+    contentUrl: `https://www.youtube.com/watch?v=${main.id}`,
     isFamilyFriendly: true,
     publisher: {
       "@type": "Organization",
@@ -84,243 +103,66 @@ export default async function OnlinePage() {
   } : null;
 
   return (
-    <main style={{ background: "#0C0E13", minHeight: "100vh" }}>
+    <main className={s.page}>
       {videoJsonLd && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(videoJsonLd).replace(/</g, "\\u003c") }}
         />
       )}
-      <Nav dark />
-
-      {/* Hero */}
-      <section style={{ padding: "140px clamp(20px,5vw,64px) 80px", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", top: -80, right: -80, width: 400, height: 400, borderRadius: "50%", background: "radial-gradient(circle,rgba(214,40,40,.25),transparent 70%)", pointerEvents: "none" }} />
-        <div style={{ maxWidth: 900, margin: "0 auto", textAlign: "center", position: "relative", zIndex: 2 }}>
-          <Reveal>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 12, fontWeight: 700, letterSpacing: "2.5px", textTransform: "uppercase", color: "var(--gold)", background: "rgba(232,163,61,.12)", border: "1px solid rgba(232,163,61,.25)", padding: "6px 16px", borderRadius: 999 }}>
-              <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--red)", animation: "pulse-red 1.8s infinite", display: "inline-block" }} />
-              Live Sundays · 10:30 AM ET
-            </span>
-          </Reveal>
-          <Reveal delay={80}>
-            <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(48px,7vw,100px)", letterSpacing: "-2px", color: "#fff", margin: "20px 0", lineHeight: .92 }}>
-              Worship from<br />
-              <span style={{ background: "linear-gradient(100deg,var(--flame),var(--red),var(--gold))", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }}>Anywhere.</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={160}>
-            <p style={{ fontSize: "clamp(16px,1.8vw,20px)", color: "rgba(255,255,255,.55)", lineHeight: 1.65, maxWidth: 560, margin: "0 auto" }}>
-              Every service streamed live. Every sermon available on demand. The full experience — wherever you are.
-            </p>
-          </Reveal>
+      <div className={s.navBack} />
+      <Nav />
+      <section className={s.hero}>
+        <div className={s.join} id="schedule">
+          <h1>Join us online</h1>
+          <div className={s.buttons}><a href={ZOOM_URL} {...out} className={`${s.zoom} press`}>Join on Zoom</a></div>
+          <p>Meeting ID: 846 3538 8414</p>
+          <ul className={s.week}>{WEEK.map(([day, t, m, name, how]) => <li key={day}><strong>{day}</strong><b>{t} {m}</b><span>{name}. {how === "By phone" ? <><a href="tel:+18572166700" style={{ color: "inherit" }}>(857) 216-6700</a>, code 531312</> : how}</span></li>)}</ul>
+        </div>
+        <div className={s.screen}>
+          <div className={s.video}>
+            {main
+              ? <YouTubeFacade id={main.id} title={main.title} live={!!live} />
+              : <YouTubeFacade playlist={STREAMS_PLAYLIST_ID} poster="/images/congregation.jpg" title="Recent livestreams from CAC Salvation Center" />}
+          </div>
+          {main && (
+            <div className={s.cap}>
+              <h2>{live ? "We are live: " : ""}{main.title}</h2>
+              {!live && <p>{when(main)}</p>}
+              {!live && latest && <OtherParts v={latest} className={s.parts} />}
+            </div>
+          )}
         </div>
       </section>
-
-      {/* Join on Zoom — the primary live action */}
-      <section style={{ padding: "0 clamp(20px,5vw,64px) 56px" }}>
-        <Reveal>
-          <a href={ZOOM_URL} target="_blank" rel="noopener noreferrer" className="btn-sheen card-lift" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "clamp(20px,3vw,40px)", maxWidth: 900, margin: "0 auto", background: "linear-gradient(120deg,#2D8CFF,#0B5CD6)", borderRadius: 28, padding: "clamp(28px,4vw,44px)", textDecoration: "none", boxShadow: "0 30px 70px rgba(45,140,255,.35)" }}>
-            <span style={{ flexShrink: 0, width: 72, height: 72, borderRadius: 20, background: "rgba(255,255,255,.18)", display: "grid", placeItems: "center", border: "1px solid rgba(255,255,255,.3)" }}>
-              <Video size={36} color="#fff" strokeWidth={1.8} aria-hidden />
-            </span>
-            <div style={{ flex: "1 1 260px" }}>
-              <div style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 12, fontWeight: 800, letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(255,255,255,.9)", marginBottom: 8 }}>
-                <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#fff", animation: "pulse-red 1.8s infinite", display: "inline-block" }} /> Join the service live
-              </div>
-              <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(26px,3.4vw,40px)", letterSpacing: "-1px", color: "#fff", margin: "0 0 6px" }}>Join us on Zoom</h2>
-              <p style={{ fontSize: 15, color: "rgba(255,255,255,.88)", margin: 0 }}>Our online room for every service — Sun 10:30 AM · Wed &amp; Fri 7:00 PM ET · Meeting ID 846 3538 8414</p>
-            </div>
-            <span style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 8, background: "#fff", color: "#0B5CD6", fontWeight: 800, fontSize: 16, padding: "15px 28px", borderRadius: 999 }}>
-              Open Zoom →
-            </span>
-          </a>
-        </Reveal>
-      </section>
-
-      {/* Featured player — latest streamed service */}
-      <section style={{ padding: "0 clamp(20px,5vw,64px) 80px" }}>
-        <Reveal>
-          <div style={{ maxWidth: 900, margin: "0 auto", borderRadius: 28, overflow: "hidden", boxShadow: "0 40px 80px rgba(0,0,0,.5)" }}>
-            <div style={{ position: "relative", width: "100%", paddingBottom: "56.25%" }}>
-              {featured
-                ? <YouTubeFacade id={featured.id} title={featured.title} live={!!live} />
-                : <YouTubeFacade playlist={STREAMS_PLAYLIST_ID} poster="/images/congregation.jpg" title="Recent livestreams from CAC Salvation Center" />}
-            </div>
-            {featured && (
-              <div style={{ background: "#161B22", padding: "22px 28px 0" }}>
-                <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(20px,2.4vw,28px)", letterSpacing: "-.5px", lineHeight: 1.2, color: "#fff", margin: 0 }}>{featured.title}</h2>
-                {!live && (
-                  <p style={{ fontSize: 14, color: "rgba(255,255,255,.6)", margin: "6px 0 0" }}>
-                    {[formatStreamDate(featured), formatLength(featured.seconds)].filter(Boolean).join(" · ")}
-                  </p>
-                )}
-                <OtherParts parts={featuredParts} title={featured.title} />
-              </div>
-            )}
-            <div style={{ background: "#161B22", padding: "20px 28px", display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
-              {live
-                ? <span style={{ fontSize: 12, fontWeight: 700, color: "var(--red)", marginRight: 8, animation: "pulse-red 1.8s infinite" }}>● LIVE NOW</span>
-                : <span style={{ fontSize: 12, fontWeight: 700, color: "var(--gold)", marginRight: 8 }}>● {featured ? "Latest livestream" : "Recent livestreams"}</span>
-              }
-              <span style={{ fontSize: 12, color: "rgba(255,255,255,.4)", fontWeight: 600, marginRight: 4 }}>Watch on:</span>
-              {platforms.slice(0, 3).map(p => (
-                <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, fontWeight: 700, color: "rgba(255,255,255,.7)", textDecoration: "none", padding: "6px 14px", borderRadius: 999, border: "1px solid rgba(255,255,255,.12)" }}>
-                  {p.name}
-                </a>
-              ))}
-              <a href="https://www.youtube.com/channel/UCoogH4HuVXSn4okSpRlsDQA" target="_blank" rel="noopener noreferrer" style={{ marginLeft: "auto", fontSize: 13, fontWeight: 700, color: "var(--gold)", textDecoration: "none" }}>
-                View channel →
-              </a>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* Earlier livestreams, one card per service */}
       {past.length > 0 && (
-      <section style={{ padding: "20px clamp(20px,5vw,64px) 80px" }}>
-        <div style={{ maxWidth: 900, margin: "0 auto" }}>
-          <Reveal style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 28 }}>
-            <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(22px,3vw,36px)", letterSpacing: "-.8px", color: "#fff", margin: 0 }}>
-              Recent livestreams
-            </h2>
-            <a href={STREAMS_URL} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, fontWeight: 700, color: "var(--gold)", textDecoration: "none", whiteSpace: "nowrap" }}>
-              All livestreams →
-            </a>
-          </Reveal>
-          <div className="r3" style={{ gap: 20 }}>
-            {past.map((v, i) => (
-              <Reveal key={v.id} delay={i * 80}>
-                <a
-                  href={`https://www.youtube.com/watch?v=${v.id}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover-lift-border"
-                  style={{ display: "block", textDecoration: "none", borderRadius: 18, overflow: "hidden", background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.08)" }}
-                >
-                  <div style={{ position: "relative", width: "100%", paddingBottom: "56.25%" }}>
-                    <Image
-                      src={`https://img.youtube.com/vi/${v.id}/hqdefault.jpg`}
-                      alt={v.title}
-                      fill
-                      style={{ objectFit: "cover" }}
-                    />
-                    <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,.2)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <div style={{ width: 52, height: 52, borderRadius: "50%", background: "rgba(255,255,255,.9)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 20px rgba(0,0,0,.4)" }}>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--red)" aria-hidden><path d="M8 5v14l11-7z" /></svg>
-                      </div>
-                    </div>
-                  </div>
-                  <div style={{ padding: "16px 18px 18px" }}>
-                    <div style={{ fontSize: 14.5, fontWeight: 700, color: "#fff", lineHeight: 1.4 }}>{v.title}</div>
-                    <div style={{ fontSize: 12, color: "rgba(255,255,255,.6)", marginTop: 6 }}>{[formatStreamDate(v), formatLength(v.seconds)].filter(Boolean).join(" · ")}</div>
-                  </div>
-                </a>
-                <OtherParts parts={v.otherParts} title={v.title} />
-              </Reveal>
-            ))}
+        <section className={`${s.band} ${s.past}`}>
+          <div className={s.wrap}>
+            <h2>Watch again</h2>
+            <ul className={s.list}>{past.map((v) => {
+              const href = `https://www.youtube.com/watch?v=${v.id}`;
+              return (
+                <li key={v.id}>
+                  <a href={href} {...out} className={s.thumb} tabIndex={-1} aria-hidden><Image src={`https://img.youtube.com/vi/${v.id}/hqdefault.jpg`} alt="" fill sizes="260px" /></a>
+                  <a href={href} {...out} className={s.name}><h3>{v.title}</h3><p>{when(v)}</p></a>
+                  <OtherParts v={v} className={s.parts} />
+                </li>
+              );
+            })}</ul>
+            <div className={s.buttons}><a href={STREAMS_URL} {...out} className={`${s.red} press`}>See every service</a></div>
           </div>
-        </div>
-      </section>
+        </section>
       )}
-
-      {/* Messages from Ilorin — Pastor R.T. Owoseni's Spotify show (newest episodes first) */}
-      <section id="ilorin-messages" style={{ padding: "20px clamp(20px,5vw,64px) 60px" }}>
-        <div style={{ maxWidth: 900, margin: "0 auto" }}>
-          <Reveal style={{ textAlign: "center", marginBottom: 28 }}>
-            <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: "2.5px", textTransform: "uppercase", color: "var(--gold)" }}>From our Ilorin headquarters</span>
-            <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(28px,4vw,48px)", letterSpacing: "-1px", color: "#fff", margin: "12px 0 0" }}>Messages from Ilorin.</h2>
-            <p style={{ fontSize: 16, color: "rgba(255,255,255,.6)", maxWidth: 520, margin: "14px auto 0", lineHeight: 1.6 }}>
-              Sermons and Bible teaching from Pastor R.T. Owoseni at CAC Salvation Centre, Ilorin, Nigeria.
-            </p>
-          </Reveal>
-          <Reveal delay={100}>
-            <iframe
-              style={{ borderRadius: 14, border: "none", display: "block" }}
-              src="https://open.spotify.com/embed/show/2VBBGHUo6nMITGmGGrEUoM"
-              width="100%" height="352"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-              title="Pastor R.T. Owoseni's sermons on Spotify"
-            />
-          </Reveal>
-          {/* Some networks and ad-blockers block Spotify's player; this link always works. */}
-          <Reveal style={{ textAlign: "center", marginTop: 14 }}>
-            <a href="https://open.spotify.com/show/2VBBGHUo6nMITGmGGrEUoM" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: 48, fontSize: 14, fontWeight: 700, color: "var(--gold)", textDecoration: "none" }}>
-              Player not loading? Listen on Spotify ↗
-            </a>
-          </Reveal>
-          <Reveal style={{ textAlign: "center", marginTop: 6 }}>
-            <Link href="/ilorin#podcast" style={{ display: "inline-flex", alignItems: "center", minHeight: 48, fontSize: 14, fontWeight: 700, color: "var(--gold)", textDecoration: "none" }}>
-              Start with a series on the Ilorin page →
-            </Link>
-          </Reveal>
+      <Shows s={s} />
+      <section className={s.else}>
+        <div className={s.wrap}><h2>Find us on</h2>{ELSEWHERE.map(([n, h]) => <a key={n} href={h} {...out}>{n}</a>)}</div>
+      </section>
+      <section className={`${s.band} ${s.end}`}>
+        <div className={s.wrap}>
+          <h2>Ready to give your life to Christ?</h2>
+          <p>We would love to walk that journey with you.</p>
+          <div className={s.buttons}><Link href="/salvation" className={`${s.white} press`}>Learn about salvation</Link></div>
         </div>
       </section>
-
-      {/* Platforms */}
-      <section style={{ padding: "20px clamp(20px,5vw,64px) 60px" }}>
-        <div style={{ maxWidth: 900, margin: "0 auto" }}>
-          <Reveal style={{ textAlign: "center", marginBottom: 36 }}>
-            <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(28px,4vw,48px)", letterSpacing: "-1px", color: "#fff", margin: 0 }}>All the platforms.</h2>
-          </Reveal>
-          <div className="r2" style={{ gap: 14 }}>
-            {platforms.map((p, i) => (
-              <Reveal key={p.name} delay={i * 60}>
-                <a href={p.href} target="_blank" rel="noopener noreferrer" style={{ display: "block", background: "rgba(255,255,255,.05)", borderRadius: 18, padding: "22px 20px", border: "1px solid rgba(255,255,255,.08)", textDecoration: "none" }}>
-                  <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 18, color: "#fff", marginBottom: 5 }}>{p.name}</div>
-                  <div style={{ fontSize: 13, color: "rgba(255,255,255,.4)" }}>{p.desc}</div>
-                </a>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Schedule */}
-      <section id="schedule" style={{ scrollMarginTop: 90, padding: "20px clamp(20px,5vw,64px) 80px" }}>
-        <div style={{ maxWidth: 900, margin: "0 auto" }}>
-          <Reveal style={{ textAlign: "center", marginBottom: 36 }}>
-            <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(28px,4vw,48px)", letterSpacing: "-1px", color: "#fff", margin: 0 }}>Service schedule.</h2>
-          </Reveal>
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            {schedule.map((s, i) => (
-              <Reveal key={s.name} delay={i * 60}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 24px", background: "rgba(255,255,255,.05)", borderRadius: 16, border: "1px solid rgba(255,255,255,.08)", flexWrap: "wrap", gap: 12 }}>
-                  <div>
-                    <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--gold)", marginBottom: 4 }}>{s.day}</div>
-                    <div style={{ fontWeight: 700, fontSize: 17, color: "#fff" }}>{s.name}</div>
-                  </div>
-                  <div style={{ textAlign: "right" }}>
-                    <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 20, color: "#fff" }}>{s.time}</div>
-                    <div style={{ fontSize: 12, color: "rgba(255,255,255,.4)", marginTop: 2 }}>{s.type}</div>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          <p style={{ textAlign: "center", fontSize: 14.5, color: "rgba(255,255,255,.55)", margin: "28px 0 0" }}>
-            New here? Read our <Link href="/faq" style={{ color: "var(--gold)", fontWeight: 700, textDecoration: "none" }}>frequently asked questions →</Link>
-          </p>
-        </div>
-      </section>
-
-      {/* Salvation CTA */}
-      <section style={{ padding: "80px clamp(20px,5vw,64px)", background: "linear-gradient(135deg,#D62828,#9E1B1B)" }}>
-        <Reveal style={{ maxWidth: 700, margin: "0 auto", textAlign: "center" }}>
-          <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(30px,4.5vw,60px)", letterSpacing: "-1.2px", color: "#fff", margin: "0 0 16px", lineHeight: .96 }}>
-            Ready to give your life to Christ?
-          </h2>
-          <p style={{ fontSize: 17, color: "rgba(255,255,255,.75)", margin: "0 0 36px" }}>
-            We&apos;d love to walk that journey with you. Reach out — no pressure, just genuine welcome.
-          </p>
-          <Link href="/salvation" style={{ display: "inline-block", background: "#fff", color: "var(--red)", fontWeight: 800, fontSize: 16, padding: "17px 36px", borderRadius: 999, textDecoration: "none" }}>
-            Learn About Salvation →
-          </Link>
-        </Reveal>
-      </section>
-
       <FooterExperience />
     </main>
   );
