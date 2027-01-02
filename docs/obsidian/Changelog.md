@@ -281,3 +281,4 @@ Bluehost's Lighthouse Insights flagged Performance at 82% (Best Practices, Acces
 - **Join online** (`JoinOnline.tsx`): centred on cream, with the Zoom button first, one large player, and the three service times under it.
 - **25th anniversary** (`Anniversary25.tsx`): the choir photo behind a deep red, a large heading, the date in gold, and the poster as a tilted card. The scrolling banner (`Testimonials.tsx`) is removed.
 - **Pastor's message** (`PastorWelcome.tsx`): one large quote on dark brown with the portrait on the right. The rest of the message is no longer on the homepage.
+- **Weekly services** (`WhatToExpect.tsx`): Sunday Worship first, a church photo beside a deep red panel, with Bible Study and Wakati Itusile under it on peach.

@@ -1,0 +1,24 @@
+/* Sunday first, with a photo beside a red panel; the two online services under it. */
+.section { background: var(--cream-2); color: var(--ink); padding: clamp(60px, 7.5vw, 104px) clamp(20px, 5vw, 64px); }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.section h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(42px, 6.2vw, 84px); letter-spacing: -0.04em; line-height: 0.96; margin: 0; text-wrap: balance; }
+.sunday { overflow: hidden; border-radius: 28px; margin-top: clamp(28px, 3.6vw, 48px); display: grid; grid-template-columns: 1.45fr 1fr; background: var(--red-deep); color: #fff; }
+.photo { position: relative; min-height: clamp(260px, 38vw, 470px); }
+.text { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(28px, 3.6vw, 52px); }
+.sunday h3 { font-family: var(--font-display); font-weight: 800; font-size: clamp(38px, 4.7vw, 62px); letter-spacing: -0.04em; line-height: 0.98; margin: 0; }
+.sunday p { margin: 12px 0 0; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.45; }
+.sunday strong { display: block; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; margin-top: 28px; border-radius: 999px; background: #fff; color: var(--red-deep); font-weight: 700; font-size: 17px; text-decoration: none; }
+.button:hover { background: var(--cream-2); }
+.button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.online { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); margin-top: clamp(32px, 3.6vw, 48px); }
+.online h3 { font-family: var(--font-display); font-weight: 800; font-size: clamp(27px, 2.8vw, 38px); letter-spacing: -0.03em; line-height: 1.05; margin: 0; }
+.online strong { display: block; margin-top: 10px; font-size: 19px; color: var(--red-deep); }
+.online p { margin: 6px 0 0; font-size: 17px; line-height: 1.5; color: #594638; }
+
+@media (max-width: 800px) {
+  .sunday { border-radius: 20px; grid-template-columns: minmax(0, 1fr); }
+  .photo { min-height: 0; aspect-ratio: 3 / 2; }
+  .button { width: 100%; }
+  .online { grid-template-columns: minmax(0, 1fr); }
+}
