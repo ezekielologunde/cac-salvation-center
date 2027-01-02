@@ -1,0 +1,44 @@
+/* Building project: the drawing, seat numbers, video and plan, the four steps, gifts. */
+.page h1, .page h2, .page h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; margin: 0; text-wrap: balance; }
+.page h2 { font-size: clamp(42px, 5.4vw, 74px); line-height: 0.98; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.band { padding: clamp(64px, 8vw, 112px) clamp(20px, 5vw, 64px); }
+.page a:focus-visible, .page summary:focus-visible { outline: 3px solid var(--flame); outline-offset: 3px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.buttons a { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; border-radius: 999px; font-weight: 700; font-size: 17px; text-decoration: none; white-space: nowrap; }
+.red { background: var(--red); color: #fff; }
+.red:hover { background: var(--red-deep); }
+.white { background: #fff; color: var(--red-deep); }
+.video { position: relative; aspect-ratio: 16 / 9; border-radius: 26px; overflow: hidden; background: #000; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.plan { display: block; background: #fff; border-radius: 26px; overflow: hidden; }
+.plan img { width: 100%; height: auto; display: block; }
+@media (max-width: 800px) { .buttons a { width: 100%; } }
+.hero { background: var(--cream); padding: clamp(150px, 12.4vw, 170px) clamp(20px, 5vw, 64px) clamp(28px, 3.4vw, 46px); }
+.page h1 { font-size: clamp(56px, 11vw, 164px); line-height: .86; letter-spacing: -0.058em; }
+.render { width: 100%; height: auto; display: block; }
+.facts { background: linear-gradient(135deg, #C62424, var(--red-deep)); color: #fff; }
+.facts .wrap { display: grid; grid-template-columns: auto auto 1fr; gap: 30px clamp(36px, 6vw, 96px); align-items: center; }
+.facts b { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(84px, 10.5vw, 150px); letter-spacing: -0.06em; line-height: .84; }
+.facts span { display: block; font-weight: 700; font-size: 20px; margin-top: 16px; }
+.facts p { font-size: 20px; line-height: 1.55; margin: 0; }
+.facts .buttons { margin-top: 22px; }
+.look { background: var(--ink); color: #fff; }
+.pair { display: grid; grid-template-columns: 1.28fr 1fr; gap: clamp(18px, 2.4vw, 30px); margin-top: clamp(28px, 3.4vw, 46px); align-items: start; }
+.pair p { font-size: 18px; margin: 14px 0 0; }
+.steps { background: #fff; }
+.steps ol { list-style: none; margin: clamp(28px, 3.4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px clamp(18px, 2.4vw, 34px); }
+.steps li { border-top: 10px solid var(--cream-2); padding-top: 20px; }
+.steps li.now { border-color: var(--red); }
+.steps strong { font-size: 18px; color: var(--red-deep); }
+.steps h3 { font-size: 29px; line-height: 1.05; margin-top: 8px; }
+.steps p { font-size: 18px; line-height: 1.5; margin: 10px 0 0; }
+.give { background: var(--cream-2); }
+.give ul { list-style: none; margin: clamp(28px, 3.4vw, 46px) 0 0; padding: 0; }
+.give li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; border-top: 2px solid var(--ink); padding: 16px 0 20px; }
+.give b { font-family: var(--font-display); font-weight: 800; font-size: clamp(54px, 7.4vw, 104px); letter-spacing: -0.055em; line-height: .95; }
+.give h3 { font-size: clamp(25px, 2.8vw, 38px); }
+.give p { font-size: 19px; line-height: 1.55; margin: 20px 0 0; }
+.give p a { color: inherit; font-weight: 700; text-underline-offset: 4px; }
+@media (max-width: 960px) { .facts .wrap { grid-template-columns: 1fr 1fr; } .facts .wrap > div:last-child { grid-column: 1 / -1; } .steps ol { grid-template-columns: 1fr 1fr; } .pair { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 800px) { .facts .wrap { gap: 28px 18px; } .facts b { font-size: 82px; } .facts span { font-size: 18px; } .steps ol { grid-template-columns: minmax(0, 1fr); } .give b { font-size: 50px; } .give h3 { font-size: 22px; } }
