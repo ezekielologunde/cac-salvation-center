@@ -10,6 +10,12 @@ tags: [project/cac-salvation-center]
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
 
+## 2027-01-02: Article pages in the magazine style
+
+Every article at `/blog/<slug>` and `/ilorin/blog/<slug>` now matches the magazine blog page.
+Shared pieces are in `components/blog/Article.tsx`. `lib/blogMagazine.ts` picks the top photo,
+the large Bible quote and the three "Read next" stories (same preacher first). Ilorin keeps its green.
+
 ## 2027-01-02: Two Zoom recordings removed
 - “Why Are Small Blessings Worth Praising God For?” and “Are You Prepared for Your Appointment with God?” no longer show a Spotify player: their episodes, both Zoom services, were removed from the church's show. The articles stay.
 
