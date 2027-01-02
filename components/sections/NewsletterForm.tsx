@@ -64,12 +64,12 @@ export function NewsletterForm() {
               alignItems: "center",
               gap: 12,
               padding: "12px 18px",
-              background: "rgba(22,163,74,.14)",
-              border: "1px solid rgba(22,163,74,.3)",
+              background: "#14693A",
+              border: "1px solid #14693A",
               borderRadius: 999,
               fontSize: 14.5,
               fontWeight: 600,
-              color: "#86efac",
+              color: "#fff",
             }}
           >
             <span style={{
@@ -105,37 +105,38 @@ export function NewsletterForm() {
                 display: "flex",
                 alignItems: "center",
                 background: "rgba(255,247,239,.06)",
-                border: "1px solid rgba(255,247,239,.16)",
+                border: "2px solid rgba(255,255,255,.55)",
                 borderRadius: 999,
                 transition: "border-color .2s, background .2s, box-shadow .2s",
               }}
             >
-              <Mail size={16} strokeWidth={2} style={{ flexShrink: 0, marginLeft: 18, color: "rgba(255,247,239,.4)" }} aria-hidden />
+              <Mail size={16} strokeWidth={2} style={{ flexShrink: 0, marginLeft: 18, color: "#fff" }} aria-hidden />
               <input
                 name="email"
                 type="email"
                 required
                 maxLength={254}
                 placeholder="Your email address"
+                aria-label="Your email address"
                 style={{
                   flex: 1,
                   minWidth: 0,
-                  height: 48,
+                  height: 54,
                   padding: "0 10px 0 10px",
                   background: "transparent",
                   border: "none",
                   outline: "none",
-                  fontSize: 14.5,
+                  fontSize: 17,
                   color: "#fff",
                   fontFamily: "inherit",
                 }}
                 onFocus={(e) => {
                   const pill = e.currentTarget.closest(".newsletter-pill") as HTMLElement | null;
-                  if (pill) { pill.style.borderColor = "rgba(232,163,61,.5)"; pill.style.boxShadow = "0 0 0 3px rgba(232,163,61,.12)"; }
+                  if (pill) { pill.style.borderColor = "#fff"; pill.style.boxShadow = "0 0 0 3px rgba(255,255,255,.3)"; }
                 }}
                 onBlur={(e) => {
                   const pill = e.currentTarget.closest(".newsletter-pill") as HTMLElement | null;
-                  if (pill) { pill.style.borderColor = "rgba(255,247,239,.16)"; pill.style.boxShadow = "none"; }
+                  if (pill) { pill.style.borderColor = "rgba(255,255,255,.55)"; pill.style.boxShadow = "none"; }
                 }}
               />
               <SubmitButton />
@@ -148,14 +149,14 @@ export function NewsletterForm() {
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.2 }}
-                  style={{ fontSize: 13, color: "#fca5a5", margin: 0, paddingLeft: 4 }}
+                  style={{ fontSize: 15, fontWeight: 700, color: "#fff", margin: 0, paddingLeft: 4 }}
                 >
                   {state.message}
                 </m.p>
               )}
             </AnimatePresence>
 
-            <p style={{ fontSize: 11.5, color: "rgba(255,247,239,.32)", margin: "2px 0 0 4px" }}>
+            <p style={{ fontSize: 15, color: "#fff", margin: "2px 0 0 4px" }}>
               No spam, ever. Unsubscribe anytime.
             </p>
           </m.form>

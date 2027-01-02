@@ -22,8 +22,8 @@ export function InstagramIcon({ size = 18 }: { size?: number }) {
 export function YoutubeIcon({ size = 19 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>
-      <rect x="2" y="5.5" width="20" height="13" rx="4" fill="currentColor" />
-      <path d="M10 9.3 15 12l-5 2.7z" fill="#fff" />
+      {/* The triangle is cut out, so it shows on any background. */}
+      <path fillRule="evenodd" d="M6 5.5h12a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4zM10 9v6l5.4-3z" fill="currentColor" />
     </svg>
   );
 }

@@ -76,10 +76,6 @@
   to { transform: rotate(360deg); }
 }
 
-@keyframes marquee-run {
-  to { transform: translateX(-50%); }
-}
-
 @keyframes pulse-red {
   0% { box-shadow: 0 0 0 0 rgba(214, 40, 40, 0.55); }
   70% { box-shadow: 0 0 0 14px rgba(214, 40, 40, 0); }
