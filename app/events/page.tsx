@@ -1,15 +1,13 @@
-import { createClient } from "@supabase/supabase-js";
 import Image from "next/image";
 import Link from "next/link";
 import { Nav } from "@/components/navigation/Nav";
 import { FooterExperience } from "@/components/sections/FooterExperience";
 import { specialEvents, weeklyServices, monthlyServices, googleCalUrl, icsDataUri, splitByDate, type ChurchEvent } from "@/lib/events";
+import { getDbEvents } from "@/lib/db-events";
 import { SITE, SITE_URL } from "@/lib/site";
 import s from "./events.module.css";
 
 export const revalidate = 3600;
-
-const MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
 
 function toIso(s: string): string {
   const mo = parseInt(s.slice(4, 6), 10);
@@ -52,32 +50,6 @@ function evPerformer(id: string) {
   if (id === "september-2026-fasting-prayer")
     return { "@type": "Organization", name: "CACNA Men Association, Latunde Region" };
   return { "@type": "Organization", name: SITE.name };
-}
-
-type DbEventRow = {
-  id: string; title: string; description: string | null;
-  event_date: string; end_date: string | null;
-  location: string | null; event_url: string | null;
-};
-
-function dbEventToChurchEvent(e: DbEventRow): ChurchEvent {
-  const start = new Date(e.event_date);
-  const end = e.end_date ? new Date(e.end_date) : start;
-  const pad = (n: number) => n.toString().padStart(2, "0");
-  const toLocal = (dt: Date) =>
-    `${dt.getUTCFullYear()}${pad(dt.getUTCMonth() + 1)}${pad(dt.getUTCDate())}T${pad(dt.getUTCHours())}${pad(dt.getUTCMinutes())}00`;
-  return {
-    id: e.id,
-    title: e.title,
-    desc: e.description ?? "",
-    dateLabel: start.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }),
-    timeLabel: start.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET",
-    month: MONTHS[start.getUTCMonth()],
-    day: pad(start.getUTCDate()),
-    startLocal: toLocal(start),
-    endLocal: toLocal(end),
-    href: e.event_url ?? undefined,
-  };
 }
 
 export const metadata = {
@@ -139,26 +111,7 @@ function Past({ past }: { past: ChurchEvent[] }) {
 }
 
 export default async function EventsPage() {
-  // Non-fatal if Supabase is unavailable (e.g. Preview deployments without
-  // production DB credentials) — falls back to the static events below,
-  // same as app/sitemap.ts does.
-  let dbRows: DbEventRow[] = [];
-  try {
-    const { data } = await createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-    )
-      .from("events")
-      .select("id, title, description, event_date, end_date, location, event_url")
-      .eq("published", true)
-      .order("event_date");
-    dbRows = data ?? [];
-  } catch {
-    // Fall through to the static-only events list
-  }
-
-  const dynamicEvents = dbRows.map(dbEventToChurchEvent);
-  const allSpecialEvents = [...specialEvents, ...dynamicEvents];
+  const allSpecialEvents = [...specialEvents, ...(await getDbEvents())];
   const { upcoming, past } = splitByDate(allSpecialEvents);
 
   // Events with unconfirmed dates stay out of the Event graph.

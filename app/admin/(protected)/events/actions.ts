@@ -34,6 +34,7 @@ export async function createEvent(formData: FormData) {
   }
   revalidatePath("/admin/events");
   revalidatePath("/events");
+  revalidatePath("/calendar");
   redirect(`/admin/events/${data.id}`);
 }
 
@@ -59,6 +60,7 @@ export async function updateEvent(id: string, formData: FormData) {
   revalidatePath("/admin/events");
   revalidatePath(`/admin/events/${id}`);
   revalidatePath("/events");
+  revalidatePath("/calendar");
 }
 
 export async function deleteEvent(id: string) {
@@ -70,5 +72,6 @@ export async function deleteEvent(id: string) {
   }
   revalidatePath("/admin/events");
   revalidatePath("/events");
+  revalidatePath("/calendar");
   redirect("/admin/events");
 }

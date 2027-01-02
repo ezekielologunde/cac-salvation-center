@@ -65,7 +65,7 @@ export const FAQ_ITEMS: FaqItem[] = [
 
   // Source: app/visit/page.tsx faqs[4] ("It's primarily in Yoruba, our mother
   // tongue..."); app/online/page.tsx `schedule` (Friday, Wakati Itusile, 7:00
-  // PM ET, Online Only); app/calendar/page.tsx (Friday, "High-energy Yoruba
+  // PM ET, Online Only); lib/events.ts (Friday, "High-energy Yoruba
   // worship in our mother tongue. Online."); app/layout.tsx description
   // ("with Yoruba worship").
   {
