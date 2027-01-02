@@ -21,7 +21,7 @@ Single Next.js 16 App Router application, deployed to Vercel. No separate backen
 
 Route-per-page structure typical of App Router: `app/about`, `app/blog`, `app/events` (with several dedicated one-off event landing pages under `app/events/*`), `app/gallery`, `app/giving`, `app/ministries`, `app/prayer`, `app/store`, `app/visit`, `app/online`, `app/leadership`, `app/testimonies`, `app/calendar`, `app/bible-plan`, `app/devotional`, `app/salvation`, `app/venue`, plus a satellite congregation page `app/ilorin` and `app/salvationcity`. Also `app/sitemap.ts`, `app/robots.ts`, `app/manifest.ts`, and `app/llms.txt/route.ts` (an AI-crawler-facing text endpoint — notable, see [[Decisions]]).
 
-Reusable homepage building blocks live in `components/sections/*` (Hero, Events, Gallery, PastorWelcome, PlanVisit, Watchword/VerseOfDay/DailyWord devotional widgets, StoreShelf, Testimonials, forms, etc.), generic UI primitives in `components/ui/*` (Reveal/Parallax/Magnetic animation wrappers, SearchModal, ScrollProgress), and nav/footer in `components/navigation` and within `components/sections/FooterExperience.tsx`.
+Reusable homepage building blocks live in `components/sections/*` (Hero, Events, Gallery, PastorWelcome, PlanVisit, Watchword/VerseOfDay/DailyWord devotional widgets, StoreShelf, forms, etc.), generic UI primitives in `components/ui/*` (Reveal/Parallax/Magnetic animation wrappers, SearchModal, ScrollProgress), and nav/footer in `components/navigation` and within `components/sections/FooterExperience.tsx`.
 
 ## Admin panel (`app/admin`)
 

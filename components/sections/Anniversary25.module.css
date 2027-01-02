@@ -1,0 +1,19 @@
+/* The choir behind a deep red, the poster in front like a card. */
+.section { position: relative; isolation: isolate; overflow: hidden; color: #fff; padding: clamp(72px, 8vw, 120px) clamp(20px, 5vw, 64px); scroll-margin-top: 60px; }
+.section > img { z-index: -2; }
+.section::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(74, 8, 12, 0.95) 0%, rgba(92, 10, 16, 0.86) 48%, rgba(92, 10, 16, 0.66) 100%); }
+.grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(36px, 6vw, 88px); align-items: center; }
+.section h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(44px, 6.6vw, 90px); letter-spacing: -0.035em; line-height: 0.96; margin: 0; text-wrap: balance; }
+.date { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 3.2vw, 42px); letter-spacing: -0.02em; color: #FFD07E; margin: 26px 0 0; }
+.place { margin: 8px 0 32px; font-size: 18px; line-height: 1.55; text-wrap: balance; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; border-radius: 999px; background: #fff; color: var(--red-deep); font-weight: 700; font-size: 17px; text-decoration: none; }
+.button:hover { background: var(--cream-2); }
+.button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.poster { max-width: 400px; margin-left: auto; border-radius: 18px; overflow: hidden; line-height: 0; transform: rotate(2.5deg); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5); }
+
+@media (max-width: 800px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .section::before { background: linear-gradient(180deg, rgba(74, 8, 12, 0.92), rgba(92, 10, 16, 0.72)); }
+  .poster { max-width: 290px; margin: 0 auto; }
+  .button { width: 100%; }
+}
