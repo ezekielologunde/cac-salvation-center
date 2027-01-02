@@ -184,12 +184,6 @@ html.lenis body { height: auto; }
 }
 
 /* ── Blog responsive layouts ── */
-.blog-featured-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
-  gap: clamp(28px, 4vw, 52px);
-  align-items: start;
-}
 .blog-post-grid {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
@@ -197,7 +191,6 @@ html.lenis body { height: auto; }
   align-items: start;
 }
 @media (max-width: 768px) {
-  .blog-featured-grid,
   .blog-post-grid {
     grid-template-columns: 1fr;
   }

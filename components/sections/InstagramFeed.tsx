@@ -15,7 +15,7 @@ const FALLBACK = [
   { id: "f3", image: "/images/choir.jpg",         permalink: IG_URL, caption: "The choir in red and white robes" },
   { id: "f4", image: "/images/pastor-choir.jpg",  permalink: IG_URL, caption: "Pastor with the choir in worship" },
   { id: "f5", image: "/images/stage.jpg",         permalink: IG_URL, caption: "Church stage and leadership" },
-  { id: "f6", image: "/images/pastor.jpg",        permalink: IG_URL, caption: "Pastor Dr. H.O. Ilufoye preaching" },
+  { id: "f6", image: "/images/pastor.jpg",        permalink: IG_URL, caption: "Preaching at Easter Sunday service" },
 ];
 
 interface Post { id: string; image: string; permalink: string; caption: string; }
