@@ -2,18 +2,22 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./home.module.css";
 
+/** Pastor's welcome, with the two things a visitor can do next. */
 export function PastorWelcome() {
   return (
-    <section className={`${styles.section} ${styles.sand}`} aria-labelledby="pastor-welcome">
-      <div className={`${styles.wrap} ${styles.pastor}`}>
+    <section className={styles.section} aria-labelledby="pastor-welcome">
+      <div className={`${styles.wrap} ${styles.split}`}>
         <div className={styles.pastorPhoto}>
-          <Image src="/images/pastor-couple.jpg" alt="Pastor Dr. H.O. Ilufoye and Evang. Mrs Victoria Ilufoye" fill sizes="(max-width: 800px) 100vw, 520px" style={{ objectFit: "cover", objectPosition: "center 28%" }} />
+          <Image src="/images/pastor-couple.jpg" alt="Pastor Dr. H.O. Ilufoye and Evang. Mrs Victoria Ilufoye" fill sizes="(max-width: 720px) 100vw, 600px" style={{ objectFit: "cover", objectPosition: "center 28%" }} />
         </div>
         <div>
-          <h2 id="pastor-welcome">Welcome home</h2>
-          <blockquote>“We are given the mandate to preach the whole Gospel in a clear and undiluted manner.”</blockquote>
-          <p><strong>Pastor Dr. H.O. Ilufoye</strong><br />Baltimore DCC Superintendent, with Evang. Mrs Victoria Ilufoye, First Lady</p>
-          <Link href="/about" className={styles.dark}>Read our story</Link>
+          <h2 id="pastor-welcome">There’s a seat with your name on it</h2>
+          <p className={styles.lead}>Come as you are. We would love to welcome you.</p>
+          <p className={styles.signed}>Pastor Dr. H.O. Ilufoye and Evang. Mrs Victoria Ilufoye</p>
+          <div className={styles.buttons}>
+            <Link href="/visit" className={styles.solid}>Plan a visit</Link>
+            <Link href="/giving" className={styles.outline}>Give</Link>
+          </div>
         </div>
       </div>
     </section>

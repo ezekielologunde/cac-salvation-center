@@ -12,18 +12,13 @@ import { WatchListen } from "@/components/sections/WatchListen";
 import { LatestNews } from "@/components/sections/LatestNews";
 import { PastorWelcome } from "@/components/sections/PastorWelcome";
 import { Events } from "@/components/sections/Events";
-import { Watchword } from "@/components/sections/Watchword";
-import { LifeHere } from "@/components/sections/LifeHere";
-import { PlanVisit } from "@/components/sections/PlanVisit";
-import { GivingLine } from "@/components/sections/GivingLine";
 import { createServiceClient } from "@/lib/supabase/server";
 
 // Title/description/OG come from the root layout; only the canonical is
 // page-specific (see the note in app/layout.tsx).
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-// The sections with browser code load in their own chunks, below the fold.
-const InstagramFeed = dynamic(() => import("@/components/sections/InstagramFeed").then(m => ({ default: m.InstagramFeed })));
+// Loads in its own chunk, below the fold.
 const FooterExperience = dynamic(() => import("@/components/sections/FooterExperience").then(m => ({ default: m.FooterExperience })));
 
 const faqJsonLd = {
@@ -114,14 +109,9 @@ export default async function Home() {
       <Hero />
       <ThisSunday />
       <WatchListen />
+      <Events />
       <LatestNews />
       <PastorWelcome />
-      <Events />
-      <Watchword />
-      <LifeHere />
-      <PlanVisit />
-      <GivingLine />
-      <InstagramFeed />
       <FooterExperience />
     </main>
   );

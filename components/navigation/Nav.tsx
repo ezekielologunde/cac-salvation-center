@@ -258,7 +258,7 @@ export function Nav({ dark = false, heroDark = false }: NavProps) {
           className="nav-hbg tap"
           onClick={() => { haptic('light'); setSearchOpen(true); }}
           aria-label="Search"
-          style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 8, color: barInk, flexDirection: 'row', gap: 0, alignItems: 'center', justifyContent: 'center', transition: 'color .4s' }}
+          style={{ marginLeft: 'auto', background: 'none', border: 'none', cursor: 'pointer', padding: 8, color: barInk, flexDirection: 'row', gap: 0, alignItems: 'center', justifyContent: 'center', transition: 'color .4s' }}
         >
           <Search size={20} strokeWidth={2} />
         </button>

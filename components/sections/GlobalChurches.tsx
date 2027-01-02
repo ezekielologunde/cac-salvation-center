@@ -120,23 +120,25 @@ function ChurchRow({ c }: { c: Church }) {
     : <Link href={c.href}>{inner}</Link>;
 }
 
-/** Our sister churches. Closed until tapped; the map and its code only load then. */
-export function GlobalChurches() {
+/** Our sister churches, on /visit. Closed until tapped; the map and its code only load then. */
+export function SisterChurches() {
   const [map, setMap] = useState(false);
   return (
-    <details className={styles.churches} onToggle={(e) => setMap(e.currentTarget.open)}>
-      <summary>Our sister churches in the U.S. and Nigeria</summary>
-      {map && <div className={styles.worldMap}><WorldMap /></div>}
-      <div className={styles.churchLists}>
-        <div>
-          <h3>United States</h3>
-          {usChurches.map(c => <ChurchRow key={c.name} c={c} />)}
+    <section className={styles.churches} aria-label="Our sister churches">
+      <details className={styles.wrap} onToggle={(e) => setMap(e.currentTarget.open)}>
+        <summary>Our sister churches in the U.S. and Nigeria</summary>
+        {map && <div className={styles.worldMap}><WorldMap /></div>}
+        <div className={styles.churchLists}>
+          <div>
+            <h3>United States</h3>
+            {usChurches.map(c => <ChurchRow key={c.name} c={c} />)}
+          </div>
+          <div>
+            <h3>Nigeria</h3>
+            {ngChurches.map(c => <ChurchRow key={c.name} c={c} />)}
+          </div>
         </div>
-        <div>
-          <h3>Nigeria</h3>
-          {ngChurches.map(c => <ChurchRow key={c.name} c={c} />)}
-        </div>
-      </div>
-    </details>
+      </details>
+    </section>
   );
 }

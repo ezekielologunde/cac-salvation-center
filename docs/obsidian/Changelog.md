@@ -261,7 +261,8 @@ Bluehost's Lighthouse Insights flagged Performance at 82% (Best Practices, Acces
 - `/online` reads the channel's Live tab (`lib/sermons.ts`, parsed in `lib/livestreams.ts`) instead of falling back to three fixed 2023 videos. Parts of a stream that restarted are grouped as one service. If YouTube cannot be read at run time the page throws, so the last good copy stays up. Checked by `scripts/check-livestreams.mjs`.
 
 ## Homepage redesign (2027-01-02)
-- Hero unchanged. Order below it: `ThisSunday`, `WatchListen`, `LatestNews` (Herald cards from `components/blog/Magazine.tsx`), `PastorWelcome`, `Events` (25th anniversary featured, date from `lib/events.ts`), `Watchword`, `LifeHere`, `PlanVisit` with `GlobalChurches` inside it, `GivingLine`, `InstagramFeed`. Shared styles: `components/sections/home.module.css`.
-- Removed: `Testimonials` (scrolling words), `Anniversary25`, `WhatToExpect`; the weekly times and prayer line are on `/online#schedule`, linked from `ThisSunday`. Sister churches and the world map open on tap. Kept sparse on purpose: one main thing per section, the rest one tap away.
+- Hero unchanged, then five sections: `ThisSunday`, `WatchListen` (newest livestream), `Events` (25th anniversary, date from `lib/events.ts`, plus the next two), `LatestNews` (one Herald story and two headlines), `PastorWelcome` (visit and give buttons). One light background, red only for buttons and links. Shared styles: `components/sections/home.module.css`. Kept sparse on purpose.
+- Moved: `Watchword` (theme and Watchword) to `/about`; sister churches and the world map to `/visit`, opened on tap; weekly times and prayer line are on `/online#schedule`.
+- Removed from the site: `Testimonials`, `Anniversary25`, `WhatToExpect`, `InstagramFeed` (the footer links to Instagram; `/api/instagram` is no longer called).
+- The full menu now starts at 1,181px; tablets get the menu button, because the full menu was cut off there.
 - "Watch Live" opens the Zoom room during service times and `/online` otherwise. The times live in `lib/serviceTimes.ts`, in Eastern Time wherever the visitor is; checked by `scripts/check-service-times.mjs`.
-- `LifeHere` and the Herald scenes are hand-picked Baltimore photos, because the gallery also holds other churches' photos.

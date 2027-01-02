@@ -1,24 +1,13 @@
 import Link from "next/link";
-import { PhotoStory, Spread } from "@/components/blog/Magazine";
+import { PhotoStory, Spread, Stack, TextStory } from "@/components/blog/Magazine";
 import { allPosts } from "@/lib/blogIndex";
 import { pickStories } from "@/lib/blogMagazine";
 import { PASTOR } from "@/lib/sermonArticles";
 import styles from "./home.module.css";
 
-/** Baltimore photos that are not in "Life at Salvation Center" further down. A different one each day. */
-const SCENES = [
-  "https://res.cloudinary.com/dkmn2rtbc/image/upload/zyvvbexaatrxsuj06zhk",
-  "/images/stage.jpg",
-  "/images/worship.jpg",
-  "/images/congregation.jpg",
-];
-
-/** Three stories from the Salvation Herald, on the same cards as /blog. */
+/** One big story from the Salvation Herald and two headlines, on the same cards as /blog. */
 export async function LatestNews() {
-  const now = new Date();
-  const { take, portrait } = pickStories(await allPosts(), now);
-  const study = take("study");
-  const scene = SCENES[Math.floor(now.getTime() / 86_400_000) % SCENES.length];
+  const { take, portrait } = pickStories(await allPosts());
   return (
     <section className={styles.section} aria-labelledby="herald">
       <div className={`${styles.wrap} ${styles.herald}`}>
@@ -27,9 +16,11 @@ export async function LatestNews() {
           <Link href="/blog" className={styles.more}>Read the Herald</Link>
         </div>
         <Spread>
-          <PhotoStory size={4} s={portrait("sermon", PASTOR)} />
-          <PhotoStory size={4} s={study && { ...study, photo: { src: scene, focus: "50% 40%" } }} />
-          <PhotoStory size={4} s={portrait()} />
+          <PhotoStory size={7} tall s={portrait("sermon", PASTOR)} />
+          <Stack size={5}>
+            <TextStory size={12} s={take("study")} />
+            <TextStory size={12} s={take("news")} />
+          </Stack>
         </Spread>
       </div>
     </section>

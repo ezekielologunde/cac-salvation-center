@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Nav } from "@/components/navigation/Nav";
 import { ChurchJsonLd } from "@/components/seo/ChurchJsonLd";
 import { FooterExperience } from "@/components/sections/FooterExperience";
+import { SisterChurches } from "@/components/sections/GlobalChurches";
 import { Reveal } from "@/components/ui/Reveal";
 import { IconBadge } from "@/components/ui/IconBadge";
 import { MapPin, Clock, Phone, PartyPopper } from "lucide-react";
@@ -209,6 +210,8 @@ export default function VisitPage() {
           ))}
         </div>
       </section>
+
+      <SisterChurches />
 
       {/* Connect Card */}
       <section style={{ background: "var(--ink)", padding: "clamp(60px,8vw,100px) clamp(20px,5vw,64px)" }}>

@@ -184,9 +184,10 @@ html.lenis body { height: auto; }
 }
 
 /* ── Nav responsive ── */
-.nav-desktop { display: flex; }
+.nav-desktop { display: flex; white-space: nowrap; }
 .nav-hbg     { display: none; flex-direction: column; }
-@media (max-width: 768px) {
+/* The full menu needs about 1,160px; narrower screens, tablets included, get the menu button. */
+@media (max-width: 1180px) {
   .nav-desktop { display: none; }
   .nav-hbg     { display: flex; }
 }

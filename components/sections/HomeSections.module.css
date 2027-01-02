@@ -1,7 +1,0 @@
-/* Instagram teaser: 6 across on desktop, 3 across on tablet/phone (was one
-   full-width square per post on phones, ~2,000px of scrolling). */
-.igGrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
-
-@media (max-width: 900px) {
-  .igGrid { grid-template-columns: repeat(3, 1fr); }
-}
