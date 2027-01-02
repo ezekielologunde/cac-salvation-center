@@ -163,7 +163,7 @@ export default function ContactPage() {
                     <span style={{ fontSize: 18, flexShrink: 0, marginTop: 1 }}>💡</span>
                     <p style={{ margin: 0, fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.6 }}>
                       For a faster welcome, fill out our{" "}
-                      <a href="/visit" style={{ color: "var(--red)", fontWeight: 700, textDecoration: "none" }}>Connect Card</a>{" "}
+                      <a href="/visit#connect" style={{ color: "var(--red)", fontWeight: 700, textDecoration: "none" }}>Connect Card</a>{" "}
                       — it captures your full details and ministry interests so we can connect you with the right people straight away.
                     </p>
                   </div>

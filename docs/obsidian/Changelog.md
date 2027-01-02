@@ -289,3 +289,6 @@ Bluehost's Lighthouse Insights flagged Performance at 82% (Best Practices, Acces
 - **Instagram** (`InstagramFeed.tsx`): on white, five posts in a row with the newest one largest in the middle. Posts keep their own shape, from Instagram's 4:5 up to square.
 - **Bottom of the page** (`FooterExperience.tsx`, on every page): a red sign-up band, then the logo and the 25-year celebration, all pages in four groups, contact and social links. The Wednesday, Friday and prayer line times are no longer repeated here. The 25-year line needs changing after July 17, 2027.
 - **After a read-through**: service times are listed once (Weekly services), our own 21-day fast is the large event (`lead` in `lib/events.ts`), the other is named "CACNA Youth 21 Days of Prayer & Fasting", and the Pastor is "Pastor Dr. H.O. Ilufoye" everywhere.
+
+## Other pages, one at a time (2027-01-02)
+- **Plan a visit** (`app/visit/page.tsx`, `visit.module.css`): a red and photo opening, the Sunday morning in three large times, every answer open, a full-width map, then the connect card. The form is now its own component (`components/sections/ConnectCard.tsx`): name, email and phone first, with the address and groups folded under one line. It sends the same fields to `/api/contact` as before.

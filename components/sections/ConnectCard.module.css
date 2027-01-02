@@ -1,0 +1,31 @@
+/* The connect card. Light fields on a light card, or outlined fields on a dark band (.dark). */
+.form { --line-c: #8A7B70; --text: var(--ink); --soft: var(--ink-soft); --field: #fff; --bad: #B01E1E; display: grid; gap: 22px; color: var(--text); text-align: left; }
+.dark { --line-c: rgba(255, 247, 239, 0.5); --text: #fff; --soft: rgba(255, 247, 239, 0.82); --field: rgba(255, 247, 239, 0.07); --bad: #FFB3A6; }
+.form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.form legend, .form label { display: block; font-weight: 700; font-size: 16px; margin-bottom: 8px; padding: 0; }
+.form legend span, .form label span { font-weight: 400; color: var(--soft); }
+.pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill { min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1.5px solid var(--line-c); background: transparent; color: var(--text); font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
+.pill[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; }
+.three { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 22px 18px; }
+.form input, .form select { width: 100%; box-sizing: border-box; min-height: 56px; padding: 0 18px; border: 1.5px solid var(--line-c); border-radius: 16px; background: var(--field); color: var(--text); font: inherit; font-size: 17px; }
+.form select option { color: var(--ink); }
+.form input[aria-invalid="true"] { border-color: var(--bad); border-width: 2px; }
+.error { display: block; margin: 8px 0 0; font-size: 15px; font-weight: 600; color: var(--bad); }
+.more { border-top: 1px solid var(--line-c); border-bottom: 1px solid var(--line-c); }
+.more summary { display: flex; align-items: center; justify-content: space-between; min-height: 58px; font-weight: 700; font-size: 17px; cursor: pointer; list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: "+"; font-size: 28px; font-weight: 400; line-height: 1; }
+.more[open] summary::after { content: "\2212"; }
+.moreBody { display: grid; gap: 22px; padding: 8px 0 26px; }
+.send { min-height: 60px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font: inherit; font-weight: 800; font-size: 18px; cursor: pointer; }
+.send:hover { background: var(--red-deep); }
+.send:disabled { opacity: 0.65; cursor: wait; }
+.note { margin: -6px 0 0; font-size: 15px; color: var(--soft); }
+.form :focus-visible { outline: 3px solid var(--flame); outline-offset: 2px; }
+.done { color: var(--ink); text-align: left; }
+.done.dark { color: #fff; }
+.done h3 { font-family: var(--font-display); font-weight: 800; font-size: clamp(32px, 3.6vw, 48px); letter-spacing: -0.03em; line-height: 1; margin: 0 0 12px; }
+.done p { font-size: 18px; margin: 0; }
+@media (max-width: 560px) { .two, .three { grid-template-columns: minmax(0, 1fr); } .pill { padding: 0 17px; } }

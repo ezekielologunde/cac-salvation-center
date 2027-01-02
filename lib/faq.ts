@@ -27,7 +27,7 @@ const ADDRESS = `${SITE.address.street}, ${SITE.address.city}, ${SITE.address.re
 
 export const FAQ_ITEMS: FaqItem[] = [
   // Source: lib/site.ts SITE.address (street, city, region, postalCode);
-  // app/visit/page.tsx info card "Sunday Service" ("Sunday School 9:25 AM",
+  // app/visit/page.tsx TIMES ("Sunday School 9:25 AM",
   // "Service 10:30 AM ET") and faqs[1] ("about 2 hours (10:30 AM – 12:30 PM ET)").
   {
     id: "services",
