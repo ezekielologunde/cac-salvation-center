@@ -14,8 +14,8 @@ export interface BlogPost {
   readTime: string;
   featured?: boolean;
   href?: string;
-  /** Set on articles written from a sermon: shows the preacher, texts and Spotify player. */
-  sermon?: { preacher: string; texts: string; spotifyEpisodeId: string };
+  /** Set on articles written from a sermon: shows the preacher, texts and, when the episode is online, its Spotify player. */
+  sermon?: { preacher: string; texts: string; spotifyEpisodeId?: string };
   /** Paragraphs. Supports **bold**, _italic_, and "## " for a subheading. */
   body: string[];
 }

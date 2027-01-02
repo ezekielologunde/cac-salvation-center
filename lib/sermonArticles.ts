@@ -7,7 +7,8 @@
 // disputes), including parts that were cut from the published audio.
 //
 // spotifyEpisodeId: the episode on Pastor Dr. Ilufoye's own show
-// (open.spotify.com/show/2jMZzw2XYrXIxMgWqnc6S0). dateIso is the day it was preached.
+// (open.spotify.com/show/2jMZzw2XYrXIxMgWqnc6S0). Leave it out when the
+// recording is no longer on the show. dateIso is the day it was preached.
 import type { BlogPost } from "@/lib/blog";
 
 interface SermonArticle {
@@ -16,7 +17,7 @@ interface SermonArticle {
   excerpt: string;
   dateIso: string;
   texts: string;
-  spotifyEpisodeId: string;
+  spotifyEpisodeId?: string;
   body: string[];
 }
 
@@ -540,7 +541,6 @@ const SERMON_ARTICLES: SermonArticle[] = [
       "God gave every one of us a voice to praise Him with. Pastor Dr. Ilufoye teaches on Moses, Jehoshaphat and David, and on the songs that come from knowing who God is.",
     dateIso: "2024-11-08",
     texts: "Exodus 15:1, 19–21; 2 Chronicles 20:15–22; Psalm 96:1–3; 2 Samuel 6:14–22; Luke 17:12–16",
-    spotifyEpisodeId: "7CJtEBsqLUN6E1rQlNKe2E",
     body: [
       "Is singing only for the choir, or is it for everybody? Pastor Dr. Ilufoye raised that question on an evening of praise, and his answer was that God designed singing for all of us. Some people take it up as their ministry, and we call them music artists. But no one has been left out.",
       "## Every voice has a place",
@@ -892,7 +892,6 @@ const SERMON_ARTICLES: SermonArticle[] = [
       "Earthly kingdoms make promises they cannot keep. Pastor Dr. Ilufoye shows why God’s kingdom endures, and why being close to it is not the same as being inside it.",
     dateIso: "2023-10-08",
     texts: "2 Kings 4:13–17; Exodus 4:2–4; Exodus 7:10–12; 1 Timothy 4:1–2; Matthew 6:9–10; Matthew 18:1–6; Galatians 5:10; Mark 12:32–34; Acts 3:1–8; Psalm 42:5",
-    spotifyEpisodeId: "656FY7hJAoYJlZ1e9P4KwB",
     body: [
       "In which kingdom are you? Pastor Dr. Ilufoye put that question to the church and asked each person to answer it honestly. Everyone belongs to some kingdom, and the one we belong to decides what we lean on when life is hard.",
       "The world is full of kingdoms, he said. Some stand on political power, some on money, and some on the powers of darkness. They look dependable, but they are temporary, and sooner or later they fail the people who trust in them.",

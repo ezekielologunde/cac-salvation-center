@@ -219,24 +219,28 @@ function SermonPlayer({ title, sermon }: { title: string; sermon: NonNullable<Bl
         Preached by {sermon.preacher}
       </p>
       <p style={{ fontSize: 14, lineHeight: 1.6, color: "var(--ink-soft)", margin: "0 0 16px" }}>{sermon.texts}</p>
-      <iframe
-        title={`Listen to “${title}” on Spotify`}
-        src={`https://open.spotify.com/embed/episode/${sermon.spotifyEpisodeId}`}
-        width="100%"
-        height={152}
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy"
-        style={{ border: 0, borderRadius: 12, display: "block" }}
-      />
-      {/* Some networks and ad-blockers block Spotify's player; this link always works. */}
-      <a
-        href={`https://open.spotify.com/episode/${sermon.spotifyEpisodeId}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{ display: "inline-flex", alignItems: "center", minHeight: 44, fontSize: 14, fontWeight: 700, color: "var(--red)", textDecoration: "none" }}
-      >
-        Player not loading? Listen on Spotify ↗
-      </a>
+      {sermon.spotifyEpisodeId && (
+        <>
+          <iframe
+            title={`Listen to “${title}” on Spotify`}
+            src={`https://open.spotify.com/embed/episode/${sermon.spotifyEpisodeId}`}
+            width="100%"
+            height={152}
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            style={{ border: 0, borderRadius: 12, display: "block" }}
+          />
+          {/* Some networks and ad-blockers block Spotify's player; this link always works. */}
+          <a
+            href={`https://open.spotify.com/episode/${sermon.spotifyEpisodeId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ display: "inline-flex", alignItems: "center", minHeight: 44, fontSize: 14, fontWeight: 700, color: "var(--red)", textDecoration: "none" }}
+          >
+            Player not loading? Listen on Spotify ↗
+          </a>
+        </>
+      )}
     </div>
   );
 }
