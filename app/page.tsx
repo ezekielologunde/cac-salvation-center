@@ -8,9 +8,10 @@ import { Nav } from "@/components/navigation/Nav";
 import { ChurchJsonLd } from "@/components/seo/ChurchJsonLd";
 import { Hero } from "@/components/sections/Hero";
 import { ThisSunday } from "@/components/sections/ThisSunday";
-import { WatchListen } from "@/components/sections/WatchListen";
+import { JoinOnline } from "@/components/sections/JoinOnline";
 import { LatestNews } from "@/components/sections/LatestNews";
 import { PastorWelcome } from "@/components/sections/PastorWelcome";
+import { Instagram } from "@/components/sections/Instagram";
 import { Events } from "@/components/sections/Events";
 import { createServiceClient } from "@/lib/supabase/server";
 
@@ -108,9 +109,10 @@ export default async function Home() {
       ))}
       <Hero />
       <ThisSunday />
-      <WatchListen />
+      <JoinOnline />
       <Events />
       <LatestNews />
+      <Instagram />
       <PastorWelcome />
       <FooterExperience />
     </main>

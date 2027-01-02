@@ -9,7 +9,7 @@ import styles from "./home.module.css";
 export async function LatestNews() {
   const { take, portrait } = pickStories(await allPosts());
   return (
-    <section className={styles.section} aria-labelledby="herald">
+    <section className={`${styles.section} ${styles.sand}`} aria-labelledby="herald">
       <div className={`${styles.wrap} ${styles.herald}`}>
         <div className={styles.head}>
           <h2 id="herald">From the Salvation Herald</h2>
