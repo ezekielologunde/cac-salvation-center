@@ -1,3 +1,4 @@
+import { MINISTER_POSTS } from "@/lib/ministerArticles";
 import { SERMON_POSTS } from "@/lib/sermonArticles";
 
 export type PostCategory = "Event Spotlight" | "Devotional" | "Ministry Update" | "Reflection" | "Sermon";
@@ -15,7 +16,7 @@ export interface BlogPost {
   featured?: boolean;
   href?: string;
   /** Set on articles written from a sermon: shows the preacher, texts and, when the episode is online, its Spotify player. */
-  sermon?: { preacher: string; texts: string; spotifyEpisodeId?: string };
+  sermon?: { preacher: string; texts: string; spotifyEpisodeId?: string; churchNote?: string };
   /** Paragraphs. Supports **bold**, _italic_, and "## " for a subheading. */
   body: string[];
 }
@@ -1554,6 +1555,7 @@ export const POSTS: BlogPost[] = [
     ],
   },
   ...SERMON_POSTS,
+  ...MINISTER_POSTS,
 ];
 
 export function getPost(slug: string): BlogPost | undefined {

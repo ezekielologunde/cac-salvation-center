@@ -11,15 +11,27 @@
 // recording is no longer on the show. dateIso is the day it was preached.
 import type { BlogPost } from "@/lib/blog";
 
-interface SermonArticle {
+export interface SermonArticle {
   slug: string;
   title: string;
   excerpt: string;
   dateIso: string;
   texts: string;
   spotifyEpisodeId?: string;
+  /** Shown under the article in the church’s own voice, never the preacher’s. */
+  churchNote?: keyof typeof CHURCH_NOTES;
   body: string[];
 }
+
+const HOTLINE =
+  "In the United States you can call the National Domestic Violence Hotline at 1-800-799-7233 at any time. If you are in danger now, call 911.";
+
+const CHURCH_NOTES = {
+  home: `Nothing in this message asks anyone to put up with violence, threats or control. If you are not safe at home, please seek help. ${HOTLINE}`,
+  forgiveness: `This discussion did not cover violence or abuse in the home. If your husband or wife hurts you, threatens you or makes you afraid, forgiving does not mean that you must stay or keep silent. Telling someone you trust is not a betrayal. ${HOTLINE}`,
+  crisis:
+    "If you feel very low and it does not lift, please talk to a doctor or a counselor as well as praying. If you are thinking about ending your life, call or text 988 in the United States at any time. If you are in danger now, call 911.",
+};
 
 const SERMON_ARTICLES: SermonArticle[] = [
   {
@@ -1058,7 +1070,9 @@ const SERMON_ARTICLES: SermonArticle[] = [
   },
 ];
 
-export const SERMON_POSTS: BlogPost[] = SERMON_ARTICLES.map((s) => ({
+export const PASTOR = "Pastor (Dr.) H.O. Ilufoye";
+
+export const sermonPost = (s: SermonArticle, preacher: string): BlogPost => ({
   slug: s.slug,
   title: s.title,
   excerpt: s.excerpt,
@@ -1069,6 +1083,8 @@ export const SERMON_POSTS: BlogPost[] = SERMON_ARTICLES.map((s) => ({
   categoryColor: "#1C3A2A",
   accent: "linear-gradient(135deg,#1C3A2A,#2E6040)",
   readTime: `${Math.max(1, Math.round(s.body.join(" ").split(/\s+/).length / 200))} min read`,
-  sermon: { preacher: "Pastor (Dr.) H.O. Ilufoye", texts: s.texts, spotifyEpisodeId: s.spotifyEpisodeId },
+  sermon: { preacher, texts: s.texts, spotifyEpisodeId: s.spotifyEpisodeId, churchNote: s.churchNote && CHURCH_NOTES[s.churchNote] },
   body: s.body,
-}));
+});
+
+export const SERMON_POSTS: BlogPost[] = SERMON_ARTICLES.map((s) => sermonPost(s, PASTOR));

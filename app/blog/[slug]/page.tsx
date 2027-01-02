@@ -216,7 +216,7 @@ function SermonPlayer({ title, sermon }: { title: string; sermon: NonNullable<Bl
   return (
     <div style={{ marginBottom: 36 }}>
       <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--ink)", margin: "0 0 4px", fontWeight: 700 }}>
-        Preached by {sermon.preacher}
+        {sermon.preacher === SITE.name ? "Preached at CAC Salvation Center" : `Preached by ${sermon.preacher}`}
       </p>
       <p style={{ fontSize: 14, lineHeight: 1.6, color: "var(--ink-soft)", margin: "0 0 16px" }}>{sermon.texts}</p>
       {sermon.spotifyEpisodeId && (
@@ -425,7 +425,7 @@ export default async function BlogSlugPage({
     url: shareUrl,
     mainEntityOfPage: { "@type": "WebPage", "@id": shareUrl },
     author: post.sermon
-      ? { "@type": "Person", name: post.sermon.preacher }
+      ? { "@type": post.sermon.preacher === SITE.name ? "Organization" : "Person", name: post.sermon.preacher }
       : { "@type": "Organization", name: SITE.name, url: SITE_URL },
     publisher: {
       "@type": "Organization",
@@ -617,6 +617,15 @@ export default async function BlogSlugPage({
               {post.body.map((para, i) => (
                 <BodyParagraph key={i} text={para} first={i === 0} />
               ))}
+              {post.sermon?.churchNote && (
+                <aside
+                  aria-label="A note from the church"
+                  style={{ background: "var(--paper)", borderLeft: "4px solid var(--red)", borderRadius: 12, padding: "20px 24px", fontSize: 15.5, lineHeight: 1.7, color: "var(--ink)" }}
+                >
+                  <strong style={{ display: "block", marginBottom: 6 }}>A note from the church</strong>
+                  {post.sermon.churchNote}
+                </aside>
+              )}
             </article>
           </Reveal>
 

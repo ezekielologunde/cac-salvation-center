@@ -2,13 +2,17 @@
 project: cac-salvation-center
 type: changelog
 status: active
-last_updated: 2027-01-01
+last_updated: 2027-01-02
 tags: [project/cac-salvation-center]
 ---
 
 # Changelog
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
+
+## 2027-01-02: Articles from the other ministers
+- 104 more sermon articles on `/blog`, in `lib/ministerArticles.ts`, from messages preached at the church by ministers other than Pastor (Dr.) H.O. Ilufoye. They sit in their own section, grouped by minister; messages with no named preacher come last. Each embeds its episode from the church's Spotify show.
+- `churchNote` on a sermon article adds a short note in the church's own voice under the text. Used on marriage and family messages (domestic violence hotline) and two others (988).
 
 ## 2027-01-01: “Dr.” in Pastor Ilufoye's name
 - The sermon articles and site keywords now say “Pastor Dr. Ilufoye” instead of “Pastor Ilufoye”.
