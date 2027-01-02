@@ -74,7 +74,7 @@ function WorldMap() {
 
       if (!ref.current || cancelled) return;
 
-      const wide = ref.current.clientWidth >= 700;
+      const wide = ref.current.clientWidth >= 900;
       const world = L.map(ref.current, {
         // Wide enough for both the U.S. and Nigeria at either size.
         center: [25, -36],
