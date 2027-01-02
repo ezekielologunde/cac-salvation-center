@@ -256,7 +256,7 @@ export function Hero() {
             textDecoration: "none", backdropFilter: "blur(8px)",
           }}>
             <span style={{ fontFamily: "var(--font-display)", fontSize: 18, letterSpacing: "-.5px", color: "var(--gold)" }}>25</span>
-            Celebrating 25 years · July 2027
+            Celebrating 25 years · July 17, 2027
             <span aria-hidden>→</span>
           </a>
         </Reveal>

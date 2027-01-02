@@ -1,7 +1,6 @@
 import { Nav } from "@/components/navigation/Nav";
 import { ChurchJsonLd } from "@/components/seo/ChurchJsonLd";
 import { FooterExperience } from "@/components/sections/FooterExperience";
-import { Watchword } from "@/components/sections/Watchword";
 import { Reveal } from "@/components/ui/Reveal";
 import { IconBadge } from "@/components/ui/IconBadge";
 import { Church, HeartHandshake, Globe } from "lucide-react";
@@ -86,8 +85,6 @@ export default function AboutPage() {
           </Reveal>
         </div>
       </section>
-
-      <Watchword />
 
       {/* Family, not a building */}
       <section style={{ background: "var(--paper)", padding: "100px clamp(20px,5vw,64px)" }}>

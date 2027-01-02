@@ -266,3 +266,12 @@ Bluehost's Lighthouse Insights flagged Performance at 82% (Best Practices, Acces
 - Removed from the site: `Testimonials`, `Anniversary25`, `WhatToExpect`, `InstagramFeed` (the footer links to Instagram; `/api/instagram` is no longer called).
 - The full menu now starts at 1,181px; tablets get the menu button, because the full menu was cut off there.
 - "Watch Live" opens the Zoom room during service times and `/online` otherwise. The times live in `lib/serviceTimes.ts`, in Eastern Time wherever the visitor is; checked by `scripts/check-service-times.mjs`.
+
+## Anniversary date (2027-01-02)
+- July 17, 2027 is confirmed for the 25th anniversary. The poster now prints it, with "Time to be announced" (`public/images/25th-anniversary-poster-july-17.webp`, a new file name so browsers do not keep the old picture), and the calendar page's Church Anniversary entry gives the date.
+
+## Homepage: original design back, with join online (2027-01-02)
+- The homepage from before the five-section redesign is back, at the church's request: 2027 theme and Watchword, anniversary, scrolling banner, pastor's word, weekly services, events, news, sister churches with the map, come visit, Instagram. The theme and sister churches leave `/about` and `/visit` again.
+- New: **Join the service online** (`JoinOnline.tsx`) after the Watchword: the coming Sunday, weekday services, Zoom button and meeting ID, and a player that shows the broadcast while YouTube is live, otherwise the last one. The button names the service while one is on (`JoinZoomLink.tsx`).
+- The hero pill and anniversary section say July 17, 2027. "2026" is dropped from the Bible Reading Calendar link.
+- `/api/instagram` reads the feed through `lib/instagram.ts`. Tablets keep the menu button, and "Watch Live" still opens Zoom during a service.

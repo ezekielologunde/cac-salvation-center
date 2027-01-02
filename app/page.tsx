@@ -7,18 +7,26 @@ import dynamic from "next/dynamic";
 import { Nav } from "@/components/navigation/Nav";
 import { ChurchJsonLd } from "@/components/seo/ChurchJsonLd";
 import { Hero } from "@/components/sections/Hero";
-import { ThisSunday } from "@/components/sections/ThisSunday";
-import { WatchListen } from "@/components/sections/WatchListen";
-import { LatestNews } from "@/components/sections/LatestNews";
-import { PastorWelcome } from "@/components/sections/PastorWelcome";
-import { Events } from "@/components/sections/Events";
+import { JoinOnline } from "@/components/sections/JoinOnline";
 import { createServiceClient } from "@/lib/supabase/server";
+import { getHomeFeaturedPosts } from "@/lib/blogFeed";
 
 // Title/description/OG come from the root layout; only the canonical is
 // page-specific (see the note in app/layout.tsx).
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-// Loads in its own chunk, below the fold.
+// Below-fold sections split into separate JS chunks — browser parses them
+// incrementally instead of one blocking task, cutting TBT significantly.
+const Watchword     = dynamic(() => import("@/components/sections/Watchword").then(m => ({ default: m.Watchword })));
+const Anniversary25 = dynamic(() => import("@/components/sections/Anniversary25").then(m => ({ default: m.Anniversary25 })));
+const Testimonials  = dynamic(() => import("@/components/sections/Testimonials").then(m => ({ default: m.Testimonials })));
+const PastorWelcome = dynamic(() => import("@/components/sections/PastorWelcome").then(m => ({ default: m.PastorWelcome })));
+const WhatToExpect  = dynamic(() => import("@/components/sections/WhatToExpect").then(m => ({ default: m.WhatToExpect })));
+const Events        = dynamic(() => import("@/components/sections/Events").then(m => ({ default: m.Events })));
+const LatestNews    = dynamic(() => import("@/components/sections/LatestNews").then(m => ({ default: m.LatestNews })));
+const GlobalChurches = dynamic(() => import("@/components/sections/GlobalChurches").then(m => ({ default: m.GlobalChurches })));
+const PlanVisit     = dynamic(() => import("@/components/sections/PlanVisit").then(m => ({ default: m.PlanVisit })));
+const InstagramFeed = dynamic(() => import("@/components/sections/InstagramFeed").then(m => ({ default: m.InstagramFeed })));
 const FooterExperience = dynamic(() => import("@/components/sections/FooterExperience").then(m => ({ default: m.FooterExperience })));
 
 const faqJsonLd = {
@@ -67,6 +75,8 @@ export default async function Home() {
     // Fall through with no announcements
   }
 
+  const featuredPosts = await getHomeFeaturedPosts();
+
   return (
     <main>
       <ChurchJsonLd />
@@ -107,11 +117,17 @@ export default async function Home() {
         </div>
       ))}
       <Hero />
-      <ThisSunday />
-      <WatchListen />
-      <Events />
-      <LatestNews />
+      <Watchword />
+      <JoinOnline />
+      <Anniversary25 />
+      <Testimonials />
       <PastorWelcome />
+      <WhatToExpect />
+      <Events />
+      <LatestNews posts={featuredPosts} />
+      <GlobalChurches />
+      <PlanVisit />
+      <InstagramFeed />
       <FooterExperience />
     </main>
   );
