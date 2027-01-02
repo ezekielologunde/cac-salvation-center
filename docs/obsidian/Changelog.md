@@ -292,3 +292,4 @@ Bluehost's Lighthouse Insights flagged Performance at 82% (Best Practices, Acces
 
 ## Other pages, one at a time (2027-01-02)
 - **Plan a visit** (`app/visit/page.tsx`, `visit.module.css`): a red and photo opening, the Sunday morning in three large times, every answer open, a full-width map, then the connect card. The form is now its own component (`components/sections/ConnectCard.tsx`): name, email and phone first, with the address and groups folded under one line. It sends the same fields to `/api/contact` as before.
+- **About** (`app/about/page.tsx`, `about.module.css`): the choir photo with the opening words over its corner, the mandate, purpose and promise as three lines, the story as 1997, 2002 and 2027 with a photo each, and the thirteen tenets opening when tapped. Core Values was removed (it repeated the mandate). The photos beside 1997 and 2002 are recent ones.
