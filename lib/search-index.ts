@@ -12,7 +12,7 @@ export const SEARCH_INDEX: SearchItem[] = [
   { title: "Who We Are", desc: "Our mission, vision, history, and 13 tenets of faith", href: "/about", tag: "Page", keywords: "about mission vision history apostolic faith tenets belief" },
   { title: "Leadership", desc: "Meet our five pastors and church leadership team", href: "/leadership", tag: "Page", keywords: "pastors elders leadership team pastor ilufoye oladele agbeja" },
   { title: "Ilorin HQ", desc: "Our parent assembly in Ilorin, Nigeria — the fountainhead of the church", href: "/ilorin", tag: "Page", keywords: "nigeria ilorin headquarters parent assembly africa origin history" },
-  { title: "Ministries", desc: "Men, Women, Youth, Children, Choir, Ushering and more", href: "/ministries", tag: "Page", keywords: "ministry men women youth children choir ushering evangelism department" },
+  { title: "Ministries", desc: "Men, Women, Youth, Children, Choir, Ushering and more", href: "/ministries", tag: "Page", keywords: "ministry men women youth teenagers teens children choir ushering evangelism department" },
   { title: "Testimonies", desc: "Stories of healing, salvation, and God's faithfulness", href: "/testimonies", tag: "Page", keywords: "testimonies healing miracles stories faith answered prayer" },
   { title: "Gallery", desc: "Photos from church services, events, and fellowship", href: "/gallery", tag: "Page", keywords: "photos gallery pictures events fellowship moments" },
   // Grow

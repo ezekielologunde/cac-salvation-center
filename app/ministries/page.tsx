@@ -7,14 +7,14 @@ import s from "./ministries.module.css";
 export const metadata = {
   title: "Ministries — CAC Salvation Center",
   description:
-    "Find your place to belong and serve at CAC Salvation Center — worship & choir, women's fellowship, youth, children's ministry, prayer, and media.",
+    "Find your place to belong and serve at CAC Salvation Center — worship & choir, women's fellowship, youth and teenagers church, children's church, prayer, and media.",
   alternates: { canonical: "/ministries" },
 };
 
 const GROUPS: [string, string[]][] = [
   ["Brothers", ["Gideonite Brothers", "Blessed Brothers", "Victory Brothers", "Men's Group"]],
   ["Sisters", ["Mother in Israel", "Blessed Sisters", "Glorious Sisters", "Virtuous Women", "Sisters of Grace", "Mercy Group", "Unity Sisters"]],
-  ["Young people", ["Children's Ministry", "Youth & Young Adults"]],
+  ["Young people", ["Children's Church", "Youth & Teenagers Church", "Youth & Young Adults"]],
   ["Serving teams", ["Ushers", "Protocols", "Publication Team", "Hall Renting Committee"]],
 ];
 
@@ -45,13 +45,16 @@ export default function MinistriesPage() {
             <Image src="/images/congregation.jpg" alt="Young people standing in worship" fill sizes="(max-width: 1000px) 100vw, 600px" style={{ objectPosition: "22% 0" }} />
             <div><h2>Youth &amp; Young Adults</h2><p>Raising the next generation as bold ambassadors of Christ.</p><span className={s.go}>Get involved</span></div>
           </Link>
-          <Link href="/visit" className={`${s.tile} ${s.tcream}`}>
-            <div><span className={s.time}>9:25<small>AM</small></span><h2>Children</h2><p>A safe, joyful place for kids to meet Jesus, from Sunday School on.</p><span className={s.go}>Plan a visit</span></div>
+          <Link href="/visit" className={`${s.tile} ${s.half} ${s.tcream}`}>
+            <div><span className={s.time}>9:25<small>AM</small></span><h2>Children&rsquo;s Church</h2><p>A safe, joyful place for kids to meet Jesus, from Sunday School on.</p><span className={s.go}>Plan a visit</span></div>
           </Link>
-          <Link href="/contact" className={`${s.tile} ${s.tink}`}>
+          <Link href="/visit#connect" className={`${s.tile} ${s.half} ${s.tred}`}>
+            <div><h2>Youth &amp; Teenagers Church</h2><p>Our young people now hold their own service, apart from Children&rsquo;s Church.</p><span className={s.go}>Connect with us</span></div>
+          </Link>
+          <Link href="/contact" className={`${s.tile} ${s.half} ${s.tink}`}>
             <div><h2>Media &amp; Online</h2><p>Carrying the service beyond our walls by streaming our worship to the world.</p><span className={s.go}>Serve on media</span></div>
           </Link>
-          <Link href="/events/macedonia-outreach" className={`${s.tile} ${s.twhite}`}>
+          <Link href="/events/macedonia-outreach" className={`${s.tile} ${s.half} ${s.twhite}`}>
             <span className={s.logo}><Image src="/images/macedonia-logo.png" alt="" fill sizes="280px" /></span>
             <div><h2>Macedonia Outreach</h2><p>A yearly mission to rural ministers in places that are hard to reach.</p><span className={s.go}>Learn about the mission</span></div>
           </Link>

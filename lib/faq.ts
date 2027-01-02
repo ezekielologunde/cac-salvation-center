@@ -171,14 +171,14 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 
   // Source: app/ministries/page.tsx `ministries` (Worship & Choir; Women's
-  // Fellowship; Youth & Young Adults; Children's Ministry; Prayer &
+  // Fellowship; Youth & Young Adults; Youth & Teenagers Church; Children's Church; Prayer &
   // Intercession; Media & Online; Macedonia Outreach) and `groupCategories`
   // (Brothers' Fellowships, Sisters' Fellowships, Service & Departments).
   {
     id: "ministries",
     question: "What ministries and groups are there?",
     answer:
-      "Worship & Choir, Women's Fellowship, Youth & Young Adults, Children's Ministry, Prayer & Intercession, Media & Online, and Macedonia Outreach, an annual mission to rural ministers in hard-to-reach places. There are also brothers' and sisters' fellowships, and service teams such as Ushers and Protocols.",
+      "Worship & Choir, Women's Fellowship, Youth & Young Adults, Youth & Teenagers Church (which now holds its own service), Children's Church, Prayer & Intercession, Media & Online, and Macedonia Outreach, an annual mission to rural ministers in hard-to-reach places. There are also brothers' and sisters' fellowships, and service teams such as Ushers and Protocols.",
     links: [{ label: "Ministries", href: "/ministries" }],
   },
 

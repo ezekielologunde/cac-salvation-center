@@ -1,4 +1,4 @@
-/* Ministries: seven blocks of different sizes, then every fellowship and group by name. */
+/* Ministries: eight blocks of different sizes, then every fellowship and group by name. */
 .page h1, .page h2, .page h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; margin: 0; text-wrap: balance; }
 .page h2 { font-size: clamp(42px, 5.4vw, 74px); line-height: 0.98; }
 .wrap { max-width: 1180px; margin: 0 auto; }
@@ -19,7 +19,8 @@
 .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
 .tile { position: relative; grid-column: span 2; display: flex; flex-direction: column; justify-content: flex-end; min-height: 400px; box-sizing: border-box; padding: clamp(24px, 2.4vw, 34px); border-radius: 28px; overflow: hidden; color: #fff; text-decoration: none; }
 .big { grid-column: span 4; min-height: 520px; }
-.half { grid-column: span 3; min-height: 440px; }
+.half { grid-column: span 3; }
+.photo.half { min-height: 440px; }
 .tile img { object-fit: cover; transition: transform .6s var(--ease-out-quint, ease-out); }
 .tile:hover img { transform: scale(1.03); }
 .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27,19,14,0) 30%, rgba(27,19,14,.94) 84%); }
@@ -43,11 +44,11 @@
 .ask h3 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1; }
 .ask p { font-size: 18px; margin: 10px 0 0; }
 .ask .buttons { margin: 0; }
-@media (max-width: 1000px) { .tile, .half { grid-column: span 3; } .big { grid-column: 1 / -1; } }
+@media (max-width: 1000px) { .tile, .half { grid-column: span 3; } .big, .tile:last-child { grid-column: 1 / -1; } }
 @media (max-width: 640px) {
   .grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .tile, .big, .half { grid-column: auto; min-height: 0; border-radius: 24px; }
-  .photo { min-height: 430px; }
+  .tile, .big, .half, .tile:last-child { grid-column: auto; min-height: 0; border-radius: 24px; }
+  .photo, .photo.half { min-height: 430px; }
   .time { font-size: 92px; margin-bottom: 18px; }
   .logo { margin-bottom: -18px; }
 }
