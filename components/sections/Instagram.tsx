@@ -11,14 +11,14 @@ const postDate = (iso: string) => new Date(iso).toLocaleDateString("en-US", { mo
 export async function Instagram() {
   const posts = (await getInstagramPosts()).slice(0, 6);
   return (
-    <section className={`${styles.section} ${styles.white}`} aria-labelledby="instagram">
+    <section className={styles.section} aria-labelledby="instagram">
       <div className={styles.wrap}>
         <div className={styles.head}>
           <div>
             <h2 id="instagram">Follow us on Instagram</h2>
             <p>@salvationcenterbaltimore</p>
           </div>
-          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={styles.solid}>Open Instagram</a>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={styles.more}>Open Instagram</a>
         </div>
         {posts.length > 0 && (
           <ul className={styles.posts}>

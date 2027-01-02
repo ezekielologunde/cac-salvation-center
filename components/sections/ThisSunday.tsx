@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { comingSunday } from "@/lib/serviceTimes";
+import { WatchLiveLink } from "./WatchLiveLink";
 import styles from "./home.module.css";
 
 const DIRECTIONS = "https://www.google.com/maps/dir/?api=1&destination=10710%20Marriottsville%20Rd%2C%20Randallstown%2C%20MD%2021133";
@@ -15,8 +16,8 @@ export function ThisSunday() {
             <p>Worship at 10:30 AM ET<br />10710 Marriottsville Rd, Randallstown, MD 21133<br /><Link href="/online#schedule">All weekly services</Link></p>
           </div>
           <div className={styles.buttons}>
-            <a href={DIRECTIONS} target="_blank" rel="noopener noreferrer" className={styles.solid}>Get directions</a>
-            <a href="#join-online" className={styles.outline}>Join online</a>
+            <WatchLiveLink className={styles.solid} />
+            <a href={DIRECTIONS} target="_blank" rel="noopener noreferrer" className={styles.outline}>Get directions</a>
           </div>
         </div>
       </div>

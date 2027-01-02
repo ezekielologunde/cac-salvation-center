@@ -5,7 +5,7 @@ import styles from "./home.module.css";
 /** Pastor's welcome, what a visitor can do next, and how to reach the church. */
 export function PastorWelcome() {
   return (
-    <section className={`${styles.section} ${styles.gold}`} aria-labelledby="pastor-welcome">
+    <section className={styles.section} aria-labelledby="pastor-welcome">
       <div className={`${styles.wrap} ${styles.split}`}>
         <div className={styles.pastorPhoto}>
           <Image src="/images/pastor-couple.jpg" alt="Pastor Dr. H.O. Ilufoye and Evang. Mrs Victoria Ilufoye" fill sizes="(max-width: 720px) 100vw, 600px" style={{ objectFit: "cover", objectPosition: "center 28%" }} />

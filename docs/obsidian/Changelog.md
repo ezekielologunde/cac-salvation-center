@@ -270,8 +270,8 @@ Bluehost's Lighthouse Insights flagged Performance at 82% (Best Practices, Acces
 ## Anniversary date (2027-01-02)
 - July 17, 2027 is confirmed for the 25th anniversary. The poster now prints it, with "Time to be announced" (`public/images/25th-anniversary-poster-july-17.webp`, a new file name so browsers do not keep the old picture), and the calendar page's Church Anniversary entry gives the date.
 
-## Homepage: join online, Instagram, contact details, section colours (2027-01-02)
-- "Latest service" (`WatchListen`) is now **Join the service online** (`JoinOnline.tsx`): weekly online times, Zoom, YouTube and the meeting ID. The Zoom button names the service while one is on (`JoinZoomLink.tsx`), and a live YouTube broadcast takes the photo's place. Past services are on `/online`.
+## Homepage: join online, Instagram, contact details (2027-01-02)
+- The five-section design is unchanged; these pieces were added to it. A version with a different background per section was tried and turned down.
+- "Latest service" (`WatchListen`) is now **Join the service online** (`JoinOnline.tsx`): weekly online times, a Zoom button and the meeting ID above the same large player. The button names the service while one is on (`JoinZoomLink.tsx`). The player shows the broadcast while YouTube is live, otherwise the last one, labelled underneath.
 - **Instagram is back** (`Instagram.tsx`), read on the server through `lib/instagram.ts`, which `/api/instagram` also uses. Each post shows its date. Without `BEHOLD_FEED_ID` or posts, only the links show.
-- Address, phone, WhatsApp, email and prayer line sit under the pastor's welcome.
-- Each section has its own background (cream, red, white, sand, white, gold, dark footer); text on each was checked for at least 4.5:1 contrast. The hero pill says July 17, 2027.
+- Address, phone, WhatsApp, email and prayer line sit under the pastor's welcome. The hero pill says July 17, 2027.

@@ -13,7 +13,7 @@ export function Events() {
 
   return (
     // The hero's "25 years" button jumps here.
-    <section id="anniversary-25" className={`${styles.section} ${styles.white}`} aria-labelledby="events">
+    <section id="anniversary-25" className={styles.section} aria-labelledby="events">
       <div className={`${styles.wrap} ${featured ? styles.split : ""}`}>
         {featured && (
           <div className={styles.poster}>
