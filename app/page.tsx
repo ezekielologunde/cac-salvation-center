@@ -9,7 +9,7 @@ import { ChurchJsonLd } from "@/components/seo/ChurchJsonLd";
 import { Hero } from "@/components/sections/Hero";
 import { JoinOnline } from "@/components/sections/JoinOnline";
 import { createServiceClient } from "@/lib/supabase/server";
-import { getHomeFeaturedPosts } from "@/lib/blogFeed";
+import { getHomePosts } from "@/lib/blogFeed";
 
 // Title/description/OG come from the root layout; only the canonical is
 // page-specific (see the note in app/layout.tsx).
@@ -74,7 +74,7 @@ export default async function Home() {
     // Fall through with no announcements
   }
 
-  const featuredPosts = await getHomeFeaturedPosts();
+  const posts = await getHomePosts();
 
   return (
     <main>
@@ -122,7 +122,7 @@ export default async function Home() {
       <PastorWelcome />
       <WhatToExpect />
       <Events />
-      <LatestNews posts={featuredPosts} />
+      <LatestNews posts={posts} />
       <GlobalChurches />
       <PlanVisit />
       <InstagramFeed />
