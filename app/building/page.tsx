@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Nav } from "@/components/navigation/Nav";
 import { FooterExperience } from "@/components/sections/FooterExperience";
+import { Explore3D } from "./Explore3D";
 import s from "./building.module.css";
 
 export const metadata = {
@@ -43,6 +44,7 @@ export default function BuildingPage() {
       <section className={`${s.band} ${s.look}`}>
         <div className={s.wrap}>
           <h2>Take a look inside</h2>
+          <Explore3D />
           <div className={s.pair}>
             <div><Walkthrough className={s.video} /><p>Video walkthrough</p></div>
             <div><a href="/images/building-floorplan.jpg" target="_blank" rel="noopener noreferrer" className={s.plan} aria-label="Open the first floor plan full size"><Image src="/images/building-floorplan.jpg" alt="First floor plan: sanctuary on the left, banquet hall on the right" width={2560} height={1707} sizes="(max-width: 960px) 100vw, 520px" /></a><p>First floor plan. Tap to see it larger.</p></div>

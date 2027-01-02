@@ -33,6 +33,7 @@
 .sites { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 15.5px; }
 .sites a { display: inline-flex; align-items: center; min-height: 44px; }
 .legal { font-size: 15px; line-height: 1.5; margin: 12px 0 0; }
+.legal a { display: inline-block; padding: 10px 0; text-decoration: underline; text-underline-offset: 4px; }
 
 @media (max-width: 800px) {
   .band .wrap { grid-template-columns: minmax(0, 1fr); }

@@ -9,6 +9,7 @@ import { ChurchJsonLd } from "@/components/seo/ChurchJsonLd";
 import { Hero } from "@/components/sections/Hero";
 import { JoinOnline } from "@/components/sections/JoinOnline";
 import { createServiceClient } from "@/lib/supabase/server";
+import { BuildingProject } from "@/components/sections/BuildingProject";
 import { getHomePosts } from "@/lib/blogFeed";
 
 // Title/description/OG come from the root layout; only the canonical is
@@ -123,6 +124,7 @@ export default async function Home() {
       <WhatToExpect />
       <Events />
       <LatestNews posts={posts} />
+      <BuildingProject />
       <GlobalChurches />
       <PlanVisit />
       <InstagramFeed />

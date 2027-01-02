@@ -84,6 +84,7 @@ export function FooterExperience() {
             <Link href="/salvationcity">Salvation City</Link>
           </div>
           <p className={styles.legal}>© <CurrentYear /> Christ Apostolic Church Salvation Center, Baltimore DCC. Registered 501(c)(3) nonprofit. Donations are tax-deductible.</p>
+          <p className={styles.legal}>Developed by CACNA IT Team &amp; <a href="https://howzstudios.pages.dev/" target="_blank" rel="noopener noreferrer">howzstudios</a></p>
         </div>
       </div>
     </footer>
