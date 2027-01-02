@@ -110,7 +110,7 @@ export default function DevotionalPage() {
           <Reveal delay={240}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 12, marginTop: 26, fontSize: 12.5, fontWeight: 800, letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--gold)" }}>
               <span style={{ width: 28, height: 1, background: "rgba(232,163,61,.55)" }} aria-hidden />
-              Psalm 119:17 · NKJV &amp; Yorùbá
+              <span style={{ textAlign: "center" }}>Psalm 119:17 · NKJV<br /><span lang="yo">Orin Dafidi, Orí 119, ẹsẹ 17</span></span>
               <span style={{ width: 28, height: 1, background: "rgba(232,163,61,.55)" }} aria-hidden />
             </div>
           </Reveal>

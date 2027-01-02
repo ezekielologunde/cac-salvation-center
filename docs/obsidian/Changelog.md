@@ -10,6 +10,9 @@ tags: [project/cac-salvation-center]
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
 
+## 2027-01-01: Yoruba reference on the Watchword
+- “Orin Dafidi, Orí 119, ẹsẹ 17” now sits beside “Psalm 119:17” on the homepage and devotional page.
+
 ## 2027-01-01: 2027 theme on the homepage
 - “Your Year of Divine Favor and Supernatural Elevation” (Psalm 75:6–7), from the New Year flyer, above the Watchword.
 
