@@ -36,7 +36,7 @@ check("/devotional has the 2027 confession",
   && devotional.includes("Exodus 33:14") && devotional.includes("In Jesus’ mighty name, Amen."));
 
 check("homepage shows the 2027 theme",
-  /Our 2027 theme[\s\S]*Your Year of Divine Favor and Supernatural Elevation[\s\S]*Psalm 75:6–7/.test(read("components/sections/Watchword.tsx")));
+  /Our 2027 theme[\s\S]*My Year of Divine Favor and Supernatural Elevation[\s\S]*Psalm 75:6–7/.test(read("components/sections/Watchword.tsx")));
 
 // Footer years.
 for (const f of ["components/sections/FooterExperience.tsx", "components/ilorin/IlorinChrome.tsx", "app/salvationcity/page.tsx"]) {

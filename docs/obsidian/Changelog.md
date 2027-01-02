@@ -275,3 +275,6 @@ Bluehost's Lighthouse Insights flagged Performance at 82% (Best Practices, Acces
 - New: **Join the service online** (`JoinOnline.tsx`) after the Watchword: the coming Sunday, weekday services, Zoom button and meeting ID, and a player that shows the broadcast while YouTube is live, otherwise the last one. The button names the service while one is on (`JoinZoomLink.tsx`).
 - The hero pill and anniversary section say July 17, 2027. "2026" is dropped from the Bible Reading Calendar link.
 - `/api/instagram` reads the feed through `lib/instagram.ts`. Tablets keep the menu button, and "Watch Live" still opens Zoom during a service.
+
+## Homepage sections, one at a time (2027-01-02)
+- **Theme, Watchword, prayer line** (`Watchword.tsx`): one band each instead of sharing one. The theme is on red and now reads "My Year of Divine Favor and Supernatural Elevation"; the Watchword is centred on white; the prayer line is on a dark band with a large heading.
