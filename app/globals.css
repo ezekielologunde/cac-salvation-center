@@ -183,19 +183,6 @@ html.lenis body { height: auto; }
   .hide-sm { display: none !important; }
 }
 
-/* ── Blog responsive layouts ── */
-.blog-post-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: clamp(40px, 5vw, 72px);
-  align-items: start;
-}
-@media (max-width: 768px) {
-  .blog-post-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ── Nav responsive ── */
 .nav-desktop { display: flex; }
 .nav-hbg     { display: none; flex-direction: column; }

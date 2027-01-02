@@ -1,7 +1,7 @@
 import { PASTOR } from "@/lib/sermonArticles";
 import type { BlogPost } from "@/lib/blog";
 import { postEntry, type BlogEntry, type EntryKind } from "@/lib/blogIndex";
-import { ILORIN_SERMONS_BY_DATE_DESC } from "@/lib/ilorinSermons";
+import { ILORIN_SERMONS_BY_DATE_DESC, type IlorinSermon } from "@/lib/ilorinSermons";
 
 export interface Photo { src: string; focus: string }
 
@@ -43,6 +43,55 @@ function story(p: BlogPost): Story {
   return { ...e, photo: e.by ? PHOTOS[e.by] : undefined, verse: v ? { text: v[1], ref: v[2] } : undefined };
 }
 
+const ilorinStory = (s: IlorinSermon): Story => ({
+  href: `/ilorin/blog/${s.slug}`, title: s.topic, date: s.date, kind: "ilorin", by: s.minister, about: s.excerpt, texts: s.texts, photo: PHOTOS[s.minister],
+});
+
+/** A group photo that stays with its article, chosen by the article's address. */
+function sceneFor(href: string, place: keyof typeof SCENES = "baltimore"): Photo {
+  const n = [...href].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 9973, 7);
+  return { src: SCENES[place][n % SCENES[place].length], focus: "50% 40%" };
+}
+
+/** What an article page needs: its own story, the photo for the top, and three to read next:
+ *  the same preacher first, then the same kind, then the newest of anything. News goes without a stock photo. */
+function withNext(own: Story, others: Story[]) {
+  const rest = others.filter((s) => s.href !== own.href);
+  const near = [
+    ...rest.filter((s) => own.by && s.by === own.by).slice(0, 2),
+    ...rest.filter((s) => s.kind === own.kind),
+    ...rest,
+  ];
+  const place = own.kind === "ilorin" ? "ilorin" : "baltimore";
+  const next = [...new Map(near.map((s) => [s.href, s])).values()].slice(0, 3);
+  // The lead story always has a photo, and never the one already at the top of the page.
+  const photo = own.photo ?? (own.kind === "news" ? undefined : sceneFor(own.href, place));
+  const lead = next[0];
+  if (lead && (!lead.photo || lead.photo.src === photo?.src)) {
+    const spare = SCENES[place].find((src) => src !== photo?.src && src !== sceneFor(lead.href, place).src)!;
+    const scene = sceneFor(lead.href, place);
+    next[0] = { ...lead, photo: scene.src === photo?.src ? { ...scene, src: spare } : scene };
+  }
+  return { own, photo, portrait: Boolean(own.photo), next };
+}
+
+export const articleStory = (post: BlogPost, posts: BlogPost[]) => withNext(story(post), posts.map(story));
+export const ilorinArticleStory = (s: IlorinSermon) => withNext(ilorinStory(s), ILORIN_SERMONS_BY_DATE_DESC.map(ilorinStory));
+
+const QUOTED = /“([A-Z][^”“]{39,149})”\s*\(((?:[1-3] )?[A-Z][a-z]+(?: of [A-Z][a-z]+)? \d+:[\d–,\- ]+)\)/;
+
+/** A Bible verse quoted near the middle of a long article, to repeat in large type. `after` is its paragraph.
+ *  Only quotes that open with a capital: the others are parts of a sentence and make no sense alone. */
+export function pullQuote(body: string[]): { text: string; ref: string; after: number } | undefined {
+  if (body.length < 9) return undefined;
+  const found = body.flatMap((p, i) => {
+    const m = i > 2 && i < body.length - 2 ? p.match(QUOTED) : null;
+    return m ? [{ text: m[1].replace(/[,;:]$/, ""), ref: m[2], after: i }] : [];
+  });
+  const mid = body.length / 2;
+  return found.sort((a, b) => Math.abs(a.after - mid) - Math.abs(b.after - mid))[0];
+}
+
 /** Chooses the front page: the newest of every kind, each story used once. */
 export function pickStories(posts: BlogPost[], now = new Date()) {
   const pool: Record<EntryKind, Story[]> = { sermon: [], devotional: [], study: [], news: [], ilorin: [] };
@@ -50,9 +99,7 @@ export function pickStories(posts: BlogPost[], now = new Date()) {
     const s = story(p);
     pool[s.kind].push(s);
   }
-  pool.ilorin = ILORIN_SERMONS_BY_DATE_DESC.map((s) => ({
-    href: `/ilorin/blog/${s.slug}`, title: s.topic, date: s.date, kind: "ilorin", by: s.minister, about: s.excerpt, texts: s.texts, photo: PHOTOS[s.minister],
-  }));
+  pool.ilorin = ILORIN_SERMONS_BY_DATE_DESC.map(ilorinStory);
 
   // Each day starts at a different place in the list, so the photos change daily and never repeat on a page.
   const day = Math.floor(now.getTime() / 86_400_000);
