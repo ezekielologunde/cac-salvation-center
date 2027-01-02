@@ -1,5 +1,5 @@
 // Articles written from messages preached at CAC Salvation Center by ministers other
-// than Pastor (Dr.) H.O. Ilufoye (his are in sermonArticles.ts). The same rules apply:
+// than Pastor Dr. H.O. Ilufoye (his are in sermonArticles.ts). The same rules apply:
 // a readable retelling of the recording, nothing invented, nothing private to anyone.
 //
 // spotifyEpisodeId: the episode on the church's show

@@ -13,7 +13,9 @@ function Title({ ev }: { ev: ChurchEvent }) {
 export function Events() {
   // Computed per render so ISR (revalidate=60 on the homepage) drops past
   // events and surfaces new ones automatically: single source of truth.
-  const [next, ...rest] = splitByDate(specialEvents).upcoming.slice(0, 4);
+  const soon = splitByDate(specialEvents).upcoming.slice(0, 4);
+  const next = soon.find((ev) => ev.lead) ?? soon[0];
+  const rest = soon.filter((ev) => ev !== next);
 
   return (
     <section aria-labelledby="upcoming-events" className={styles.section}>

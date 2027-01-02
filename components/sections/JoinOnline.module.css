@@ -10,13 +10,8 @@
 .outline:hover { background: var(--ink); color: #fff; }
 .small { margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
 .video { position: relative; aspect-ratio: 16 / 9; margin-top: clamp(32px, 4vw, 52px); border-radius: 26px; overflow: hidden; background: #000; box-shadow: 0 28px 60px rgba(27, 19, 14, 0.18); }
-.times { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.times strong { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(22px, 2.2vw, 28px); letter-spacing: -0.02em; line-height: 1.15; }
-.times span { display: block; margin-top: 6px; font-size: 17px; }
 
 @media (max-width: 800px) {
-  .times { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--line); }
-  .times li { padding: 16px 0; border-bottom: 1px solid var(--line); }
   .solid, .outline { flex: 1 1 100%; }
   .video { border-radius: 18px; }
 }

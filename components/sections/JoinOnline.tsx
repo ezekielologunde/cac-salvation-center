@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { YouTubeFacade } from "@/components/ui/YouTubeFacade";
 import { getLivestreams, STREAMS_PLAYLIST_ID } from "@/lib/sermons";
-import { comingSunday } from "@/lib/serviceTimes";
 import { JoinZoomLink } from "./JoinZoomLink";
 import styles from "./JoinOnline.module.css";
 
@@ -31,11 +30,6 @@ export async function JoinOnline() {
           </div>
           {!live && main && <p className={styles.small}>Most recent broadcast: {main.title}</p>}
         </Reveal>
-        <ul className={styles.times}>
-          <li><strong>Sunday Worship</strong><span>Next: {comingSunday(new Date())}, 10:30 AM ET</span></li>
-          <li><strong>Bible Study</strong><span>Wednesdays, 7:00 PM ET</span></li>
-          <li><strong>Wakati Itusile (Yoruba)</strong><span>Fridays, 7:00 PM ET</span></li>
-        </ul>
       </div>
     </section>
   );

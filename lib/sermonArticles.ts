@@ -1,4 +1,4 @@
-// Articles written from Pastor (Dr.) H.O. Ilufoye's sermons, one per message.
+// Articles written from Pastor Dr. H.O. Ilufoye's sermons, one per message.
 // Each is a readable retelling of the recording, not a transcript: the teaching,
 // scriptures and illustrations are his, the wording is edited. Only put words in
 // quotation marks when they are clearly what he said on the recording.
@@ -38,7 +38,7 @@ const SERMON_ARTICLES: SermonArticle[] = [
     slug: "how-many-times-must-you-forgive",
     title: "How Many Times Must You Forgive?",
     excerpt:
-      "Peter thought seven times was generous. Pastor (Dr.) H.O. Ilufoye teaches from Matthew 18 on forgiveness without a limit, and why a healthy Christian community cannot live without it.",
+      "Peter thought seven times was generous. Pastor Dr. H.O. Ilufoye teaches from Matthew 18 on forgiveness without a limit, and why a healthy Christian community cannot live without it.",
     dateIso: "2026-08-02",
     texts: "Matthew 18:21–22; Matthew 6:14–15; John 13:34–35; 1 Corinthians 13:4–5; Hebrews 12:14",
     spotifyEpisodeId: "0bbny2jmsyCsbFdkVuoPhF",
@@ -1070,7 +1070,7 @@ const SERMON_ARTICLES: SermonArticle[] = [
   },
 ];
 
-export const PASTOR = "Pastor (Dr.) H.O. Ilufoye";
+export const PASTOR = "Pastor Dr. H.O. Ilufoye";
 
 export const sermonPost = (s: SermonArticle, preacher: string): BlogPost => ({
   slug: s.slug,
