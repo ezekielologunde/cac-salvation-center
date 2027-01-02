@@ -279,7 +279,7 @@ export default async function OnlinePage() {
       </section>
 
       {/* Schedule */}
-      <section style={{ padding: "20px clamp(20px,5vw,64px) 80px" }}>
+      <section id="schedule" style={{ scrollMarginTop: 90, padding: "20px clamp(20px,5vw,64px) 80px" }}>
         <div style={{ maxWidth: 900, margin: "0 auto" }}>
           <Reveal style={{ textAlign: "center", marginBottom: 36 }}>
             <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(28px,4vw,48px)", letterSpacing: "-1px", color: "#fff", margin: 0 }}>Service schedule.</h2>

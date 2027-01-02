@@ -12,7 +12,7 @@ const day = (ev: ChurchEvent) => +ev.startLocal.slice(6, 8);
 export function Events() {
   const { upcoming } = splitByDate(specialEvents);
   const featured = upcoming.find((e) => e.id === FEATURED);
-  const next = upcoming.filter((e) => e !== featured).slice(0, 4);
+  const next = upcoming.filter((e) => e !== featured).slice(0, 3);
 
   return (
     // The hero's "25 years" button jumps here.
@@ -31,8 +31,7 @@ export function Events() {
               <div>
                 <h3>25 years of God’s faithfulness</h3>
                 <p className={styles.featuredDate}>{featured.dateLabel}</p>
-                <p>Join us as we give God thanks for 25 years of CAC Salvation Center. {featured.timeLabel}.</p>
-                <p>{featured.locationLabel}</p>
+                <p>Join us as we give God thanks.</p>
               </div>
             </article>
           )}
@@ -43,8 +42,7 @@ export function Events() {
                   <span className={styles.date}>{month(ev)}<strong>{day(ev)}</strong></span>
                   <div>
                     <h3>{ev.href ? <Link href={ev.href}>{ev.title}</Link> : ev.title}</h3>
-                    <p>{[ev.dateLabel, ev.timeLabel].join(" · ")}</p>
-                    {ev.locationLabel && <p>{ev.locationLabel}</p>}
+                    <p>{ev.dateLabel}</p>
                   </div>
                 </li>
               ))}

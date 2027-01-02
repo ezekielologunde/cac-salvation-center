@@ -262,6 +262,6 @@ Bluehost's Lighthouse Insights flagged Performance at 82% (Best Practices, Acces
 
 ## Homepage redesign (2027-01-02)
 - Hero unchanged. Order below it: `ThisSunday`, `WatchListen`, `LatestNews` (Herald cards from `components/blog/Magazine.tsx`), `PastorWelcome`, `Events` (25th anniversary featured, date from `lib/events.ts`), `Watchword`, `LifeHere`, `PlanVisit` with `GlobalChurches` inside it, `GivingLine`, `InstagramFeed`. Shared styles: `components/sections/home.module.css`.
-- Removed: `Testimonials` (scrolling words), `Anniversary25`, `WhatToExpect`; the weekly times and prayer line are now in `ThisSunday`. The world map loads only when asked for.
+- Removed: `Testimonials` (scrolling words), `Anniversary25`, `WhatToExpect`; the weekly times and prayer line are on `/online#schedule`, linked from `ThisSunday`. Sister churches and the world map open on tap. Kept sparse on purpose: one main thing per section, the rest one tap away.
 - "Watch Live" opens the Zoom room during service times and `/online` otherwise. The times live in `lib/serviceTimes.ts`, in Eastern Time wherever the visitor is; checked by `scripts/check-service-times.mjs`.
 - `LifeHere` and the Herald scenes are hand-picked Baltimore photos, because the gallery also holds other churches' photos.
