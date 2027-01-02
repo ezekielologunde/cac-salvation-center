@@ -4,6 +4,8 @@ const LOCATION = `${SITE.address.street}, ${SITE.address.city}, ${SITE.address.r
 const TZ = "America/New_York";
 
 export interface ChurchEvent {
+  /** Our own main event: shown large on the home page, even when another one starts first. */
+  lead?: boolean;
   id: string;
   title: string;
   desc: string;
@@ -166,13 +168,13 @@ export const specialEvents: ChurchEvent[] = [
   },
   {
     id: "cacna-21-days-2027",
-    title: "21 Days of Prayer & Fasting",
+    title: "CACNA Youth 21 Days of Prayer & Fasting",
     desc: "CACNA Youth & Young Adult Ministry. “Greater Glory. Greater Impact.” (Haggai 2:9). Encountering Christ, transforming a generation. Daily prayer at 9:00 PM ET on Zoom, ID 890 073 1751, passcode CAC. Grand finale: Here in His Presence, an overnight prayer gathering at CAC Village, January 22–23.",
     summary: "Daily prayer at 9:00 PM ET on Zoom with CACNA Youth & Young Adults.",
     locationLabel: "Zoom, with the finale at CAC Village",
     dateLabel: "January 3–23, 2027", timeLabel: "9:00 PM ET daily", month: "JAN", day: "3",
     startLocal: "20270103T210000", endLocal: "20270123T235900",
-    navLabel: "21 Days of Prayer",
+    navLabel: "CACNA Youth 21 Days",
   },
   {
     // Dates from the pastor's office; times and lines are the monthly fast's.
@@ -180,7 +182,8 @@ export const specialEvents: ChurchEvent[] = [
     id: "church-21-days-2027",
     title: "Church 21 Days of Prayer & Fasting",
     desc: "CAC Salvation Center’s 21 days of prayer and fasting. Daily 5:00–5:30 AM and 3:00–4:00 PM on the conference line, and a 7:00 PM Zoom service. Conference Line: 857-216-6700, code 531312 · Zoom ID: 846 3538 8414, passcode 351844.",
-    summary: "Daily on the conference line and Zoom with the whole church.",
+    lead: true,
+    summary: "Daily at 5:00 AM and 3:00 PM ET on the conference line, and 7:00 PM ET on Zoom.",
     locationLabel: "Conference line and Zoom",
     dateLabel: "January 4–24, 2027", timeLabel: "5:00 AM, 3:00 PM & 7:00 PM ET", month: "JAN", day: "4",
     startLocal: "20270104T050000", endLocal: "20270124T200000",

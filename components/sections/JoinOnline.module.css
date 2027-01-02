@@ -1,0 +1,17 @@
+.section { padding: clamp(56px, 7.5vw, 104px) clamp(20px, 5vw, 64px); background: var(--cream); color: var(--ink); text-align: center; scroll-margin-top: 60px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.label { display: block; font-size: 13px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; color: var(--red-deep); }
+.section h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; line-height: 1; text-wrap: balance; margin: 14px 0 0; font-size: clamp(40px, 6vw, 80px); }
+.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+.solid, .outline { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; border-radius: 999px; font-weight: 700; font-size: 17px; text-decoration: none; white-space: nowrap; }
+.solid { background: var(--red); color: #fff; }
+.solid:hover { background: var(--red-deep); }
+.outline { border: 1.5px solid var(--ink); color: var(--ink); }
+.outline:hover { background: var(--ink); color: #fff; }
+.small { margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+.video { position: relative; aspect-ratio: 16 / 9; margin-top: clamp(32px, 4vw, 52px); border-radius: 26px; overflow: hidden; background: #000; box-shadow: 0 28px 60px rgba(27, 19, 14, 0.18); }
+
+@media (max-width: 800px) {
+  .solid, .outline { flex: 1 1 100%; }
+  .video { border-radius: 18px; }
+}

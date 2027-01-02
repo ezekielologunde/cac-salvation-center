@@ -9,7 +9,7 @@ import { ChurchJsonLd } from "@/components/seo/ChurchJsonLd";
 import { Hero } from "@/components/sections/Hero";
 import { JoinOnline } from "@/components/sections/JoinOnline";
 import { createServiceClient } from "@/lib/supabase/server";
-import { getHomeFeaturedPosts } from "@/lib/blogFeed";
+import { getHomePosts } from "@/lib/blogFeed";
 
 // Title/description/OG come from the root layout; only the canonical is
 // page-specific (see the note in app/layout.tsx).
@@ -19,7 +19,6 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 // incrementally instead of one blocking task, cutting TBT significantly.
 const Watchword     = dynamic(() => import("@/components/sections/Watchword").then(m => ({ default: m.Watchword })));
 const Anniversary25 = dynamic(() => import("@/components/sections/Anniversary25").then(m => ({ default: m.Anniversary25 })));
-const Testimonials  = dynamic(() => import("@/components/sections/Testimonials").then(m => ({ default: m.Testimonials })));
 const PastorWelcome = dynamic(() => import("@/components/sections/PastorWelcome").then(m => ({ default: m.PastorWelcome })));
 const WhatToExpect  = dynamic(() => import("@/components/sections/WhatToExpect").then(m => ({ default: m.WhatToExpect })));
 const Events        = dynamic(() => import("@/components/sections/Events").then(m => ({ default: m.Events })));
@@ -75,7 +74,7 @@ export default async function Home() {
     // Fall through with no announcements
   }
 
-  const featuredPosts = await getHomeFeaturedPosts();
+  const posts = await getHomePosts();
 
   return (
     <main>
@@ -120,11 +119,10 @@ export default async function Home() {
       <Watchword />
       <JoinOnline />
       <Anniversary25 />
-      <Testimonials />
       <PastorWelcome />
       <WhatToExpect />
       <Events />
-      <LatestNews posts={featuredPosts} />
+      <LatestNews posts={posts} />
       <GlobalChurches />
       <PlanVisit />
       <InstagramFeed />

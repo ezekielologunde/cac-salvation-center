@@ -275,3 +275,17 @@ Bluehost's Lighthouse Insights flagged Performance at 82% (Best Practices, Acces
 - New: **Join the service online** (`JoinOnline.tsx`) after the Watchword: the coming Sunday, weekday services, Zoom button and meeting ID, and a player that shows the broadcast while YouTube is live, otherwise the last one. The button names the service while one is on (`JoinZoomLink.tsx`).
 - The hero pill and anniversary section say July 17, 2027. "2026" is dropped from the Bible Reading Calendar link.
 - `/api/instagram` reads the feed through `lib/instagram.ts`. Tablets keep the menu button, and "Watch Live" still opens Zoom during a service.
+
+## Homepage sections, one at a time (2027-01-02)
+- **Theme, Watchword, prayer line** (`Watchword.tsx`): one band each instead of sharing one. The theme is on red and now reads "My Year of Divine Favor and Supernatural Elevation"; the Watchword is centred on white; the prayer line is on a dark band with a large heading.
+- **Join online** (`JoinOnline.tsx`): centred on cream, with the Zoom button first, one large player, and the three service times under it.
+- **25th anniversary** (`Anniversary25.tsx`): the choir photo behind a deep red, a large heading, the date in gold, and the poster as a tilted card. The scrolling banner (`Testimonials.tsx`) is removed.
+- **Pastor's message** (`PastorWelcome.tsx`): one large quote on dark brown with the portrait on the right. The rest of the message is no longer on the homepage.
+- **Weekly services** (`WhatToExpect.tsx`): Sunday Worship first, a church photo beside a deep red panel, with Bible Study and Wakati Itusile under it on peach.
+- **Upcoming events** (`Events.tsx`): the next event large in a dark box with its date in orange, and the three after it as a list. Still sorted from `lib/events.ts`.
+- **News and devotionals** (`LatestNews.tsx`): one wide photo with the Pastor's newest sermon on a red card over its corner, and the newest devotional and news beside it. Stories come from `pickStories`, like the blog page (`getHomePosts` replaces `getHomeFeaturedPosts`).
+- **Sister churches** (`GlobalChurches.tsx`): on red, a wide map zoomed to the U.S. and Nigeria, with a white card of churches for each country over its edge. CAC Salvation Center comes first and has a larger pin.
+- **Come visit** (`PlanVisit.tsx`): on cream, a wide street map with Visit, Call and Email under it. Phone numbers and email are now links.
+- **Instagram** (`InstagramFeed.tsx`): on white, five posts in a row with the newest one largest in the middle. Posts keep their own shape, from Instagram's 4:5 up to square.
+- **Bottom of the page** (`FooterExperience.tsx`, on every page): a red sign-up band, then the logo and the 25-year celebration, all pages in four groups, contact and social links. The Wednesday, Friday and prayer line times are no longer repeated here. The 25-year line needs changing after July 17, 2027.
+- **After a read-through**: service times are listed once (Weekly services), our own 21-day fast is the large event (`lead` in `lib/events.ts`), the other is named "CACNA Youth 21 Days of Prayer & Fasting", and the Pastor is "Pastor Dr. H.O. Ilufoye" everywhere.
