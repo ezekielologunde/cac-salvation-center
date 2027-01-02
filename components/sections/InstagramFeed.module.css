@@ -1,0 +1,20 @@
+/* On white: five posts in a row, the newest one largest in the middle. */
+.section { background: var(--paper); color: var(--ink); padding: clamp(60px, 7vw, 98px) 0; text-align: center; overflow: hidden; }
+.section h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(46px, 6.4vw, 90px); letter-spacing: -0.045em; line-height: 0.92; margin: 0; padding: 0 20px; text-wrap: balance; }
+.row { display: flex; align-items: center; justify-content: center; gap: min(1.3vw, 20px); max-width: 1680px; margin: clamp(30px, 3.8vw, 54px) auto; }
+.post { position: relative; flex: none; display: block; overflow: hidden; width: min(17vw, 286px); aspect-ratio: 4 / 5; border-radius: 22px; background: var(--cream-2); box-shadow: 0 0 0 1px rgba(27, 19, 14, 0.12); }
+.post:nth-child(3) { width: min(27vw, 454px); }
+.post:nth-child(1), .post:nth-child(5) { width: min(13vw, 218px); }
+.post img { object-fit: cover; transition: transform 0.4s ease; }
+.post:hover img { transform: scale(1.03); }
+.section a:focus-visible { outline: 3px solid var(--flame); outline-offset: 4px; }
+.section .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 28px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; }
+.section .button:hover { background: var(--red-deep); }
+
+@media (max-width: 800px) {
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 20px; }
+  .post:nth-child(n) { width: auto; border-radius: 16px; }
+  .post:nth-child(3) { grid-column: 1 / -1; order: -1; }
+  .section .button { width: calc(100% - 40px); padding: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .post img { transition: none; } .post:hover img { transform: none; } }

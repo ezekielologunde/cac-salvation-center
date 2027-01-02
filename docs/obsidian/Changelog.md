@@ -286,3 +286,4 @@ Bluehost's Lighthouse Insights flagged Performance at 82% (Best Practices, Acces
 - **News and devotionals** (`LatestNews.tsx`): one wide photo with the Pastor's newest sermon on a red card over its corner, and the newest devotional and news beside it. Stories come from `pickStories`, like the blog page (`getHomePosts` replaces `getHomeFeaturedPosts`).
 - **Sister churches** (`GlobalChurches.tsx`): on red, a wide map zoomed to the U.S. and Nigeria, with a white card of churches for each country over its edge. CAC Salvation Center comes first and has a larger pin.
 - **Come visit** (`PlanVisit.tsx`): on cream, a wide street map with Visit, Call and Email under it. Phone numbers and email are now links.
+- **Instagram** (`InstagramFeed.tsx`): on white, five posts in a row with the newest one largest in the middle. Posts keep their own shape, from Instagram's 4:5 up to square.
