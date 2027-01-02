@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Search } from 'lucide-react';
+import { ZOOM_URL } from '@/lib/serviceTimes';
+import { useServiceOn } from '@/lib/useServiceOn';
 import { haptic } from '@/lib/haptics';
 import { SearchModal } from '@/components/ui/SearchModal';
 import { CACNA_URL } from '@/lib/site';
@@ -78,7 +80,8 @@ export function Nav({ dark = false, heroDark = false }: NavProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [isLive, setIsLive] = useState(false);
+  // While a service is on, "Watch Live" opens its Zoom room directly.
+  const isLive = useServiceOn() !== null;
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [openMobileSection, setOpenMobileSection] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -105,19 +108,6 @@ export function Nav({ dark = false, heroDark = false }: NavProps) {
   }, [dark, open]);
 
   useEffect(() => { setOpen(false); setOpenMobileSection(null); }, [pathname]);
-
-  // Light up "Watch Live" during the Sunday service window (≈9 AM–1 PM ET).
-  useEffect(() => {
-    const check = () => {
-      try {
-        const et = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
-        setIsLive(et.getDay() === 0 && et.getHours() >= 9 && et.getHours() < 13);
-      } catch { /* timezone unsupported — leave as not-live */ }
-    };
-    check();
-    const id = setInterval(check, 60_000);
-    return () => clearInterval(id);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -250,7 +240,9 @@ export function Nav({ dark = false, heroDark = false }: NavProps) {
               Plan a Visit
             </Link>
             <Link
-              href="/online"
+              href={isLive ? ZOOM_URL : '/online'}
+              target={isLive ? '_blank' : undefined}
+              rel={isLive ? 'noopener noreferrer' : undefined}
               onClick={() => haptic('medium')}
               className="press"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: isLive ? 'var(--red)' : (dark ? 'var(--red)' : 'var(--ink)'), color: 'var(--cream)', fontWeight: 700, fontSize: 14, padding: '10px 18px', borderRadius: 999, textDecoration: 'none', whiteSpace: 'nowrap', boxShadow: isLive ? '0 8px 24px rgba(214,40,40,.5)' : 'none' }}
@@ -349,7 +341,9 @@ export function Nav({ dark = false, heroDark = false }: NavProps) {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 32 }}>
             <Link
-              href="/online"
+              href={isLive ? ZOOM_URL : '/online'}
+              target={isLive ? '_blank' : undefined}
+              rel={isLive ? 'noopener noreferrer' : undefined}
               onClick={() => { haptic('medium'); setOpen(false); }}
               className="press"
               style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, background: 'var(--red)', color: '#fff', fontWeight: 700, fontSize: 17, padding: '18px 24px', borderRadius: 999, textDecoration: 'none', boxShadow: '0 14px 30px rgba(214,40,40,.4)' }}>

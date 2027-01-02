@@ -256,3 +256,12 @@ Bluehost's Lighthouse Insights flagged Performance at 82% (Best Practices, Acces
 ## Bible plan Weeks 48 & 49, and Bible Study 40 post (2026-12-08)
 - Weeks 48 and 49 added to `lib/biblePlan.ts` from the weekly flyers; "Ps", "Neh" and "Rev" spelled out. Weeks 35, 37, 40, 46 and 47 have not been supplied.
 - Post **Trusting God's Provision and Responding to His Discipline** (Study 40, Numbers 20–21) added to `lib/blog.ts`. The handout's inside heading reads "Aaron's Staff Blossoms" (Study 38's title), so the file name's title is used. Where the handout is loose (water arrives at 20:11, not 20:2–8) the post follows the chapter. See [[Features]].
+
+## Watch page: recent livestreams (2027-01-02)
+- `/online` reads the channel's Live tab (`lib/sermons.ts`, parsed in `lib/livestreams.ts`) instead of falling back to three fixed 2023 videos. Parts of a stream that restarted are grouped as one service. If YouTube cannot be read at run time the page throws, so the last good copy stays up. Checked by `scripts/check-livestreams.mjs`.
+
+## Homepage redesign (2027-01-02)
+- Hero unchanged. Order below it: `ThisSunday`, `WatchListen`, `LatestNews` (Herald cards from `components/blog/Magazine.tsx`), `PastorWelcome`, `Events` (25th anniversary featured, date from `lib/events.ts`), `Watchword`, `LifeHere`, `PlanVisit` with `GlobalChurches` inside it, `GivingLine`, `InstagramFeed`. Shared styles: `components/sections/home.module.css`.
+- Removed: `Testimonials` (scrolling words), `Anniversary25`, `WhatToExpect`; the weekly times and prayer line are now in `ThisSunday`. The world map loads only when asked for.
+- "Watch Live" opens the Zoom room during service times and `/online` otherwise. The times live in `lib/serviceTimes.ts`, in Eastern Time wherever the visitor is; checked by `scripts/check-service-times.mjs`.
+- `LifeHere` and the Herald scenes are hand-picked Baltimore photos, because the gallery also holds other churches' photos.
