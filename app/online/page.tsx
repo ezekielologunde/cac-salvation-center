@@ -6,13 +6,12 @@ import Link from "next/link";
 import { getLivestreams, formatStreamDate, STREAMS_PLAYLIST_ID, STREAMS_URL } from "@/lib/sermons";
 import { formatLength } from "@/lib/livestreams";
 import { Video } from "lucide-react";
+import { ZOOM_URL } from "@/lib/serviceTimes";
 import { SITE, SITE_URL } from "@/lib/site";
 import { YouTubeFacade } from "@/components/ui/YouTubeFacade";
 
-const ZOOM_URL = "https://us02web.zoom.us/j/84635388414?pwd=UlNHRUU4VWdXNjdEMmhsaHZDUXYzdz09";
-
 const platforms = [
-  { name: "Zoom", desc: "Our online room for every service", href: "https://us02web.zoom.us/j/84635388414?pwd=UlNHRUU4VWdXNjdEMmhsaHZDUXYzdz09" },
+  { name: "Zoom", desc: "Our online room for every service", href: ZOOM_URL },
   { name: "YouTube", desc: "Live every Sunday & replays", href: "https://www.youtube.com/channel/UCoogH4HuVXSn4okSpRlsDQA" },
   { name: "Facebook", desc: "Stream + community discussion", href: "https://www.facebook.com/CacSalvationCenterBaltimore" },
   { name: "Spotify", desc: "Hope for Today — weekly podcast", href: "https://open.spotify.com/show/0wFUgSZq4CuVuM0M9gRFUw" },
@@ -280,7 +279,7 @@ export default async function OnlinePage() {
       </section>
 
       {/* Schedule */}
-      <section style={{ padding: "20px clamp(20px,5vw,64px) 80px" }}>
+      <section id="schedule" style={{ scrollMarginTop: 90, padding: "20px clamp(20px,5vw,64px) 80px" }}>
         <div style={{ maxWidth: 900, margin: "0 auto" }}>
           <Reveal style={{ textAlign: "center", marginBottom: 36 }}>
             <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(28px,4vw,48px)", letterSpacing: "-1px", color: "#fff", margin: 0 }}>Service schedule.</h2>

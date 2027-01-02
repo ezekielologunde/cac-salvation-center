@@ -63,20 +63,3 @@ export async function resolvePost(slug: string): Promise<BlogPost | null> {
     return null;
   }
 }
-
-const byDateDesc = (a: BlogPost, b: BlogPost) =>
-  a.dateIso < b.dateIso ? 1 : a.dateIso > b.dateIso ? -1 : 0;
-
-/** Three posts for the home page: the two newest news/event posts, plus the
- *  newest devotional. Falls back to the newest of anything if one kind runs out. */
-export async function getHomeFeaturedPosts(): Promise<BlogPost[]> {
-  const all = [...POSTS, ...(await fetchDbPosts())];
-  const news = all.filter((p) => p.category !== "Devotional").sort(byDateDesc);
-  const devotionals = all.filter((p) => p.category === "Devotional").sort(byDateDesc);
-  const picked = [...news.slice(0, 2), ...devotionals.slice(0, 1)];
-  if (picked.length < 3) {
-    const rest = all.filter((p) => !picked.includes(p)).sort(byDateDesc);
-    picked.push(...rest.slice(0, 3 - picked.length));
-  }
-  return picked.sort(byDateDesc);
-}

@@ -35,7 +35,8 @@ check("/devotional has the 2027 confession",
   devotional.includes("2027 is my year of divine favor and supernatural elevation.")
   && devotional.includes("Exodus 33:14") && devotional.includes("In Jesus’ mighty name, Amen."));
 
-check("homepage shows the 2027 theme",
+check("/about shows the 2027 theme",
+  read("app/about/page.tsx").includes("<Watchword />") &&
   /Our 2027 theme[\s\S]*Your Year of Divine Favor and Supernatural Elevation[\s\S]*Psalm 75:6–7/.test(read("components/sections/Watchword.tsx")));
 
 // Footer years.
