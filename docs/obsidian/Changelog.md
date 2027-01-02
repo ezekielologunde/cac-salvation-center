@@ -10,6 +10,9 @@ tags: [project/cac-salvation-center]
 
 Condensed from `git log` (reconstructed from full history after unshallowing the clone). See [[Project]] for current state.
 
+## 2027-01-02: Two Zoom recordings removed
+- “Why Are Small Blessings Worth Praising God For?” and “Are You Prepared for Your Appointment with God?” no longer show a Spotify player: their episodes, both Zoom services, were removed from the church's show. The articles stay.
+
 ## 2027-01-02: New blog page
 - `/blog` is redesigned as a magazine front page: sermons, devotionals, Bible studies, news and Ilorin messages mixed in cards of different sizes, with preacher portraits and church notices (events, store, hall) between them. `lib/blogMagazine.ts` picks the newest of each kind, so new posts move in by themselves; group photos from the church gallery rotate daily; the rows are laid out in `app/blog/page.tsx`.
 - Type buttons, search and a preacher list swap the magazine for a results list. Filters live in the address (`?q=`, `?type=`, `?by=`). The page is about a quarter of its old size.
